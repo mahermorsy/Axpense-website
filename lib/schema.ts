@@ -1,7 +1,7 @@
 // JSON-LD builders. Entities reference each other by @id so Google can
 // connect the Organization, WebSite, software and pages.
 import { DEFAULT_PRICING } from '@/content/pricing';
-import { priceRange } from './pricing';
+import { annualPerVehicle } from './pricing';
 import { SITE_NAME, SITE_URL, SITE_EMAIL, SOCIAL_PROFILES, absoluteUrl } from './site';
 import type { Lang } from './i18n';
 
@@ -40,14 +40,14 @@ export function websiteSchema(): LD {
 /** Per-vehicle monthly price range per currency (USD base + EGP), from the pricing configuration. */
 function offers() {
   return DEFAULT_PRICING.currencies.filter((c) => c.code === 'USD' || c.code === 'EGP').map((c) => {
-    const { low, high } = priceRange(c);
+    const low = annualPerVehicle(c, c.tiers[0]?.monthly ?? 0), high = low;
     return {
       '@type': 'AggregateOffer',
       priceCurrency: c.code,
       lowPrice: String(low),
       highPrice: String(high),
       offerCount: c.tiers.length,
-      description: `Price per vehicle per month by fleet size (${DEFAULT_PRICING.minVehicles}–${DEFAULT_PRICING.customAbove} vehicles); larger fleets on request.`,
+      description: `Annual price per vehicle, billed annually.`,
       url: absoluteUrl('/pricing'),
     };
   });

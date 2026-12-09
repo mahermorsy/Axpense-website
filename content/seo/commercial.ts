@@ -146,7 +146,7 @@ You can start with the part that hurts most, usually missed services, and switch
       {
         kind: 'text',
         heading: 'Made for companies in Egypt, Saudi Arabia and the Middle East',
-        body: `Axpense works in **Arabic and English**, so drivers, workshop staff and management can each use the language they are comfortable with. Pricing is available in Egyptian pounds, Saudi riyals and US dollars on our [pricing page](/pricing).
+        body: `Axpense works in **Arabic and English**, so drivers, workshop staff and management can each use the language they are comfortable with. Pricing is available in Egyptian pounds for Egypt and US dollars outside Egypt on our [pricing page](/pricing).
 
 Onboarding is free and most teams are live in one day: we help you import your vehicles, set your first maintenance intervals and show your team the daily routine. Read more about [fleet management software in Egypt](/locations/egypt), [fleet management in Saudi Arabia](/locations/saudi-arabia) and [fleet management across the Middle East](/locations/mena).`,
       },
@@ -272,7 +272,7 @@ Onboarding is free and most teams are live in one day: we help you import your v
       { q: 'How is Axpense different from managing the fleet in Excel?', a: 'A spreadsheet only knows what someone typed into it. Axpense links every service, inspection and expense to the vehicle, calculates when the next service is due from the kilometres driven, and keeps the history even when people change. See [fleet management in Excel vs software](/blog/fleet-management-excel-vs-software).' },
       { q: 'Does Axpense work in Arabic and English?', a: 'Yes. The platform is available in Arabic and English, so each person on your team can use the language they prefer.' },
       { q: 'How long does onboarding take?', a: 'Most teams are live in one day. Onboarding is free: we help you add your vehicles, set your first maintenance intervals and show your team the daily routine.' },
-      { q: 'How much does Axpense cost?', a: 'Axpense is priced per vehicle per month, with every feature included. A fleet of 5–10 vehicles pays 350 EGP, 38 SAR or $10 per vehicle a month, and the price per vehicle falls as the fleet grows; for example, 25 vehicles cost 8,000 EGP a month. Billing annually saves 20%, and you can start free with no credit card. Every tier is on the [pricing page](/pricing).' },
+      { q: 'How much does Axpense cost?', a: 'Axpense is billed annually at 600 EGP per vehicle in Egypt or $55 per vehicle outside Egypt, including Saudi Arabia, and you can start free with no credit card. Details are on the [pricing page](/pricing).' },
       { q: 'Which industries use Axpense?', a: 'Logistics and transportation, distribution, construction, oil and gas, manufacturing and field services, as well as any company that runs its own vehicles. See [industries](/industries).' },
     ],
     ar: [
@@ -281,7 +281,7 @@ Onboarding is free and most teams are live in one day: we help you import your v
       { q: 'ما الفرق بين أكسبنس وإدارة الأسطول على إكسل؟', a: 'الجدول لا يعرف إلا ما كتبه أحدهم فيه. أما أكسبنس فيربط كل صيانة وفحص ومصروف بالمركبة، ويحسب موعد الصيانة القادمة من الكيلومترات المقطوعة، ويحتفظ بالسجل حتى لو تغيّر الأشخاص. اقرأ [إدارة الأسطول بالإكسل أم ببرنامج](/blog/fleet-management-excel-vs-software).' },
       { q: 'هل يعمل أكسبنس بالعربية والإنجليزية؟', a: 'نعم. المنصة متاحة بالعربية والإنجليزية، ليستخدم كل فرد في فريقك اللغة التي يفضّلها.' },
       { q: 'كم تستغرق التهيئة؟', a: 'تبدأ معظم الفرق العمل خلال يوم واحد. التهيئة مجانية: نساعدك في إضافة مركباتك وضبط أول فترات صيانة وتعريف فريقك بالروتين اليومي.' },
-      { q: 'كم تبلغ تكلفة أكسبنس؟', a: 'يُسعَّر أكسبنس لكل مركبة شهريًا، ويشمل كل اشتراك جميع المزايا. الأسطول من 5 إلى 10 مركبات يدفع 350 جنيهًا مصريًا أو 38 ريالًا سعوديًا أو 10 دولارات لكل مركبة شهريًا، وينخفض سعر المركبة كلما كبر الأسطول؛ فمثلًا تكلّف 25 مركبة 8,000 جنيه شهريًا. الدفع السنوي يوفّر 20%، ويمكنك البدء مجانًا دون بطاقة ائتمان. كل الشرائح في [صفحة الأسعار](/pricing).' },
+      { q: 'كم تبلغ تكلفة أكسبنس؟', a: 'تكلفة أكسبنس سنويًا 600 جنيه للمركبة في مصر أو 55 دولارًا للمركبة خارج مصر، بما في ذلك السعودية، ويمكنك البدء مجانًا دون بطاقة ائتمان. التفاصيل في [صفحة الأسعار](/pricing).' },
       { q: 'ما القطاعات التي تستخدم أكسبنس؟', a: 'النقل والشحن، والتوزيع، والمقاولات، والبترول والغاز، والمصانع، والخدمات الميدانية، وأي شركة تشغّل مركباتها الخاصة. اطّلع على [القطاعات](/industries).' },
     ],
   },

@@ -1,5 +1,5 @@
 // needs-native-review: Arabic written by Claude
-import type { BlogPost } from '@/lib/blog';
+import type { StaticBlogPost as BlogPost } from '@/lib/blog-shared';
 
 export const VEHICLE_COST_PER_KM: BlogPost = {
   slug: 'vehicle-cost-per-km',

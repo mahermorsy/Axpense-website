@@ -1,7 +1,10 @@
 import { BlogRoute, blogMetadata, blogParams } from '@/lib/blog-route';
 
-export const dynamicParams = false;
-export function generateStaticParams() {
+// New articles published from the admin work without a rebuild; pages refresh every 5 min
+// and immediately after an admin change (/api/revalidate). Unknown slugs return 404.
+export const dynamicParams = true;
+export const revalidate = 300;
+export async function generateStaticParams() {
   return blogParams('en');
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

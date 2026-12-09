@@ -1,4 +1,4 @@
-import type { BlogPost } from '@/lib/blog';
+import type { StaticBlogPost as BlogPost } from '@/lib/blog-shared';
 
 export const KM_BASED_PREVENTIVE_MAINTENANCE: BlogPost = {
   slug: 'km-based-preventive-maintenance',

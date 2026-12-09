@@ -28,7 +28,7 @@ export default function UsersPage() {
       </div>
 
       <Card>
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full min-w-[720px] text-sm">
             <thead className="text-left text-xs text-muted-foreground"><tr className="border-b border-border">
               <th className="px-4 py-3 font-medium">User</th><th className="px-2 py-3 font-medium">Role</th><th className="px-2 py-3 font-medium">Status</th><th className="px-2 py-3 font-medium">Last active</th><th className="px-4 py-3 text-right font-medium"><span className="sr-only">Actions</span></th>

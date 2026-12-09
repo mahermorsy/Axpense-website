@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Axpense.Domain.Common;
 using Axpense.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -72,8 +73,33 @@ public sealed class BlogPostConfiguration : IEntityTypeConfiguration<BlogPost>
         b.Property(p => p.Language).HasConversion<string>().HasMaxLength(5);
         b.HasIndex(p => new { p.Slug, p.Language }).IsUnique().HasFilter("[IsDeleted] = 0");
         b.HasIndex(p => new { p.Status, p.Language, p.PublishedAt });
-        // Article body lives in one nvarchar(max) JSON column.
+        b.Property(p => p.Content).IsRequired();               // nvarchar(max) Markdown
+        b.Property(p => p.CoverImageUrl).HasMaxLength(500);
+        b.Property(p => p.CoverImageAlt).HasMaxLength(200);
+        b.Property(p => p.AuthorName).HasMaxLength(120);
+        // Tags as "a,b,c": an empty column (existing rows) reads back as an empty list.
+        b.Property(p => p.Tags).HasMaxLength(800).IsRequired()
+            .HasConversion(
+                v => string.Join(',', v),
+                v => v.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList(),
+                new ValueComparer<List<string>>(
+                    (a, b) => a!.SequenceEqual(b!),
+                    v => v.Aggregate(0, (h, t) => HashCode.Combine(h, t.GetHashCode())),
+                    v => v.ToList()));
+        // Legacy body (pre-Markdown) lives in one nvarchar(max) JSON column.
         b.OwnsMany(p => p.Sections, s => s.ToJson());
+    }
+}
+
+public sealed class MediaFileConfiguration : IEntityTypeConfiguration<MediaFile>
+{
+    public void Configure(EntityTypeBuilder<MediaFile> b)
+    {
+        b.ToTable("MediaFiles");
+        AuditColumns.Configure(b);
+        b.Property(m => m.FileName).HasMaxLength(255).IsRequired();
+        b.Property(m => m.ContentType).HasMaxLength(50).IsRequired();
+        b.Property(m => m.Data).IsRequired();                   // varbinary(max)
     }
 }
 

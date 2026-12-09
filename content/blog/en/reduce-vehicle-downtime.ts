@@ -1,4 +1,4 @@
-import type { BlogPost } from '@/lib/blog';
+import type { StaticBlogPost as BlogPost } from '@/lib/blog-shared';
 
 export const REDUCE_VEHICLE_DOWNTIME: BlogPost = {
   slug: 'reduce-vehicle-downtime',

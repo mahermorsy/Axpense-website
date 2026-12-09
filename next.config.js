@@ -19,7 +19,8 @@ const securityHeaders = [
     "form-action 'self'",
     "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
     `connect-src ${connectSrc}`,
-    "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com",
+    // https: lets articles embed images by URL (Markdown ![alt](https://…)); uploads are same-origin (/media/…).
+    "img-src 'self' data: blob: https:",
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self' data:",
     ...upgradeInsecure,

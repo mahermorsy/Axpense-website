@@ -1,4 +1,4 @@
-import type { BlogPost } from '@/lib/blog';
+import type { StaticBlogPost as BlogPost } from '@/lib/blog-shared';
 
 export const FLEET_MANAGEMENT_EXCEL_VS_SOFTWARE: BlogPost = {
   slug: 'fleet-management-excel-vs-software',
@@ -121,7 +121,7 @@ With Axpense, onboarding is free, so you do not have to work out the setup alone
       heading: 'How Axpense replaces the fleet spreadsheet',
       body: `Axpense covers the tabs of a good fleet template in one system. The vehicle registry holds plate, make, model, odometer, status and history. **Km-based preventive maintenance** tracks service intervals in kilometres and shows km left until each service and which vehicles are overdue. Drivers are assigned to vehicles. **Inspections** use your own checklist items with pass or fail per item. **Spare parts** are tracked from purchase to installation in a vehicle, and **expenses** are recorded per vehicle by category. Reports and dashboards show maintenance status, costs by vehicle and category, and a fleet overview. The interface works in Arabic and English.
 
-Axpense is priced per vehicle per month with every feature included: 350 EGP, 38 SAR or $10 per vehicle for 5–10 vehicles, and less per vehicle as the fleet grows. You can start free with no credit card; see [Axpense pricing](/pricing) for every tier. To see the full product, visit the [fleet management software](/fleet-management-software) page or book a demo.`,
+Axpense is billed annually at 600 EGP per vehicle in Egypt or $55 per vehicle outside Egypt, with every feature included. You can start free with no credit card; see [Axpense pricing](/pricing) for every tier. To see the full product, visit the [fleet management software](/fleet-management-software) page or book a demo.`,
     },
   ],
   faqs: [
@@ -139,7 +139,7 @@ Axpense is priced per vehicle per month with every feature included: 350 EGP, 38
     },
     {
       q: 'How much does fleet software cost compared with Excel?',
-      a: 'Excel has no extra licence cost, but it costs staff time and the price of missed services and wrong numbers. Axpense costs 350 EGP, 38 SAR or $10 per vehicle a month for a fleet of 5–10 vehicles, less per vehicle for larger fleets, and you can start free with no credit card.',
+      a: 'Excel has no extra licence cost, but it costs staff time and the price of missed services and wrong numbers. Axpense costs 600 EGP per vehicle per year in Egypt or $55 outside Egypt, and you can start free with no credit card.',
     },
   ],
   relatedPages: ['/fleet-management-software', '/pricing', '/resources/fleet-cost-calculator', '/blog/what-is-fleet-management-software'],

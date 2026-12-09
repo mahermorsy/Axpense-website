@@ -57,7 +57,7 @@ public class ContentTests
         posts.Add(new BlogPost { Slug = "b", Title = "B", Status = PostStatus.Draft, Language = ContentLanguage.En });
         posts.Add(new BlogPost { Slug = "c", Title = "C", Status = PostStatus.Published, Language = ContentLanguage.Ar, PublishedAt = _clock.UtcNow });
 
-        var result = await new GetPublishedPostsHandler(_uow, _exec).Handle(new GetPublishedPostsQuery(ContentLanguage.En), default);
+        var result = await new GetPublishedPostsHandler(_uow, _exec, _clock).Handle(new GetPublishedPostsQuery(ContentLanguage.En), default);
         Assert.Equal("a", Assert.Single(result.Value!).Slug);
     }
 

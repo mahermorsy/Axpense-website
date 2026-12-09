@@ -1,6 +1,9 @@
 import { SeoRoute, seoMetadata, seoParams } from '@/lib/seo-route';
 
-export const dynamicParams = false;
+// true (not false): these pages show related blog articles, so they are re-rendered when the
+// blog changes; Next 16 answers 404 when such a page is regenerated under dynamicParams=false.
+// Unknown slugs still 404 via notFound() in SeoRoute.
+export const dynamicParams = true;
 export function generateStaticParams() {
   return seoParams('location');
 }

@@ -3,6 +3,7 @@
  * Demo mode is disabled for the public website build.
  */
 import type { AdminPost, AdminUser, Faq, Lead, LeadStatus, Role } from './types';
+import { sectionsToMarkdown } from '@/lib/blog-shared';
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || '').replace(/\/$/, '');
 export const API_MODE = API_URL.length > 0;
@@ -53,6 +54,7 @@ export type PostDto = {
   id: string; slug: string; title: string; excerpt: string; category: string; status: 'draft' | 'published'; language: 'en' | 'ar';
   publishedAt?: string | null; views: number; authorId?: string | null; seoTitle?: string | null; seoDescription?: string | null;
   sections: { heading: string; body: string }[]; createdAt: string; updatedAt?: string | null;
+  content?: string | null; coverImageUrl?: string | null; coverImageAlt?: string | null; authorName?: string | null; tags?: string[] | null;
 };
 export type FaqDto = { id: string; page: string; language: 'en' | 'ar'; question: string; answer: string; isPublished: boolean; sortOrder: number };
 export type UserDto = { id: string; name: string; email: string; role: string; status: 'active' | 'invited' | 'disabled'; lastActiveAt?: string | null; createdAt: string };
@@ -72,14 +74,72 @@ export const fromPost = (d: PostDto): AdminPost => ({
   id: d.id, slug: d.slug, title: d.title, excerpt: d.excerpt, category: d.category, status: d.status, lang: d.language,
   publishedAt: d.publishedAt ? d.publishedAt.slice(0, 10) : '', updatedAt: (d.updatedAt ?? d.createdAt).slice(0, 10),
   views: d.views, authorId: d.authorId ?? '', seoTitle: d.seoTitle ?? undefined, seoDescription: d.seoDescription ?? undefined,
-  sections: d.sections,
+  content: d.content?.trim() ? d.content : sectionsToMarkdown(d.sections),
+  coverImageUrl: d.coverImageUrl ?? undefined, coverImageAlt: d.coverImageAlt ?? undefined,
+  authorName: d.authorName ?? undefined, tags: d.tags ?? [], createdAt: d.createdAt,
 });
 
 export const toPostModel = (p: AdminPost) => ({
   title: p.title, slug: p.slug, excerpt: p.excerpt, category: p.category, status: p.status, language: p.lang,
   publishedAt: p.publishedAt ? `${p.publishedAt}T00:00:00Z` : null, seoTitle: p.seoTitle || null, seoDescription: p.seoDescription || null,
-  sections: p.sections,
+  content: p.content, coverImageUrl: p.coverImageUrl || null, coverImageAlt: p.coverImageAlt || null,
+  authorName: p.authorName || null, tags: p.tags,
 });
+
+// ---------- Media (blog images) ----------
+export type MediaDto = { id: string; url: string; fileName: string; contentType: string; sizeBytes: number };
+export const MEDIA_MAX_BYTES = 5 * 1024 * 1024;
+export const MEDIA_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+/** Client-side check before uploading (the API re-checks the real file content). */
+export function checkImageFile(file: File): string | null {
+  if (!MEDIA_TYPES.includes(file.type)) return 'Use a JPG, PNG or WebP image.';
+  if (file.size > MEDIA_MAX_BYTES) return `The image is ${(file.size / 1024 / 1024).toFixed(1)} MB. The limit is 5 MB.`;
+  return null;
+}
+
+/** Uploads an image to the API (stored in the database). Returns "/media/{id}" in `url`. */
+export async function uploadImage(file: File): Promise<MediaDto> {
+  const problem = checkImageFile(file);
+  if (problem) throw new ApiError(problem, 400);
+  const form = new FormData();
+  form.append('file', file);
+  const token = tokenStore.get();
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}/api/media`, { method: 'POST', headers: token ? { authorization: `Bearer ${token}` } : {}, body: form });
+  } catch {
+    throw new ApiError('Can’t reach the server. Check your connection and try again.', 0);
+  }
+  const data = await res.json().catch(() => undefined);
+  if (!res.ok) {
+    const errors = data?.errors as Record<string, string[]> | undefined;
+    const first = errors ? Object.values(errors).flat()[0] : undefined;
+    throw new ApiError(first || data?.detail || data?.title || `Upload failed (${res.status})`, res.status, errors);
+  }
+  return data as MediaDto;
+}
+
+/**
+ * Asks the website to refresh blog pages and the sitemap (best effort). Called once right away
+ * and once more a few seconds later: if a visitor's request was already rebuilding a page with
+ * the old data while the article was being saved, the second call replaces that stale copy.
+ */
+export async function refreshWebsiteBlog(): Promise<boolean> {
+  const token = tokenStore.get();
+  if (!token) return false;
+  const call = async () => {
+    try {
+      const res = await fetch('/api/revalidate', { method: 'POST', headers: { authorization: `Bearer ${token}` } });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  };
+  const ok = await call();
+  setTimeout(() => { void call(); }, 4000);
+  return ok;
+}
 
 export const fromFaq = (d: FaqDto): Faq => ({ id: d.id, page: d.page, lang: d.language, question: d.question, answer: d.answer, published: d.isPublished, order: d.sortOrder });
 export const toFaqModel = (f: Faq) => ({ page: f.page, language: f.lang, question: f.question, answer: f.answer, isPublished: f.published });

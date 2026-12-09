@@ -7,7 +7,7 @@ const LANG = 'en';
 
 export const metadata: Metadata = buildMetadata({
   title: "Fleet Management Software Pricing",
-  description: "Fleet management software pricing per vehicle: from 200 EGP or $5.75 per vehicle a month, all features included, 20% off annual billing. Start free.",
+  description: "Annual fleet management pricing: 600 EGP per vehicle for the Egypt market or $55 internationally.",
   path: '/pricing',
   arPath: '/ar/pricing',
   pageType: 'page',

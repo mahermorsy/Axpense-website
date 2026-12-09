@@ -2,8 +2,12 @@
 // the footer and hubs are generated from data (no hard-coded link lists).
 import type { Lang } from '@/lib/i18n';
 import { SEO_PAGES, isLive } from './seo';
-import { getPost } from '@/lib/blog';
+import { POSTS } from './blog';
 import { TOOLS } from './tools';
+
+// Hand-written internal links to articles use the original articles in content/blog (these
+// helpers are synchronous). Articles created in the admin are linked from the blog itself.
+const getPost = (slug: string, lang: Lang) => POSTS.find((p) => p.slug === slug && p.language === lang && p.status === 'published');
 
 const STATIC: Record<string, { en: string; ar: string }> = {
   '/pricing': { en: 'Axpense pricing', ar: 'أسعار أكسبنس' },

@@ -13,11 +13,11 @@ export const MENA: SeoPage = {
   meta: {
     en: {
       title: 'Fleet Management Software for the Middle East',
-      description: 'Middle East fleet management software: km-based maintenance, inspections and costs in Arabic and English, from $5.75 per vehicle a month. Book a demo.',
+      description: 'Middle East fleet management software: km-based maintenance, inspections and costs in Arabic and English, at $55 per vehicle per year. Book a demo.',
     },
     ar: {
       title: 'برنامج إدارة الأسطول في الشرق الأوسط',
-      description: 'برنامج إدارة الأسطول في الشرق الأوسط بالعربية والإنجليزية: صيانة بالكيلومتر وفحوصات وتكلفة كل مركبة، من 5.75 دولار للمركبة شهريًا. احجز عرضًا تجريبيًا.',
+      description: 'برنامج إدارة الأسطول في الشرق الأوسط بالعربية والإنجليزية: صيانة بالكيلومتر وفحوصات وتكلفة كل مركبة، بسعر 55 دولارًا للمركبة سنويًا. احجز عرضًا تجريبيًا.',
     },
   },
   h1: { en: 'Fleet Management Software Across the Middle East & North Africa', ar: 'برنامج إدارة الأسطول في الشرق الأوسط وشمال أفريقيا' },
@@ -25,11 +25,11 @@ export const MENA: SeoPage = {
   hero: {
     en: {
       badge: 'Middle East & North Africa',
-      intro: 'Axpense is fleet and asset management built for this region: one system for vehicles, drivers, km-based maintenance, inspections and costs, in Arabic and English. Companies across the Gulf, Jordan and Iraq can start free, with prices from $5.75 per vehicle a month and free onboarding.',
+      intro: 'Axpense is fleet and asset management built for this region: one system for vehicles, drivers, km-based maintenance, inspections and costs, in Arabic and English. Companies across the Gulf, Jordan and Iraq can start free, with prices of $55 per vehicle per year and free onboarding.',
     },
     ar: {
       badge: 'الشرق الأوسط وشمال أفريقيا',
-      intro: 'أكسبنس منصة لإدارة الأسطول والأصول صُممت لهذه المنطقة: نظام واحد للمركبات والسائقين والصيانة حسب الكيلومترات والفحوصات والتكاليف، بالعربية والإنجليزية. تستطيع الشركات في الخليج والأردن والعراق البدء مجانًا، بأسعار تبدأ من 5.75 دولار لكل مركبة شهريًا وتهيئة مجانية.',
+      intro: 'أكسبنس منصة لإدارة الأسطول والأصول صُممت لهذه المنطقة: نظام واحد للمركبات والسائقين والصيانة حسب الكيلومترات والفحوصات والتكاليف، بالعربية والإنجليزية. تستطيع الشركات في الخليج والأردن والعراق البدء مجانًا، بسعر 55 دولارًا لكل مركبة سنويًا وتهيئة مجانية.',
     },
   },
   heroImage: 'dashboard',
@@ -109,24 +109,19 @@ In Iraq, oil and gas, construction and distribution companies run vehicles acros
       {
         kind: 'text',
         heading: 'Pricing in US dollars',
-        body: `Axpense is priced per vehicle per month, with every feature included. The price per vehicle falls as your fleet grows (minimum 5 vehicles). In US dollars:
+        body: `Outside Egypt, Axpense costs $55 per vehicle per year, with every feature included. Billing is annual:
 
-| Vehicles | Per vehicle / month | Example |
-|---|---|---|
-| 5–10 | $10 | 10 vehicles: $100/month |
-| 11–25 | $9 | 25 vehicles: $225/month |
-| 26–50 | $8.25 | 50 vehicles: $412.50/month |
-| 51–100 | $7.50 | 100 vehicles: $750/month |
-| 101–250 | $6.50 | 150 vehicles: $975/month |
-| 251–500 | $5.75 | 300 vehicles: $1,725/month |
-| 500+ | Custom pricing | Talk to Sales |
+| Vehicles | Annual cost |
+|---|---|
+| 1 | $55 |
+| 10 | $550 |
 
-Billing annually saves 20%: $10 a vehicle becomes $96 a year instead of $120. Prices are set for each market rather than converted daily, and local prices are also available in AED, QAR, KWD, BHD and OMR on the [pricing page](/pricing). You can start free with no credit card, onboarding is free, and most teams are live in one day.`,
+The monthly equivalent is approximately $4.58 per vehicle, with annual payment. See the [pricing page](/pricing). You can start free with no credit card, onboarding is free, and most teams are live in one day.`,
       },
       {
         kind: 'text',
         heading: 'Egypt and Saudi Arabia',
-        body: `Egypt and Saudi Arabia have their own pages with local pricing and examples: [fleet management software in Egypt](/locations/egypt), priced in Egyptian pounds, and [fleet management in Saudi Arabia](/locations/saudi-arabia), priced in Saudi riyals. For how the platform works overall, see our [fleet management software](/fleet-management-software) page.`,
+        body: `Egypt and Saudi Arabia have their own pages with local pricing and examples: [fleet management software in Egypt](/locations/egypt), priced in Egyptian pounds, and [fleet management in Saudi Arabia](/locations/saudi-arabia), priced in US dollars. For how the platform works overall, see our [fleet management software](/fleet-management-software) page.`,
       },
     ],
     ar: [
@@ -204,31 +199,26 @@ Billing annually saves 20%: $10 a vehicle becomes $96 a year instead of $120. Pr
       {
         kind: 'text',
         heading: 'الأسعار بالدولار الأمريكي',
-        body: `يُسعَّر أكسبنس لكل مركبة شهريًا، ويشمل كل اشتراك جميع المزايا. وينخفض سعر المركبة كلما كبر أسطولك (الحد الأدنى 5 مركبات). بالدولار الأمريكي:
+        body: `خارج مصر، تكلفة أكسبنس 55 دولارًا لكل مركبة سنويًا، ويشمل كل اشتراك جميع المزايا. الفوترة سنوية:
 
-| عدد المركبات | السعر لكل مركبة شهريًا | مثال |
-|---|---|---|
-| 5–10 | 10 دولارات | 10 مركبات: 100 دولار شهريًا |
-| 11–25 | 9 دولارات | 25 مركبة: 225 دولارًا شهريًا |
-| 26–50 | 8.25 دولار | 50 مركبة: 412.50 دولار شهريًا |
-| 51–100 | 7.50 دولار | 100 مركبة: 750 دولارًا شهريًا |
-| 101–250 | 6.50 دولار | 150 مركبة: 975 دولارًا شهريًا |
-| 251–500 | 5.75 دولار | 300 مركبة: 1,725 دولارًا شهريًا |
-| أكثر من 500 | تسعير خاص | تحدث مع المبيعات |
+| عدد المركبات | التكلفة السنوية |
+|---|---|
+| 1 | 55 دولارًا |
+| 10 | 550 دولارًا |
 
-الدفع السنوي يوفّر 20%: فالمركبة بسعر 10 دولارات شهريًا تكلّف 96 دولارًا سنويًا بدلًا من 120. والأسعار محددة لكل سوق ولا تُحوَّل يوميًا، وتتوفر أيضًا أسعار محلية بالدرهم الإماراتي والريال القطري والدينار الكويتي والدينار البحريني والريال العماني في [صفحة الأسعار](/pricing). يمكنك البدء مجانًا دون بطاقة ائتمان، والتهيئة مجانية، ومعظم الفرق تبدأ العمل خلال يوم واحد.`,
+المعادل الشهري حوالي 4.58 دولار للمركبة، والدفع سنوي. التفاصيل في [صفحة الأسعار](/pricing). يمكنك البدء مجانًا دون بطاقة ائتمان، والتهيئة مجانية، ومعظم الفرق تبدأ العمل خلال يوم واحد.`,
       },
       {
         kind: 'text',
         heading: 'مصر والسعودية',
-        body: `لمصر والسعودية صفحات خاصة بأسعار وأمثلة محلية: [برنامج إدارة الأسطول في مصر](/locations/egypt) بالجنيه المصري، و[نظام إدارة الأسطول في السعودية](/locations/saudi-arabia) بالريال السعودي. ولمعرفة طريقة عمل المنصة ككل، اطّلع على صفحة [برنامج إدارة الأسطول](/fleet-management-software).`,
+        body: `لمصر والسعودية صفحات خاصة بأسعار وأمثلة محلية: [برنامج إدارة الأسطول في مصر](/locations/egypt) بالجنيه المصري، و[نظام إدارة الأسطول في السعودية](/locations/saudi-arabia) بالدولار الأمريكي. ولمعرفة طريقة عمل المنصة ككل، اطّلع على صفحة [برنامج إدارة الأسطول](/fleet-management-software).`,
       },
     ],
   },
   faqs: {
     en: [
       { q: 'Which countries can use Axpense?', a: 'Axpense is available to companies across the Middle East and North Africa, including the UAE, Qatar, Kuwait, Oman, Bahrain, Jordan and Iraq, as well as Egypt and Saudi Arabia, which have their own pages.' },
-      { q: 'How much does Axpense cost outside Egypt and Saudi Arabia?', a: 'Axpense is priced per vehicle per month with every feature included: $10 per vehicle for 5–10 vehicles, falling to $5.75 for 251–500 vehicles, and billing annually saves 20%. Local prices are also available in AED, QAR, KWD, BHD and OMR on the [pricing page](/pricing). Fleets above 500 vehicles get custom pricing, and you can start free with no credit card.' },
+      { q: 'How much does Axpense cost outside Egypt and Saudi Arabia?', a: 'Outside Egypt, including Saudi Arabia, Axpense costs $55 per vehicle per year. See the [pricing page](/pricing). You can start free with no credit card.' },
       { q: 'Can a team with Arabic and English speakers share one system?', a: 'Yes. Each person chooses Arabic or English, and everyone works on the same vehicle records, inspections and reports.' },
       { q: 'How fast can a company in the Gulf get started?', a: 'Most teams are live in one day. Onboarding is free: we help you import your vehicles, set your first service intervals and show your team the routine.' },
       { q: 'Does Axpense suit fleets that drive very long distances?', a: 'Yes. Maintenance is scheduled by kilometres, so vehicles on long routes, such as Muscat to Salalah or Amman to Aqaba, are flagged for service when they reach their interval rather than on a fixed date.' },
@@ -236,7 +226,7 @@ Billing annually saves 20%: $10 a vehicle becomes $96 a year instead of $120. Pr
     ],
     ar: [
       { q: 'ما الدول التي يمكنها استخدام أكسبنس؟', a: 'أكسبنس متاح للشركات في أنحاء الشرق الأوسط وشمال أفريقيا، ومنها الإمارات وقطر والكويت وعُمان والبحرين والأردن والعراق، إضافة إلى مصر والسعودية ولكلٍّ منهما صفحة خاصة.' },
-      { q: 'كم تكلفة أكسبنس خارج مصر والسعودية؟', a: 'يُسعَّر أكسبنس لكل مركبة شهريًا مع كل المزايا: 10 دولارات للمركبة لأسطول من 5 إلى 10 مركبات، وينخفض إلى 5.75 دولار من 251 إلى 500 مركبة، والدفع السنوي يوفّر 20%. وتتوفر أيضًا أسعار محلية بالدرهم الإماراتي والريال القطري والدينار الكويتي والدينار البحريني والريال العماني في [صفحة الأسعار](/pricing). وللأساطيل الأكبر من 500 مركبة تسعير خاص، ويمكنك البدء مجانًا دون بطاقة ائتمان.' },
+      { q: 'كم تكلفة أكسبنس خارج مصر والسعودية؟', a: 'خارج مصر، بما في ذلك السعودية، تكلفة أكسبنس 55 دولارًا للمركبة سنويًا. التفاصيل في [صفحة الأسعار](/pricing). يمكنك البدء مجانًا دون بطاقة ائتمان.' },
       { q: 'هل يمكن لفريق يتحدث العربية والإنجليزية العمل على نظام واحد؟', a: 'نعم. يختار كل شخص العربية أو الإنجليزية، ويعمل الجميع على سجلات المركبات والفحوصات والتقارير نفسها.' },
       { q: 'متى تستطيع شركة في الخليج بدء العمل؟', a: 'تبدأ معظم الفرق العمل خلال يوم واحد. التهيئة مجانية: نساعدك في إدخال مركباتك وضبط أول فترات صيانة وتعريف فريقك بالروتين.' },
       { q: 'هل يناسب أكسبنس الأساطيل التي تقطع مسافات طويلة جدًا؟', a: 'نعم. تُجدول الصيانة حسب الكيلومترات، فتظهر المركبات على الطرق الطويلة، مثل مسقط إلى صلالة أو عمّان إلى العقبة، للصيانة عند بلوغ فترتها لا في تاريخ ثابت.' },

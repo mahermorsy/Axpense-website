@@ -41,7 +41,7 @@ export default function PricingAdminPage() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [del, setDel] = useState<TierRow | null>(null);
-  const [preview, setPreview] = useState(25);
+  const [preview, setPreview] = useState(10);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -77,7 +77,7 @@ export default function PricingAdminPage() {
     annualDiscountPercent: current.annualDiscountPercent,
     tiers: rows.filter((r) => r.isActive).map((r) => ({ min: r.minVehicles, max: r.maxVehicles, monthly: r.monthlyPricePerVehicle, example: r.exampleVehicles ?? undefined })),
   }) : null, [current, rows]);
-  const cfg = previewCurrency ? { ...DEFAULT_PRICING, currencies: [previewCurrency], defaultCurrency: previewCurrency.code, customAbove: Math.max(...rows.filter((r) => r.isActive && r.maxVehicles !== null && r.monthlyPricePerVehicle !== null).map((r) => r.maxVehicles as number), 0), minVehicles: Math.min(...rows.filter((r) => r.isActive).map((r) => r.minVehicles), DEFAULT_PRICING.minVehicles) } : null;
+  const cfg = previewCurrency ? { ...DEFAULT_PRICING, currencies: [previewCurrency], defaultCurrency: previewCurrency.code, customAbove: rows.some((r) => r.isActive && r.maxVehicles === null) ? 1000000 : Math.max(...rows.filter((r) => r.isActive && r.maxVehicles !== null && r.monthlyPricePerVehicle !== null).map((r) => r.maxVehicles as number), 0), minVehicles: Math.min(...rows.filter((r) => r.isActive).map((r) => r.minVehicles), DEFAULT_PRICING.minVehicles) } : null;
   const pq = cfg && previewCurrency ? quote(cfg, previewCurrency, preview) : null;
 
   const setTier = (id: string, patch: Partial<TierRow>) => setTiers((all) => all.map((t) => (t.id === id ? { ...t, ...patch, dirty: true } : t)));
@@ -152,7 +152,7 @@ export default function PricingAdminPage() {
       <PageHeader
         eyebrow="Website pricing"
         title="Pricing"
-        desc="Per-vehicle monthly prices by fleet size for each market currency. Annual billing applies the currency's discount. Changes reach the website's pricing page and calculators without a redeploy."
+        desc="Annual billing by market. The stored monthly value is an equivalent; the visitor pays annually. EGP represents the Egypt market and USD represents the international market."
         actions={<>
           {!API_MODE && <Btn onClick={() => { try { localStorage.removeItem(DEMO_KEY); } catch { /* ignore */ } load(); }}><RotateCcw />Reset demo prices</Btn>}
           <Btn variant="primary" onClick={save} disabled={busy || loading || !dirty}><Save />{busy ? 'Saving…' : 'Save changes'}</Btn>
@@ -225,7 +225,7 @@ export default function PricingAdminPage() {
                     <Field label="Preview: vehicles" htmlFor="preview"><Input id="preview" type="number" min={1} value={preview} onChange={(e) => setPreview(Number(e.target.value) || 1)} className="w-28" /></Field>
                     <p className="text-sm text-foreground">
                       {pq.kind === 'custom' ? 'Custom pricing (Talk to Sales)' : <>
-                        <strong>{money(pq.monthlyTotal, previewCurrency, 'en', 0)}</strong> / month ({money(pq.perVehicleMonthly, previewCurrency, 'en')} × {pq.vehicles}) · <strong>{money(pq.annualTotal, previewCurrency, 'en', 0)}</strong> / year billed annually (saves {money(pq.annualSaving, previewCurrency, 'en', 0)})
+                        <strong>{money(pq.annualTotal, previewCurrency, 'en')}</strong> / year billed annually · approximately {money(pq.perVehicleAnnual / 12, previewCurrency, 'en', 2)} per vehicle / month (annual billing)
                       </>}
                     </p>
                   </div>

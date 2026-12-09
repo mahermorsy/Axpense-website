@@ -3,8 +3,8 @@ import { loadPricing } from '@/lib/pricing-server';
 import type { Lang } from '@/lib/i18n';
 
 const T = {
-  en: { badge: 'Simple Pricing', title1: 'Pay per ', title2: 'vehicle', sub: 'One price per vehicle with every feature included. The bigger your fleet, the less you pay per vehicle.' },
-  ar: { badge: 'أسعار بسيطة', title1: 'ادفع حسب ', title2: 'عدد المركبات', sub: 'سعر واحد لكل مركبة مع كل المميزات. كلما كبر أسطولك قلّ السعر لكل مركبة.' },
+  en: { badge: 'Simple Pricing', title1: 'Pay per ', title2: 'vehicle', sub: 'A clear annual price per vehicle for your market.' },
+  ar: { badge: 'أسعار بسيطة', title1: 'ادفع حسب ', title2: 'عدد المركبات', sub: 'سعر سنوي واضح لكل مركبة حسب السوق.' },
 };
 
 // Homepage pricing section: compact version of the /pricing calculator.
