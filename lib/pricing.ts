@@ -75,7 +75,7 @@ export function quote(config: PricingConfig, currency: PricingCurrency, vehicles
   const annualTotal = round(perVehicleAnnual * vehicles);
   return {
     kind: 'priced', vehicles, tier, perVehicleMonthly: tier.monthly, perVehicleAnnual, monthlyTotal, yearAtMonthly,
-    annualTotal, annualSaving: round(yearAtMonthly - annualTotal), discountPercent: currency.annualDiscountPercent,
+    annualTotal, annualSaving: round((round(tier.monthly * 12) - perVehicleAnnual) * vehicles), discountPercent: currency.annualDiscountPercent,
   };
 }
 
