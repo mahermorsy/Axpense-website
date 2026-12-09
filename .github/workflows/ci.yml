@@ -61,9 +61,34 @@ jobs:
     concurrency:
       group: axpense-website-production
       cancel-in-progress: false
+
     steps:
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.AXPENSE_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.AXPENSE_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/axpense_key
+          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/axpense_key ~/.ssh/known_hosts
+          ssh-keygen -y -P "" -f ~/.ssh/axpense_key > /dev/null
+
       - name: Deploy Axpense website
-        run: echo "Deployment connection is not configured yet."
+        env:
+          AXPENSE_HOST: ${{ secrets.AXPENSE_HOST }}
+          DEPLOY_SHA: ${{ github.sha }}
+        run: |
+          ssh -T \
+            -i ~/.ssh/axpense_key \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=15 \
+            -o ServerAliveInterval=30 \
+            -o ServerAliveCountMax=6 \
+            "root@$AXPENSE_HOST" "deploy $DEPLOY_SHA"
         
   docker:
     runs-on: ubuntu-latest
