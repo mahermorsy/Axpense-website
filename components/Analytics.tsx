@@ -3,6 +3,7 @@
 import Script from 'next/script';
 import { useEffect } from 'react';
 import { ctaId, trackEvent } from '@/lib/analytics';
+import { contactLinkEvent } from '@/lib/analytics-events';
 import { CONSENT_KEY, GA_ID, GTM_ENABLED, GTM_ID } from '@/lib/consent';
 import type { Lang } from '@/lib/i18n';
 import { ConsentBanner } from './ConsentBanner';
@@ -22,15 +23,14 @@ export function Analytics({ lang = 'en' }: { lang?: Lang }) {
       const a = (e.target as HTMLElement | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       if (!a) return;
       const href = a.getAttribute('href') || '';
-      if (href.startsWith('mailto:')) return trackEvent('email_click', { link_url: href });
-      if (href.startsWith('tel:')) return trackEvent('phone_click', { link_url: href });
-      if (/wa\.me|whatsapp\.com/.test(href)) return trackEvent('whatsapp_click', { link_url: href });
+      const contactEvent = contactLinkEvent(href);
+      if (contactEvent) return trackEvent(contactEvent);
       const isCta = a.dataset.ctaId || /(^|\/)(demo|contact|pricing)$/.test(href.split(/[?#]/)[0]) || /bg-gradient-to-r/.test(a.className);
       if (!isCta) return;
       const position = (a.closest('[data-cta-position]') as HTMLElement | null)?.dataset.ctaPosition
         || a.dataset.ctaPosition
         || (a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : a.closest('main section:first-of-type') ? 'hero' : 'body');
-      trackEvent('cta_click', { cta_id: a.dataset.ctaId || ctaId(href), cta_position: position, link_url: href });
+      trackEvent('cta_click', { cta_id: a.dataset.ctaId || ctaId(href), cta_position: position });
     };
     document.addEventListener('click', onClick, { capture: true });
     return () => document.removeEventListener('click', onClick, { capture: true });

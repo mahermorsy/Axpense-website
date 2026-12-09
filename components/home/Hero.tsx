@@ -65,6 +65,7 @@ export function Hero({ lang = 'en' }: { lang?: Lang }) {
           <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-elevated">
             <Image src="/screens/dashboard.webp" alt={t.alt} width={1920} height={1200} priority sizes="(max-width: 1200px) 100vw, 1152px" className="h-auto w-full" />
           </div>
+          <figcaption className="relative mt-3 text-sm text-muted-foreground">{lang === 'ar' ? 'تصميم توضيحي للمنتج ببيانات تجريبية.' : 'Illustrative product mockup with sample data.'}</figcaption>
         </figure>
       </div>
     </section>

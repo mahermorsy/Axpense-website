@@ -7,8 +7,8 @@ type Industry = { icon: LucideIcon; href: string; en: Copy; ar: Copy };
 
 const INDUSTRIES: Industry[] = [
   { icon: Truck, href: '/industries/logistics',
-    en: { title: 'Logistics & Transportation', desc: 'Optimize fleet operations, reduce fuel costs, and ensure vehicle compliance.', points: ['Real-time GPS tracking', 'Route optimization', 'Driver management'] },
-    ar: { title: 'اللوجستيات والنقل', desc: 'حسّن تشغيل الأسطول، وقلّل تكاليف الوقود، وحافظ على التزام المركبات.', points: ['تتبع GPS لحظي', 'تحسين المسارات', 'إدارة السائقين'] } },
+    en: { title: 'Logistics & Transportation', desc: 'Optimize fleet operations, reduce fuel costs, and ensure vehicle compliance.', points: ['Vehicle records', 'Maintenance schedules', 'Driver management'] },
+    ar: { title: 'اللوجستيات والنقل', desc: 'حسّن تشغيل الأسطول، وقلّل تكاليف الوقود، وحافظ على التزام المركبات.', points: ['سجلات المركبات', 'جداول الصيانة', 'إدارة السائقين'] } },
   { icon: HardHat, href: '/industries/construction',
     en: { title: 'Construction', desc: 'Track heavy equipment, manage tool inventory, and schedule maintenance.', points: ['Equipment utilization', 'Project-based tracking', 'Safety compliance'] },
     ar: { title: 'المقاولات والإنشاءات', desc: 'تتبع المعدات الثقيلة، وأدر مخزون الأدوات، وجدول الصيانة.', points: ['استغلال المعدات', 'متابعة حسب المشروع', 'الالتزام بالسلامة'] } },
