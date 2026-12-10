@@ -93,14 +93,19 @@ Egyptian teams talk about إدارة الأسطول (fleet management), صيان
       {
         kind: 'text',
         heading: 'Pricing in Egyptian pounds',
-        body: `Axpense is priced at 600 EGP per vehicle per year in Egypt, with every feature included. Billing is annual:
+        body: `Axpense is priced per vehicle per month in EGP, with every feature included. The price per vehicle falls as your fleet grows (minimum 5 vehicles):
 
-| Vehicles | Annual cost |
-|---|---|
-| 1 | 600 EGP |
-| 10 | 6,000 EGP |
+| Vehicles | Per vehicle / month | Example |
+|---|---|---|
+| 5–10 | 350 EGP | 10 vehicles: 3,500 EGP/month |
+| 11–25 | 320 EGP | 25 vehicles: 8,000 EGP/month |
+| 26–50 | 290 EGP | 50 vehicles: 14,500 EGP/month |
+| 51–100 | 260 EGP | 100 vehicles: 26,000 EGP/month |
+| 101–250 | 230 EGP | 150 vehicles: 34,500 EGP/month |
+| 251–500 | 200 EGP | 300 vehicles: 60,000 EGP/month |
+| 500+ | Custom pricing | Talk to Sales |
 
-The monthly equivalent is 50 EGP per vehicle; payment is annual. You can start free with no credit card, and onboarding is free. See the [pricing page](/pricing) for details.`,
+Billing annually saves 20%: 350 EGP a vehicle becomes 3,360 EGP a year instead of 4,200. You can start free with no credit card, and onboarding is free. See the [pricing page](/pricing) for details.`,
       },
       {
         kind: 'steps',
@@ -176,14 +181,19 @@ The monthly equivalent is 50 EGP per vehicle; payment is annual. You can start f
       {
         kind: 'text',
         heading: 'الأسعار بالجنيه المصري',
-        body: `يُسعَّر أكسبنس في مصر بـ600 جنيه لكل مركبة سنويًا، ويشمل كل اشتراك جميع المزايا. الفوترة سنوية:
+        body: `يُسعَّر أكسبنس بالجنيه لكل مركبة شهريًا، ويشمل كل اشتراك جميع المزايا. وينخفض سعر المركبة كلما كبر أسطولك (الحد الأدنى 5 مركبات):
 
-| عدد المركبات | التكلفة السنوية |
-|---|---|
-| 1 | 600 ج.م |
-| 10 | 6,000 ج.م |
+| عدد المركبات | السعر لكل مركبة شهريًا | مثال |
+|---|---|---|
+| 5–10 | 350 ج.م | 10 مركبات: 3,500 ج.م شهريًا |
+| 11–25 | 320 ج.م | 25 مركبة: 8,000 ج.م شهريًا |
+| 26–50 | 290 ج.م | 50 مركبة: 14,500 ج.م شهريًا |
+| 51–100 | 260 ج.م | 100 مركبة: 26,000 ج.م شهريًا |
+| 101–250 | 230 ج.م | 150 مركبة: 34,500 ج.م شهريًا |
+| 251–500 | 200 ج.م | 300 مركبة: 60,000 ج.م شهريًا |
+| أكثر من 500 | تسعير خاص | تحدث مع المبيعات |
 
-المعادل الشهري 50 جنيهًا للمركبة، والدفع سنوي. يمكنك البدء مجانًا دون بطاقة ائتمان، والتهيئة مجانية. التفاصيل في [صفحة الأسعار](/pricing).`,
+الدفع السنوي يوفّر 20%: فالمركبة بسعر 350 ج.م شهريًا تكلّف 3,360 ج.م سنويًا بدلًا من 4,200. يمكنك البدء مجانًا دون بطاقة ائتمان، والتهيئة مجانية. التفاصيل في [صفحة الأسعار](/pricing).`,
       },
       {
         kind: 'steps',
@@ -204,14 +214,14 @@ The monthly equivalent is 50 EGP per vehicle; payment is annual. You can start f
   faqs: {
     en: [
       { q: 'Is Axpense available for companies in Egypt?', a: 'Yes. Axpense is built for companies in Egypt, Saudi Arabia and the wider Middle East, with an Arabic and English interface and prices in Egyptian pounds.' },
-      { q: 'How much does Axpense cost in Egypt?', a: 'Axpense costs 600 EGP per vehicle per year in Egypt. For example, 10 vehicles cost 6,000 EGP annually. You can start free with no credit card. See the [pricing page](/pricing).' },
+      { q: 'How much does Axpense cost in Egypt?', a: 'Axpense is priced per vehicle per month with every feature included: 350 EGP per vehicle for 5–10 vehicles, falling to 200 EGP for 251–500 vehicles. For example, 25 vehicles cost 8,000 EGP a month, or 76,800 EGP a year billed annually (20% less). Fleets above 500 vehicles get custom pricing, and you can start free with no credit card. See the [pricing page](/pricing).' },
       { q: 'Can our drivers and workshop staff use Axpense in Arabic?', a: 'Yes. Each person can use Arabic or English, and both languages work on the same vehicle records, so reports in English and entries in Arabic stay in one place.' },
       { q: 'We run vehicles from several branches. Can one team see them all?', a: 'Yes. All of the company’s vehicles sit in one registry, so the fleet team sees every vehicle, service and expense regardless of which city it runs in.' },
       { q: 'How quickly can we get started?', a: 'Most teams are live in one day. Onboarding is free: we help you import your vehicle list, set the first service intervals and show your team the daily routine.' },
     ],
     ar: [
       { q: 'هل أكسبنس متاح للشركات في مصر؟', a: 'نعم. صُمم أكسبنس للشركات في مصر والسعودية والشرق الأوسط، بواجهة عربية وإنجليزية وأسعار بالجنيه المصري.' },
-      { q: 'كم تكلفة أكسبنس في مصر؟', a: 'تكلفة أكسبنس في مصر 600 جنيه لكل مركبة سنويًا؛ فمثلًا تكلّف 10 مركبات 6,000 جنيه سنويًا. يمكنك البدء مجانًا دون بطاقة ائتمان. التفاصيل في [صفحة الأسعار](/pricing).' },
+      { q: 'كم تكلفة أكسبنس في مصر؟', a: 'يُسعَّر أكسبنس لكل مركبة شهريًا مع كل المزايا: 350 جنيهًا للمركبة لأسطول من 5 إلى 10 مركبات، وينخفض إلى 200 جنيه من 251 إلى 500 مركبة. فمثلًا تكلّف 25 مركبة 8,000 جنيه شهريًا، أو 76,800 جنيه سنويًا عند الدفع السنوي (أقل بنسبة 20%). وللأساطيل الأكبر من 500 مركبة تسعير خاص، ويمكنك البدء مجانًا دون بطاقة ائتمان. التفاصيل في [صفحة الأسعار](/pricing).' },
       { q: 'هل يستطيع السائقون وفريق الورشة استخدام البرنامج بالعربية؟', a: 'نعم. يستطيع كل شخص استخدام العربية أو الإنجليزية، واللغتان تعملان على سجلات السيارات نفسها، فتبقى التقارير الإنجليزية والإدخالات العربية في مكان واحد.' },
       { q: 'لدينا سيارات في عدة فروع، هل يراها فريق واحد كلها؟', a: 'نعم. كل سيارات الشركة في سجل واحد، فيرى فريق الأسطول كل سيارة وكل صيانة وكل مصروف أيًّا كانت المدينة التي تعمل فيها.' },
       { q: 'متى نستطيع البدء؟', a: 'تبدأ معظم الفرق العمل خلال يوم واحد. التهيئة مجانية: نساعدك في إدخال قائمة السيارات وضبط أول فترات صيانة وتعريف فريقك بالروتين اليومي.' },

@@ -22,7 +22,7 @@ export function LeadFormView({ kind, lang }: { kind: 'contact' | 'demo'; lang: L
     <Section>
       <SectionHead as="h1" eyebrow={c.eyebrow} title={c.title} description={c.desc} center />
       <div className="card-app mx-auto max-w-2xl p-6 shadow-card sm:p-8">
-        <LeadForm lang={lang} intent={kind} />
+        <LeadForm lang={lang} />
       </div>
     </Section>
     </>

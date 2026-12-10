@@ -1,5 +1,5 @@
 import { BookOpen, CalendarDays, Layers } from 'lucide-react';
-import { getPosts, formatPostDate } from '@/lib/blog';
+import { getPosts, hasTwin, formatPostDate } from '@/lib/blog';
 import { CtaBand, PageHero } from '@/components/ui/AppSections';
 import { BlogCard, FeaturedPostCard, categoryLabel } from '@/components/blog/BlogCard';
 import { primaryCta } from '@/lib/cta';
@@ -10,27 +10,23 @@ const T = {
   en: {
     hero: { badge: 'Blog', title: 'Insights on fleet &', accent: 'asset management', subtitle: 'Practical guides on fleet operations, maintenance, expenses, and asset management for teams in Egypt and MENA.' },
     articles: 'Articles', latestPublish: 'Latest publish', categories: 'Categories', latest: 'Latest ', latestAccent: 'articles',
-    empty: 'New articles are on the way. Check back soon.',
     cta: { title: 'Ready to put this into', accent: 'practice?', subtitle: 'See how Axpense handles fleet, maintenance, spare parts and expenses in one platform.', sales: 'Talk to Sales' },
   },
   ar: {
     hero: { badge: 'المدونة', title: 'رؤى حول إدارة', accent: 'الأسطول والأصول', subtitle: 'أدلة عملية حول تشغيل الأسطول والصيانة والمصروفات وإدارة الأصول لفرق التشغيل في مصر ومنطقة الشرق الأوسط وشمال أفريقيا.' },
     articles: 'مقالات', latestPublish: 'آخر نشر', categories: 'تصنيفات', latest: 'أحدث ', latestAccent: 'المقالات',
-    empty: 'مقالات جديدة في الطريق. تابعنا قريبًا.',
     cta: { title: 'هل أنت مستعد لتطبيق', accent: 'ذلك عمليًا؟', subtitle: 'شاهد كيف يدير أكسبنس الأسطول والصيانة وقطع الغيار والمصروفات في منصة واحدة.', sales: 'تحدث مع المبيعات' },
   },
 };
 
-export async function BlogIndexView({ lang }: { lang: Lang }) {
+export function BlogIndexView({ lang }: { lang: Lang }) {
   const t = T[lang];
-  const posts = await getPosts(lang);
+  const posts = getPosts(lang);
   // Arabic readers also see the English-only guides, labelled as English.
-  const arSlugs = new Set(posts.map((p) => p.slug));
-  const englishOnly = lang === 'ar' ? (await getPosts('en')).filter((p) => !arSlugs.has(p.slug)) : [];
+  const englishOnly = lang === 'ar' ? getPosts('en').filter((p) => !hasTwin(p.slug, 'en')) : [];
   const [featured, ...rest] = posts;
   const categories = Array.from(new Set([...posts, ...englishOnly].map((p) => p.category)));
-  const newest = posts[0] ?? englishOnly[0];
-  const latestDate = newest ? formatPostDate(newest.publishedAt, lang, 'long').replace(/,?\s*[\d٠-٩]{4}$/, '') : '—';
+  const latestDate = formatPostDate(posts[0].updatedAt, lang, 'long').replace(/,?\s*[\d٠-٩]{4}$/, '');
   const stats = [
     { icon: BookOpen, value: String(posts.length + englishOnly.length), label: t.articles },
     { icon: CalendarDays, value: latestDate, label: t.latestPublish },
@@ -45,9 +41,9 @@ export async function BlogIndexView({ lang }: { lang: Lang }) {
       <section className="-mt-10 pb-4">
         <div className="mx-auto grid max-w-3xl grid-cols-3 gap-3 px-5 sm:gap-6 sm:px-7">
           {stats.map(({ icon: Icon, value, label }) => (
-            <div key={label} className="min-w-0 rounded-2xl border border-border bg-card p-2 text-center shadow-card sm:p-6">
+            <div key={label} className="rounded-2xl border border-border bg-card p-4 text-center shadow-card sm:p-6">
               <Icon className="mx-auto mb-2 h-5 w-5 text-primary" aria-hidden="true" />
-              <div className="break-words text-sm font-bold text-foreground sm:text-2xl">{value}</div>
+              <div className="text-xl font-bold text-foreground sm:text-2xl">{value}</div>
               <p className="text-xs text-muted-foreground sm:text-sm">{label}</p>
             </div>
           ))}
@@ -56,9 +52,7 @@ export async function BlogIndexView({ lang }: { lang: Lang }) {
 
       <section className="py-16">
         <div className="mx-auto max-w-wrap px-5 sm:px-7">
-          {featured
-            ? <FeaturedPostCard post={featured} lang={lang} />
-            : <p className="rounded-2xl border border-dashed border-border bg-card p-10 text-center text-muted-foreground">{t.empty}</p>}
+          <FeaturedPostCard post={featured} lang={lang} />
         </div>
       </section>
 

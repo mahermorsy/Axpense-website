@@ -176,7 +176,7 @@ Managers can move from the fleet total to a single vehicle’s expense list in a
         heading: 'Try the numbers before you set anything up',
         body: `> Want a quick answer for one vehicle? Enter its costs, kilometres, purchase price and resale value in our free [fleet cost per km and TCO calculator](/resources/fleet-cost-calculator). It uses the same formulas as this page.
 
-When you are ready to track costs for the whole fleet, Axpense is billed annually at 600 EGP per vehicle in Egypt and $55 per vehicle outside Egypt, with every feature included. You can start free, and onboarding is free. See the [pricing page](/pricing) for details.`,
+When you are ready to track costs for the whole fleet, Axpense is priced per vehicle per month with every feature included: 350 EGP, 38 SAR or $10 per vehicle for 5–10 vehicles, and less per vehicle as the fleet grows. You can start free, and onboarding is free. See the [pricing page](/pricing) for details.`,
       },
     ],
     ar: [
@@ -321,7 +321,7 @@ When you are ready to track costs for the whole fleet, Axpense is billed annuall
         heading: 'جرّب الأرقام قبل أي إعداد',
         body: `> تريد إجابة سريعة لسيارة واحدة؟ أدخل تكاليفها وكيلومتراتها وسعر شرائها وقيمة إعادة بيعها في [حاسبة تكلفة الكيلومتر والتكلفة الإجمالية للملكية](/resources/fleet-cost-calculator) المجانية، وهي تستخدم المعادلات نفسها الموجودة في هذه الصفحة.
 
-وعندما تكون جاهزًا لمتابعة تكاليف الأسطول كله، تكلفة أكسبنس السنوية لكل مركبة 600 جنيه في مصر و55 دولارًا خارج مصر، مع كل المزايا. يمكنك البدء مجانًا، والتهيئة مجانية. التفاصيل في [صفحة الأسعار](/pricing).`,
+وعندما تكون جاهزًا لمتابعة تكاليف الأسطول كله، يُسعَّر أكسبنس لكل مركبة شهريًا مع كل المزايا: 350 جنيهًا أو 38 ريالًا أو 10 دولارات للمركبة لأسطول من 5 إلى 10 مركبات، ويقل سعر المركبة كلما كبر الأسطول. يمكنك البدء مجانًا، والتهيئة مجانية. التفاصيل في [صفحة الأسعار](/pricing).`,
       },
     ],
   },

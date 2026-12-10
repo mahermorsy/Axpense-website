@@ -1,4 +1,4 @@
-import type { StaticBlogPost as BlogPost } from '@/lib/blog-shared';
+import type { BlogPost } from '@/lib/blog';
 
 export const VEHICLE_COST_PER_KM: BlogPost = {
   slug: 'vehicle-cost-per-km',

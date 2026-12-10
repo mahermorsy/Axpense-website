@@ -1,4 +1,4 @@
-import type { StaticBlogPost as BlogPost } from '@/lib/blog-shared';
+import type { BlogPost } from '@/lib/blog';
 
 export const PREVENTIVE_VS_REACTIVE_MAINTENANCE: BlogPost = {
   slug: 'preventive-vs-reactive-maintenance',

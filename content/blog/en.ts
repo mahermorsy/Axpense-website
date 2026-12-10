@@ -1,4 +1,4 @@
-import type { StaticBlogPost as BlogPost } from '@/lib/blog-shared';
+import type { BlogPost } from '@/lib/blog';
 import { WHAT_IS_FLEET_MANAGEMENT_SOFTWARE } from './en/what-is-fleet-management-software';
 import { KM_BASED_PREVENTIVE_MAINTENANCE } from './en/km-based-preventive-maintenance';
 import { VEHICLE_COST_PER_KM } from './en/vehicle-cost-per-km';

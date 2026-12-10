@@ -77,23 +77,16 @@ public static class DbInitializer
         if (config.GetValue("Seed:WebsiteContent", true))
         {
             var dir = Path.Combine(AppContext.BaseDirectory, "Persistence", "Seed");
-            var seedPosts = File.Exists(Path.Combine(dir, "blog-posts.json"))
-                ? JsonSerializer.Deserialize<List<SeedPost>>(await File.ReadAllTextAsync(Path.Combine(dir, "blog-posts.json"), ct), Json) ?? new()
-                : new List<SeedPost>();
-            if (!await db.BlogPosts.IgnoreQueryFilters().AnyAsync(ct) && seedPosts.Count > 0)
+            if (!await db.BlogPosts.IgnoreQueryFilters().AnyAsync(ct) && File.Exists(Path.Combine(dir, "blog-posts.json")))
             {
-                db.BlogPosts.AddRange(seedPosts.Select(p => new BlogPost
+                var posts = JsonSerializer.Deserialize<List<SeedPost>>(await File.ReadAllTextAsync(Path.Combine(dir, "blog-posts.json"), ct), Json) ?? new();
+                db.BlogPosts.AddRange(posts.Select(p => new BlogPost
                 {
                     Slug = p.Slug, Title = p.Title, Excerpt = p.Excerpt, Category = p.Category,
                     Language = p.Language, Status = PostStatus.Published,
                     PublishedAt = DateTime.SpecifyKind(DateTime.Parse(p.PublishedAt), DateTimeKind.Utc),
-                    Content = SeedContent(p), SeoTitle = p.SeoTitle, SeoDescription = p.SeoDescription,
-                    AuthorName = p.AuthorName, Tags = p.Tags ?? new(),
+                    Sections = p.Sections,
                 }));
-            }
-            else
-            {
-                await BackfillPostsAsync(db, seedPosts, ct);
             }
             if (!await db.Faqs.IgnoreQueryFilters().AnyAsync(ct) && File.Exists(Path.Combine(dir, "faqs.json")))
             {
@@ -130,31 +123,7 @@ public static class DbInitializer
         }
     }
 
-    /// <summary>
-    /// Articles saved before the Markdown editor have an empty <see cref="BlogPost.Content"/>.
-    /// Fill it (and the SEO fields, author and tags the first import left out) so the website
-    /// can read everything from the database. Rows already saved with the editor are not touched.
-    /// </summary>
-    private static async Task BackfillPostsAsync(AppDbContext db, List<SeedPost> seed, CancellationToken ct)
-    {
-        var legacy = await db.BlogPosts.Where(p => p.Content == "").ToListAsync(ct);
-        foreach (var post in legacy)
-        {
-            var s = seed.FirstOrDefault(x => x.Slug == post.Slug && x.Language == post.Language);
-            post.Content = post.Sections.Count > 0 ? BlogPost.SectionsToMarkdown(post.Sections) : s is null ? "" : SeedContent(s);
-            if (s is null) continue;
-            post.SeoTitle ??= s.SeoTitle;
-            post.SeoDescription ??= s.SeoDescription;
-            post.AuthorName ??= s.AuthorName;
-            if (post.Tags.Count == 0 && s.Tags is { Count: > 0 }) post.Tags = s.Tags;
-        }
-    }
-
-    private static string SeedContent(SeedPost p) =>
-        string.IsNullOrWhiteSpace(p.Content) ? BlogPost.SectionsToMarkdown(p.Sections ?? new()) : p.Content;
-
-    private sealed record SeedPost(string Slug, string Title, string Excerpt, string Category, ContentLanguage Language, string PublishedAt,
-        List<BlogSection>? Sections, string? Content, string? SeoTitle, string? SeoDescription, string? AuthorName, List<string>? Tags);
+    private sealed record SeedPost(string Slug, string Title, string Excerpt, string Category, ContentLanguage Language, string PublishedAt, List<BlogSection> Sections);
     private sealed record SeedName(string En, string Ar);
     private sealed record SeedTier(int Min, int? Max, decimal? Monthly, int? Example);
     private sealed record SeedCurrency(string Code, string Flag, string Symbol, string SymbolAr, SeedName Name, int Decimals, decimal AnnualDiscountPercent, List<SeedTier> Tiers);

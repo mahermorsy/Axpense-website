@@ -20,11 +20,7 @@ function pair(enPath: string, lastModified: string, priority: number, codes = { 
   ];
 }
 
-// Blog URLs come from the live articles (drafts and scheduled posts are never listed). The
-// sitemap is refreshed every 5 min and immediately after an admin change (/api/revalidate).
-export const revalidate = 300;
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const out: MetadataRoute.Sitemap = [];
   // /demo redirects to the demo modal (/?demo=1), so it is not listed.
   for (const [path, date] of Object.entries(PAGE_UPDATED)) if (path !== '/demo') out.push(...pair(path, date, path === '/' ? 1 : 0.6));
@@ -34,12 +30,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   for (const t of TOOLS) out.push(...pair(t.path, t.updatedAt, 0.6));
 
-  const [enPosts, arPosts] = await Promise.all([getPosts('en'), getPosts('ar')]);
-  const arBySlug = new Map(arPosts.map((p) => [p.slug, p]));
-  for (const post of enPosts) {
+  const ar = new Set(getPosts('ar').map((p) => p.slug));
+  for (const post of getPosts('en')) {
     const en = absoluteUrl(`/blog/${post.slug}`);
-    const arPost = arBySlug.get(post.slug);
-    if (arPost) {
+    if (ar.has(post.slug)) {
+      const arPost = getPosts('ar').find((p) => p.slug === post.slug)!;
       const languages = { en, ar: absoluteUrl(`/ar/blog/${post.slug}`), 'x-default': en };
       out.push({ url: en, lastModified: post.updatedAt, priority: 0.5, alternates: { languages } });
       out.push({ url: absoluteUrl(`/ar/blog/${post.slug}`), lastModified: arPost.updatedAt, priority: 0.5, alternates: { languages } });
@@ -47,8 +42,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       out.push({ url: en, lastModified: post.updatedAt, priority: 0.5 });
     }
   }
-  // Arabic-only articles (no English twin).
-  const enSlugs = new Set(enPosts.map((p) => p.slug));
-  for (const post of arPosts) if (!enSlugs.has(post.slug)) out.push({ url: absoluteUrl(`/ar/blog/${post.slug}`), lastModified: post.updatedAt, priority: 0.5 });
   return out;
 }

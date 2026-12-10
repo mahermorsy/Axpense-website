@@ -67,7 +67,6 @@ export function WhyAxpense({ lang = 'en' }: { lang?: Lang }) {
           </div>
           {/* Floating readout card */}
           <div className="absolute -bottom-2 start-4 end-4 rounded-3xl border border-border bg-card p-4 shadow-elevated sm:end-auto sm:w-[420px] sm:p-6 lg:-start-10">
-            <p className="mb-3 text-xs text-muted-foreground">{ar ? 'تصميم توضيحي وأرقام تجريبية' : 'Illustrative mockup and sample figures'}</p>
             <div className="flex flex-col gap-3">
               {rows.map(({ icon: Icon, label, value, warn }) => (
                 <div key={label} className="flex items-center justify-between gap-4 rounded-2xl bg-muted/60 px-4 py-3.5">

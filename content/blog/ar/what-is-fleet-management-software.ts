@@ -1,5 +1,5 @@
 // needs-native-review: Arabic written by Claude
-import type { StaticBlogPost as BlogPost } from '@/lib/blog-shared';
+import type { BlogPost } from '@/lib/blog';
 
 export const WHAT_IS_FLEET_MANAGEMENT_SOFTWARE: BlogPost = {
   slug: 'what-is-fleet-management-software',

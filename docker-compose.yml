@@ -44,9 +44,6 @@ services:
       context: .
       args:
         NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:8080}
-        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
-        NEXT_PUBLIC_GTM_ID: ${NEXT_PUBLIC_GTM_ID:-}
-        NEXT_PUBLIC_ENABLE_GTM: ${NEXT_PUBLIC_ENABLE_GTM:-true}
     environment:
       # Server-side calls (lead form) go straight to the API container.
       API_INTERNAL_URL: http://api:8080

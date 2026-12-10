@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { trackEvent } from '@/lib/analytics';
-import { leadCompletionEvent, type LeadIntent } from '@/lib/analytics-events';
 import type { Lang } from '@/lib/i18n';
 import { DEFAULT_PRICING } from '@/content/pricing';
 import { getCurrency, money, quote, type Billing } from '@/lib/pricing';
@@ -36,14 +35,13 @@ const T = {
   },
 };
 
-export function LeadForm({ lang = 'en', onDone, intent = 'general' }: { lang?: Lang; onDone?: () => void; intent?: LeadIntent }) {
+export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => void }) {
   const t = T[lang];
   const formName = lang === 'ar' ? 'lead_ar' : 'lead';
   const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const plan = usePlanFromUrl(lang);
   const [error, setError] = useState('');
   const started = useRef(false);
-  const submitting = useRef(false);
   const pathname = usePathname();
 
   function handleFirstFocus() {
@@ -54,10 +52,8 @@ export function LeadForm({ lang = 'en', onDone, intent = 'general' }: { lang?: L
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (submitting.current) return;
     const form = e.currentTarget;
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    submitting.current = true;
     setState('sending');
     setError('');
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
@@ -66,15 +62,13 @@ export function LeadForm({ lang = 'en', onDone, intent = 'general' }: { lang?: L
       const result = await response.json();
       if (!response.ok) throw new Error(t.errors[result.code] || (lang === 'en' ? result.error : '') || t.fallback);
       setState('success');
-      const kind = leadCompletionEvent(intent);
-      trackEvent('lead_submit', { form: formName });
-      if (kind) trackEvent(kind, { form: formName });
+      const kind = /\/demo$/.test(pathname || '') ? 'demo_request' : /\/contact$/.test(pathname || '') ? 'contact_submit' : null;
+      trackEvent('lead_submit', { form: formName, industry: data.industry });
+      if (kind) trackEvent(kind, { form: formName, industry: data.industry });
       form.reset();
     } catch (err) {
       setState('error');
       setError(err instanceof Error && err.message ? err.message : t.fallback);
-    } finally {
-      submitting.current = false;
     }
   }
 

@@ -93,7 +93,7 @@ public static class PricingCalculator
         var monthlyTotal = monthly * count;
         var perYear = AnnualPerVehicle(monthly, currency.AnnualDiscountPercent);
         var annualTotal = perYear * count;
-        var saving = (AnnualPerVehicle(monthly, 0m) - perYear) * count;
+        var saving = monthlyTotal * 12m - annualTotal;
         return new PricingQuoteDto(currency.Code, billing, count, false, tier.MinVehicles, tier.MaxVehicles, monthly, perYear,
             monthlyTotal, annualTotal, saving, billing == BillingCycle.Annual ? annualTotal : monthlyTotal);
     }

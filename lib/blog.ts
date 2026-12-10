@@ -1,100 +1,64 @@
-/**
- * Blog data for the public website.
- *
- * Source of truth: the .NET API (`GET /api/public/blog?language=xx`), i.e. the same
- * BlogPosts table the admin edits. Only live articles come back (published, publish date
- * reached). Responses are cached with the `blog` tag; the admin calls /api/revalidate after
- * every change, so new/edited/unpublished articles show up immediately.
- *
- * Fallback: when no API is configured (CI, local preview without the backend) or it can't
- * be reached during a build, the articles in content/blog/*.ts are used so the site still
- * builds. content/blog also keeps website-only extras (FAQ schema, related pages) that are
- * merged into API articles by slug + language.
- */
-import { cache } from 'react';
-import { POSTS as STATIC_POSTS } from '@/content/blog';
+import type { Faq } from './seo-page';
 import type { Lang } from './i18n';
-import { sectionsToMarkdown, type BlogPost } from './blog-shared';
+import { POSTS } from '@/content/blog';
 
-export * from './blog-shared';
+/**
+ * Blog content. Fields mirror the backend BlogPost entity (Slug, Title, Excerpt,
+ * Category, Language, Status, PublishedAt, SeoTitle, SeoDescription, Sections
+ * with Heading + Body) so moving to /api/public/blog is a data copy
+ * (see scripts/export-seeds.ts). Website-only extras: updatedAt,
+ * primaryKeyword, faqs, relatedPages.
+ *
+ * Section 0 is the direct answer (2–3 sentences). Bodies are markdown-lite.
+ */
+export type BlogSection = { heading: string; body: string };
+export type BlogCategory = 'fleet-management' | 'fleet-maintenance' | 'fleet-costs' | 'fleet-inspections' | 'asset-management';
 
-export const BLOG_TAG = 'blog';
-/** Seconds before a cached blog response is refreshed even without an admin change. */
-export const BLOG_REVALIDATE = 300;
-
-const API_URL = (process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL || '').replace(/\/$/, '');
-
-type PostDto = {
-  slug: string; title: string; excerpt: string; category: string; status: string; language: Lang;
-  publishedAt?: string | null; createdAt: string; updatedAt?: string | null;
-  seoTitle?: string | null; seoDescription?: string | null;
-  content?: string | null; sections?: { heading: string; body: string }[];
-  coverImageUrl?: string | null; coverImageAlt?: string | null; authorName?: string | null; tags?: string[] | null;
+export type BlogPost = {
+  slug: string;
+  language: Lang;
+  title: string;
+  /** Listing summary (backend: Excerpt). */
+  excerpt: string;
+  category: BlogCategory;
+  status: 'published' | 'draft';
+  publishedAt: string;
+  updatedAt: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  primaryKeyword: string;
+  sections: BlogSection[];
+  faqs?: Faq[];
+  /** English paths: first entry must be the commercial page the article supports. */
+  relatedPages: string[];
 };
 
-const extrasFor = (slug: string, lang: Lang) => STATIC_POSTS.find((p) => p.slug === slug && p.language === lang);
+export const CATEGORIES: Record<BlogCategory, { en: string; ar: string }> = {
+  'fleet-management': { en: 'Fleet Management', ar: 'إدارة الأسطول' },
+  'fleet-maintenance': { en: 'Fleet Maintenance', ar: 'صيانة الأسطول' },
+  'fleet-costs': { en: 'Fleet Costs', ar: 'تكاليف الأسطول' },
+  'fleet-inspections': { en: 'Fleet Inspections', ar: 'فحص المركبات' },
+  'asset-management': { en: 'Asset Management', ar: 'إدارة الأصول' },
+};
 
-function fromDto(d: PostDto): BlogPost {
-  const extras = extrasFor(d.slug, d.language);
-  const published = d.publishedAt || d.createdAt;
-  return {
-    slug: d.slug,
-    language: d.language,
-    title: d.title,
-    excerpt: d.excerpt,
-    category: d.category,
-    status: 'published',
-    publishedAt: published,
-    updatedAt: d.updatedAt && d.updatedAt > published ? d.updatedAt : published,
-    seoTitle: d.seoTitle || undefined,
-    seoDescription: d.seoDescription || undefined,
-    content: d.content?.trim() ? d.content : sectionsToMarkdown(d.sections),
-    coverImageUrl: d.coverImageUrl || undefined,
-    coverImageAlt: d.coverImageAlt || undefined,
-    authorName: d.authorName || undefined,
-    tags: d.tags ?? [],
-    primaryKeyword: extras?.primaryKeyword,
-    faqs: extras?.faqs,
-    relatedPages: extras?.relatedPages,
-  };
+export const categoryLabel = (c: BlogCategory, lang: Lang) => CATEGORIES[c][lang];
+
+export function getPosts(lang: Lang): BlogPost[] {
+  return POSTS.filter((p) => p.language === lang && p.status === 'published').sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug));
 }
-
-function staticPosts(lang: Lang): BlogPost[] {
-  return STATIC_POSTS.filter((p) => p.language === lang && p.status === 'published');
+export function getPost(slug: string, lang: Lang = 'en'): BlogPost | undefined {
+  return POSTS.find((p) => p.slug === slug && p.language === lang && p.status === 'published');
 }
-
-const byNewest = (a: BlogPost, b: BlogPost) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug);
-
-const warned = new Set<Lang>();
-
-async function fetchLive(lang: Lang): Promise<BlogPost[] | null> {
-  if (!API_URL) return null;
-  try {
-    const res = await fetch(`${API_URL}/api/public/blog?language=${lang}`, {
-      next: { revalidate: BLOG_REVALIDATE, tags: [BLOG_TAG] },
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = (await res.json()) as PostDto[];
-    return data.filter((d) => d.status === 'published').map(fromDto);
-  } catch (e) {
-    if (!warned.has(lang)) console.warn(`[blog] API unavailable for "${lang}" (${(e as Error).message}); using content/blog fallback`);
-    warned.add(lang);
-    return null;
-  }
+export function hasTwin(slug: string, lang: Lang) {
+  return !!getPost(slug, lang === 'en' ? 'ar' : 'en');
 }
-
-/** Live articles in `lang`, newest first (deduplicated per request). */
-export const getPosts = cache(async (lang: Lang): Promise<BlogPost[]> => {
-  const posts = (await fetchLive(lang)) ?? staticPosts(lang);
-  return [...posts].sort(byNewest);
-});
-
-export async function getPost(slug: string, lang: Lang = 'en'): Promise<BlogPost | undefined> {
-  return (await getPosts(lang)).find((p) => p.slug === slug);
+export function blogPath(slug: string, lang: Lang) {
+  return lang === 'ar' ? `/ar/blog/${slug}` : `/blog/${slug}`;
 }
-
-/** True when the article also exists in the other language (same slug). */
-export async function hasTwin(slug: string, lang: Lang) {
-  return !!(await getPost(slug, lang === 'en' ? 'ar' : 'en'));
+export function readingMinutes(post: BlogPost) {
+  const words = [post.excerpt, ...post.sections.flatMap((s) => [s.heading, s.body])].join(' ').split(/\s+/).length;
+  return Math.max(1, Math.round(words / (post.language === 'ar' ? 160 : 200)));
+}
+export function formatPostDate(iso: string, locale: Lang = 'en', style: 'short' | 'long' = 'short') {
+  return new Date(iso).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US', { month: style === 'short' ? 'short' : 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }

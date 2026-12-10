@@ -25,8 +25,7 @@ public sealed class GetPostsHandler(IUnitOfWork uow, IQueryableExecutor executor
         if (!string.IsNullOrWhiteSpace(r.Search))
         {
             var s = r.Search.Trim().ToLower();
-            q = q.Where(p => p.Title.ToLower().Contains(s) || p.Slug.Contains(s) || p.Category.ToLower().Contains(s)
-                || (p.AuthorName != null && p.AuthorName.ToLower().Contains(s)));
+            q = q.Where(p => p.Title.ToLower().Contains(s) || p.Slug.Contains(s) || p.Category.ToLower().Contains(s));
         }
         return q;
     }
@@ -44,36 +43,27 @@ public sealed class GetPostByIdHandler(IUnitOfWork uow, IQueryableExecutor execu
 }
 
 // ----- Public (website) -----
-/// <summary>
-/// Live articles for the website: published, publish date reached, newest first. Returns the
-/// full article (Markdown included) so the site builds listings, pages and the sitemap from it.
-/// </summary>
-public sealed record GetPublishedPostsQuery(ContentLanguage Language) : IQuery<List<BlogPostDto>>;
+public sealed record GetPublishedPostsQuery(ContentLanguage Language) : IQuery<List<BlogPostSummaryDto>>;
 
-public sealed class GetPublishedPostsHandler(IUnitOfWork uow, IQueryableExecutor executor, IDateTimeProvider clock)
-    : IQueryHandler<GetPublishedPostsQuery, List<BlogPostDto>>
+public sealed class GetPublishedPostsHandler(IUnitOfWork uow, IQueryableExecutor executor)
+    : IQueryHandler<GetPublishedPostsQuery, List<BlogPostSummaryDto>>
 {
-    public async Task<Result<List<BlogPostDto>>> Handle(GetPublishedPostsQuery request, CancellationToken ct)
-    {
-        var now = clock.UtcNow;
-        return await executor.ToListAsync(uow.Repository<BlogPost>().Query()
-            .Where(p => p.Status == PostStatus.Published && p.Language == request.Language && (p.PublishedAt == null || p.PublishedAt <= now))
+    public async Task<Result<List<BlogPostSummaryDto>>> Handle(GetPublishedPostsQuery request, CancellationToken ct) =>
+        await executor.ToListAsync(uow.Repository<BlogPost>().Query()
+            .Where(p => p.Status == PostStatus.Published && p.Language == request.Language)
             .OrderByDescending(p => p.PublishedAt)
-            .Select(BlogMappings.ToDto), ct);
-    }
+            .Select(BlogMappings.ToSummary), ct);
 }
 
 public sealed record GetPublishedPostBySlugQuery(string Slug, ContentLanguage Language) : IQuery<BlogPostDto>;
 
-public sealed class GetPublishedPostBySlugHandler(IUnitOfWork uow, IQueryableExecutor executor, IDateTimeProvider clock)
+public sealed class GetPublishedPostBySlugHandler(IUnitOfWork uow, IQueryableExecutor executor)
     : IQueryHandler<GetPublishedPostBySlugQuery, BlogPostDto>
 {
     public async Task<Result<BlogPostDto>> Handle(GetPublishedPostBySlugQuery request, CancellationToken ct)
     {
-        var now = clock.UtcNow;
         var post = await executor.FirstOrDefaultAsync(uow.Repository<BlogPost>().Query()
-            .Where(p => p.Slug == request.Slug && p.Language == request.Language && p.Status == PostStatus.Published
-                && (p.PublishedAt == null || p.PublishedAt <= now))
+            .Where(p => p.Slug == request.Slug && p.Language == request.Language && p.Status == PostStatus.Published)
             .Select(BlogMappings.ToDto), ct);
         return post is null ? Error.NotFound(nameof(BlogPost), request.Slug) : Result<BlogPostDto>.Success(post);
     }

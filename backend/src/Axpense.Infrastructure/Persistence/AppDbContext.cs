@@ -17,7 +17,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<Faq> Faqs => Set<Faq>();
     public DbSet<PricingCurrency> PricingCurrencies => Set<PricingCurrency>();
     public DbSet<PricingTier> PricingTiers => Set<PricingTier>();
-    public DbSet<MediaFile> MediaFiles => Set<MediaFile>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

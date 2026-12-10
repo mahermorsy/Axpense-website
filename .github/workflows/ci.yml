@@ -29,7 +29,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node --experimental-strip-types --test scripts/analytics-events.test.mjs
       # Build with the default SITE_URL (https://axpense.net) so canonicals/hreflang are production URLs.
       - run: npm run build
 

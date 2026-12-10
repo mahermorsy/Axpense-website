@@ -46,12 +46,12 @@ for (const p of SEO_PAGES) {
 }
 for (const post of POSTS) {
   if (filter && !post.slug.includes(filter)) continue;
-  const n = words([post.excerpt, post.content, ...(post.faqs ?? []).map((f) => `${f.q} ${f.a}`)].join(' '));
+  const n = words([post.excerpt, ...post.sections.map((s) => `${s.heading} ${s.body}`), ...(post.faqs ?? []).map((f) => `${f.q} ${f.a}`)].join(' '));
   const min = Math.round(MIN.blog * (post.language === 'ar' ? 0.7 : 1));
   const issues: string[] = [];
   if (post.status !== 'published') issues.push('draft');
   if (n < min) issues.push(`below ${min}`);
-  if ((post.relatedPages ?? []).length < 3) issues.push('needs 1 commercial + 2–3 related pages');
+  if (post.relatedPages.length < 3) issues.push('needs 1 commercial + 2–3 related pages');
   if (issues.length) problems++;
   rows.push(`  ${post.language} /blog/${post.slug.padEnd(37)} ${String(n).padStart(5)} words  ${issues.join('; ')}`);
 }

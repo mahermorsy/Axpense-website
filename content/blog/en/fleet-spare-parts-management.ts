@@ -1,4 +1,4 @@
-import type { StaticBlogPost as BlogPost } from '@/lib/blog-shared';
+import type { BlogPost } from '@/lib/blog';
 
 export const FLEET_SPARE_PARTS_MANAGEMENT: BlogPost = {
   slug: 'fleet-spare-parts-management',

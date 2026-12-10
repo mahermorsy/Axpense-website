@@ -112,7 +112,7 @@ export function DemoModalProvider({ lang }: { lang: Lang }) {
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
-            <LeadForm lang={lang} intent="demo" onDone={close} />
+            <LeadForm lang={lang} onDone={close} />
           </div>
         </div>
       )}

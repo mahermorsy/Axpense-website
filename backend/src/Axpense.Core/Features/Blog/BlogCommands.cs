@@ -6,8 +6,6 @@ using Axpense.Domain.Enums;
 
 namespace Axpense.Core.Features.Blog;
 
-using static Axpense.Core.Features.Blog.BlogText;
-
 public sealed record CreatePostCommand(BlogPostModel Model) : CreateCommand<BlogPostModel, BlogPostDto>(Model);
 
 public sealed class CreatePostHandler(IUnitOfWork uow, IQueryableExecutor executor, ICurrentUser user, IDateTimeProvider clock)
@@ -30,14 +28,9 @@ public sealed class CreatePostHandler(IUnitOfWork uow, IQueryableExecutor execut
             Category = m.Category.Trim(),
             Language = m.Language,
             PublishedAt = m.PublishedAt,
-            SeoTitle = Clean(m.SeoTitle),
-            SeoDescription = Clean(m.SeoDescription),
-            Content = BlogMappings.ContentOf(m),
-            CoverImageUrl = Clean(m.CoverImageUrl),
-            CoverImageAlt = Clean(m.CoverImageAlt),
-            AuthorName = Clean(m.AuthorName),
-            Tags = BlogMappings.CleanTags(m.Tags),
-            Sections = new(),
+            SeoTitle = m.SeoTitle?.Trim(),
+            SeoDescription = m.SeoDescription?.Trim(),
+            Sections = m.Sections,
             AuthorId = user.UserId,
         };
         if (m.Status == PostStatus.Published) post.Publish(clock.UtcNow);
@@ -66,15 +59,9 @@ public sealed class UpdatePostHandler(IUnitOfWork uow, IQueryableExecutor execut
         post.Excerpt = m.Excerpt.Trim();
         post.Category = m.Category.Trim();
         post.Language = m.Language;
-        post.SeoTitle = Clean(m.SeoTitle);
-        post.SeoDescription = Clean(m.SeoDescription);
-        post.Content = BlogMappings.ContentOf(m);
-        post.CoverImageUrl = Clean(m.CoverImageUrl);
-        post.CoverImageAlt = Clean(m.CoverImageAlt);
-        post.AuthorName = Clean(m.AuthorName);
-        post.Tags = BlogMappings.CleanTags(m.Tags);
-        // Content is the Markdown source of truth; the legacy sections are no longer needed.
-        post.Sections = new();
+        post.SeoTitle = m.SeoTitle?.Trim();
+        post.SeoDescription = m.SeoDescription?.Trim();
+        post.Sections = m.Sections;
         post.PublishedAt = m.PublishedAt ?? post.PublishedAt;
         if (m.Status == PostStatus.Published) post.Publish(clock.UtcNow);
         else post.Status = PostStatus.Draft;
@@ -100,10 +87,4 @@ public sealed class RegisterPostViewHandler(IUnitOfWork uow, IQueryableExecutor 
         await uow.SaveChangesAsync(ct);
         return post.Views;
     }
-}
-
-internal static class BlogText
-{
-    /// <summary>Trim; empty becomes null.</summary>
-    public static string? Clean(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }

@@ -13,11 +13,11 @@ export const SAUDI_ARABIA: SeoPage = {
   meta: {
     en: {
       title: 'Fleet Management Software in Saudi Arabia',
-      description: 'Fleet management software in Saudi Arabia: km-based servicing, inspections, per-vehicle costs and USD pricing, in Arabic and English. Book a demo.',
+      description: 'Fleet management software in Saudi Arabia: km-based servicing, inspections, per-vehicle costs and SAR pricing, in Arabic and English. Book a demo.',
     },
     ar: {
       title: 'نظام إدارة الأسطول في السعودية',
-      description: 'نظام إدارة الأسطول في السعودية بالعربية والإنجليزية: صيانة المركبات حسب الكيلومترات، وفحوصات، وتكلفة كل مركبة، وأسعار بالدولار. احجز عرضًا تجريبيًا.',
+      description: 'نظام إدارة الأسطول في السعودية بالعربية والإنجليزية: صيانة المركبات حسب الكيلومترات، وفحوصات، وتكلفة كل مركبة، وأسعار بالريال. احجز عرضًا تجريبيًا.',
     },
   },
   h1: { en: 'Fleet Management Software for Saudi Businesses', ar: 'نظام إدارة أسطول المركبات للشركات في السعودية' },
@@ -25,11 +25,11 @@ export const SAUDI_ARABIA: SeoPage = {
   hero: {
     en: {
       badge: 'Saudi Arabia',
-      intro: 'Axpense gives Saudi companies one system for their vehicles, drivers, km-based maintenance, inspections and costs, in Arabic and English, with prices in US dollars. Onboarding is free and most teams are live in one day.',
+      intro: 'Axpense gives Saudi companies one system for their vehicles, drivers, km-based maintenance, inspections and costs, in Arabic and English, with prices in Saudi riyals. Onboarding is free and most teams are live in one day.',
     },
     ar: {
       badge: 'السعودية',
-      intro: 'يمنح أكسبنس الشركات في السعودية نظامًا واحدًا لمركباتها وسائقيها وصيانتها حسب الكيلومترات وفحوصاتها وتكاليفها، بالعربية والإنجليزية، وبأسعار بالدولار الأمريكي. التهيئة مجانية، ومعظم الفرق تبدأ العمل خلال يوم واحد.',
+      intro: 'يمنح أكسبنس الشركات في السعودية نظامًا واحدًا لمركباتها وسائقيها وصيانتها حسب الكيلومترات وفحوصاتها وتكاليفها، بالعربية والإنجليزية، وبأسعار بالريال السعودي. التهيئة مجانية، ومعظم الفرق تبدأ العمل خلال يوم واحد.',
     },
   },
   heroImage: 'maintenance',
@@ -97,15 +97,20 @@ The Arabic interface uses the terms Saudi teams expect, such as المركبات
       },
       {
         kind: 'text',
-        heading: 'Pricing in US dollars',
-        body: `Axpense is priced at $55 per vehicle per year in Saudi Arabia, with every feature included. Billing is annual:
+        heading: 'Pricing in Saudi riyals',
+        body: `Axpense is priced per vehicle per month in SAR, with every feature included. The price per vehicle falls as your fleet grows (minimum 5 vehicles):
 
-| Vehicles | Annual cost |
-|---|---|
-| 1 | $55 |
-| 10 | $550 |
+| Vehicles | Per vehicle / month | Example |
+|---|---|---|
+| 5–10 | 38 SAR | 10 vehicles: 380 SAR/month |
+| 11–25 | 34 SAR | 25 vehicles: 850 SAR/month |
+| 26–50 | 31 SAR | 50 vehicles: 1,550 SAR/month |
+| 51–100 | 28 SAR | 100 vehicles: 2,800 SAR/month |
+| 101–250 | 24 SAR | 150 vehicles: 3,600 SAR/month |
+| 251–500 | 22 SAR | 300 vehicles: 6,600 SAR/month |
+| 500+ | Custom pricing | Talk to Sales |
 
-The monthly equivalent is approximately $4.58 per vehicle; payment is annual. You can start free with no credit card, and onboarding is free. See the [pricing page](/pricing) for details.`,
+Billing annually saves 20%: 25 vehicles cost 8,160 SAR a year instead of 10,200. You can start free with no credit card, and onboarding is free. See the [pricing page](/pricing) for details.`,
       },
       {
         kind: 'text',
@@ -176,15 +181,20 @@ The monthly equivalent is approximately $4.58 per vehicle; payment is annual. Yo
       },
       {
         kind: 'text',
-        heading: 'الأسعار بالدولار الأمريكي',
-        body: `يُسعَّر أكسبنس في السعودية بـ55 دولارًا للمركبة سنويًا، ويشمل كل اشتراك جميع المزايا. الفوترة سنوية:
+        heading: 'الأسعار بالريال السعودي',
+        body: `يُسعَّر أكسبنس بالريال لكل مركبة شهريًا، ويشمل كل اشتراك جميع المزايا. وينخفض سعر المركبة كلما كبر أسطولك (الحد الأدنى 5 مركبات):
 
-| عدد المركبات | التكلفة السنوية |
-|---|---|
-| 1 | 55 دولارًا |
-| 10 | 550 دولارًا |
+| عدد المركبات | السعر لكل مركبة شهريًا | مثال |
+|---|---|---|
+| 5–10 | 38 ر.س | 10 مركبات: 380 ر.س شهريًا |
+| 11–25 | 34 ر.س | 25 مركبة: 850 ر.س شهريًا |
+| 26–50 | 31 ر.س | 50 مركبة: 1,550 ر.س شهريًا |
+| 51–100 | 28 ر.س | 100 مركبة: 2,800 ر.س شهريًا |
+| 101–250 | 24 ر.س | 150 مركبة: 3,600 ر.س شهريًا |
+| 251–500 | 22 ر.س | 300 مركبة: 6,600 ر.س شهريًا |
+| أكثر من 500 | تسعير خاص | تحدث مع المبيعات |
 
-المعادل الشهري حوالي 4.58 دولار للمركبة، والدفع سنوي. يمكنك البدء مجانًا دون بطاقة ائتمان، والتهيئة مجانية. التفاصيل في [صفحة الأسعار](/pricing).`,
+الدفع السنوي يوفّر 20%: فتكلّف 25 مركبة 8,160 ر.س سنويًا بدلًا من 10,200. يمكنك البدء مجانًا دون بطاقة ائتمان، والتهيئة مجانية. التفاصيل في [صفحة الأسعار](/pricing).`,
       },
       {
         kind: 'text',
@@ -195,15 +205,15 @@ The monthly equivalent is approximately $4.58 per vehicle; payment is annual. Yo
   },
   faqs: {
     en: [
-      { q: 'Is Axpense available for companies in Saudi Arabia?', a: 'Yes. Axpense serves companies in Saudi Arabia, Egypt and the wider Middle East, with an Arabic and English interface and prices in US dollars.' },
-      { q: 'How much does Axpense cost in Saudi Arabia?', a: 'Axpense costs $55 per vehicle per year in Saudi Arabia. For example, 10 vehicles cost $550 annually. You can start free with no credit card. See the [pricing page](/pricing).' },
+      { q: 'Is Axpense available for companies in Saudi Arabia?', a: 'Yes. Axpense serves companies in Saudi Arabia, Egypt and the wider Middle East, with an Arabic and English interface and prices in Saudi riyals.' },
+      { q: 'How much does Axpense cost in Saudi Arabia?', a: 'Axpense is priced per vehicle per month with every feature included: 38 SAR per vehicle for 5–10 vehicles, falling to 22 SAR for 251–500 vehicles. For example, 25 vehicles cost 850 SAR a month, and billing annually saves 20%. Fleets above 500 vehicles get custom pricing, and you can start free with no credit card. See the [pricing page](/pricing).' },
       { q: 'Can we keep الفحص الدوري dates on each vehicle?', a: 'Yes. Teams can record and keep track of periodic inspection dates and related documents as part of each vehicle’s record, next to its service history and expenses.' },
       { q: 'Is Axpense suitable for high-mileage intercity fleets?', a: 'Yes. Maintenance is scheduled by kilometres driven, so vehicles that cover long distances are flagged for service when they reach their interval, not on a fixed date.' },
       { q: 'How long does it take to go live?', a: 'Most teams are live in one day. Onboarding is free, and we help you import your vehicles and set your first service intervals.' },
     ],
     ar: [
-      { q: 'هل أكسبنس متاح للشركات في السعودية؟', a: 'نعم. يخدم أكسبنس الشركات في السعودية ومصر والشرق الأوسط، بواجهة عربية وإنجليزية وأسعار بالدولار الأمريكي.' },
-      { q: 'كم تكلفة أكسبنس في السعودية؟', a: 'تكلفة أكسبنس في السعودية 55 دولارًا لكل مركبة سنويًا؛ فمثلًا تكلّف 10 مركبات 550 دولارًا سنويًا. يمكنك البدء مجانًا دون بطاقة ائتمان. التفاصيل في [صفحة الأسعار](/pricing).' },
+      { q: 'هل أكسبنس متاح للشركات في السعودية؟', a: 'نعم. يخدم أكسبنس الشركات في السعودية ومصر والشرق الأوسط، بواجهة عربية وإنجليزية وأسعار بالريال السعودي.' },
+      { q: 'كم تكلفة أكسبنس في السعودية؟', a: 'يُسعَّر أكسبنس لكل مركبة شهريًا مع كل المزايا: 38 ريالًا للمركبة لأسطول من 5 إلى 10 مركبات، وينخفض إلى 22 ريالًا من 251 إلى 500 مركبة. فمثلًا تكلّف 25 مركبة 850 ريالًا شهريًا، والدفع السنوي يوفّر 20%. وللأساطيل الأكبر من 500 مركبة تسعير خاص، ويمكنك البدء مجانًا دون بطاقة ائتمان. التفاصيل في [صفحة الأسعار](/pricing).' },
       { q: 'هل يمكن حفظ مواعيد الفحص الدوري لكل مركبة؟', a: 'نعم. يمكن للفرق تسجيل مواعيد الفحص الدوري والمستندات المتعلقة به ومتابعتها ضمن سجل كل مركبة، بجوار سجل الصيانة والمصروفات.' },
       { q: 'هل يناسب النظام الأساطيل التي تقطع مسافات طويلة بين المدن؟', a: 'نعم. تُجدول الصيانة حسب الكيلومترات المقطوعة، فتظهر المركبات التي تقطع مسافات طويلة للصيانة عند بلوغ فترتها، لا في تاريخ ثابت.' },
       { q: 'كم يستغرق بدء العمل؟', a: 'تبدأ معظم الفرق العمل خلال يوم واحد. التهيئة مجانية، ونساعدك في إدخال مركباتك وضبط أول فترات صيانة.' },
