@@ -1,5 +1,5 @@
 // needs-native-review: Arabic written by Claude
-import type { BlogPost } from '@/lib/blog';
+import type { StaticBlogPost as BlogPost } from '@/lib/blog-shared';
 
 export const FLEET_TOTAL_COST_OF_OWNERSHIP: BlogPost = {
   slug: 'fleet-total-cost-of-ownership',

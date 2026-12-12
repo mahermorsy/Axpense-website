@@ -5,6 +5,7 @@ import { Plus, RotateCcw, Save, Star, Trash2 } from 'lucide-react';
 import { useAdmin } from '@/lib/admin/store';
 import { api, API_MODE } from '@/lib/admin/api';
 import { DEFAULT_PRICING } from '@/content/pricing';
+import { LivePricingCalculator } from '@/components/pricing/LivePricingCalculator';
 import { annualPerVehicle, money, quote, type PricingCurrency } from '@/lib/pricing';
 import { Btn, Card, CardHeader, ConfirmDialog, Field, Input, PageHeader, Pill, cx } from '@/components/admin/ui';
 
@@ -114,7 +115,7 @@ export default function PricingAdminPage() {
         const t = tiers.map((x) => ({ ...x, dirty: false, isNew: false }));
         setCurrencies(c); setTiers(t); persistDemo(c, t);
       }
-      toast(`${code} pricing saved${API_MODE ? ' — live on the website within 5 minutes' : ' (demo)'}`);
+      toast(`${code} pricing saved${API_MODE ? ' — legacy settings saved; current annual pricing is unchanged' : ' (demo)'}`);
     } catch (e) {
       toast(e instanceof Error ? e.message : 'Could not save pricing', 'error');
     } finally {
@@ -152,14 +153,16 @@ export default function PricingAdminPage() {
       <PageHeader
         eyebrow="Website pricing"
         title="Pricing"
-        desc="Per-vehicle monthly prices by fleet size for each market currency. Annual billing applies the currency's discount. Changes reach the website's pricing page and calculators without a redeploy."
+        desc="Current annual prices use the shared exchange-rate quote. Stored legacy tiers are shown separately."
         actions={<>
           {!API_MODE && <Btn onClick={() => { try { localStorage.removeItem(DEMO_KEY); } catch { /* ignore */ } load(); }}><RotateCcw />Reset demo prices</Btn>}
-          <Btn variant="primary" onClick={save} disabled={busy || loading || !dirty}><Save />{busy ? 'Saving…' : 'Save changes'}</Btn>
+          <Btn variant="primary" onClick={save} disabled={busy || loading || !dirty}><Save />{busy ? 'Saving…' : 'Save legacy settings'}</Btn>
         </>}
       />
 
-      <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+      <Card className="mb-6 p-5"><h2 className="mb-4 text-lg font-semibold">Current annual prices</h2><LivePricingCalculator config={DEFAULT_PRICING} lang="en" variant="compact" /></Card>
+      <p className="mb-3 text-sm text-muted-foreground">Legacy stored tiers below are retained for reference and do not control current annual prices.</p>
+      <details className="mb-6"><summary className="cursor-pointer text-sm font-semibold">Legacy stored tiers (not used for annual quotes)</summary><div className="mt-4 grid gap-6 lg:grid-cols-[220px_1fr]">
         <Card className="h-fit p-2">
           <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Currencies</p>
           <nav aria-label="Currencies" className="flex flex-col">
@@ -182,7 +185,7 @@ export default function PricingAdminPage() {
                   <Field label="Annual discount %" htmlFor="disc"><Input id="disc" type="number" min={0} max={90} value={current.annualDiscountPercent} onChange={(e) => setCur({ annualDiscountPercent: Number(e.target.value) })} /></Field>
                   <Field label="Decimals shown" htmlFor="dec"><Input id="dec" type="number" min={0} max={3} value={current.decimals} onChange={(e) => setCur({ decimals: Number(e.target.value) })} /></Field>
                   <Field label="Symbol (EN / AR)" htmlFor="sym"><div className="flex gap-2"><Input id="sym" value={current.symbol} onChange={(e) => setCur({ symbol: e.target.value })} /><Input aria-label="Arabic symbol" value={current.symbolAr} onChange={(e) => setCur({ symbolAr: e.target.value })} dir="rtl" /></div></Field>
-                  <Field label="Shown on website" htmlFor="act"><label className="flex h-10 items-center gap-2 text-sm"><input id="act" type="checkbox" checked={current.isActive} onChange={(e) => setCur({ isActive: e.target.checked })} />Active</label></Field>
+                  <Field label="Legacy active" htmlFor="act"><label className="flex h-10 items-center gap-2 text-sm"><input id="act" type="checkbox" checked={current.isActive} onChange={(e) => setCur({ isActive: e.target.checked })} />Active</label></Field>
                 </div>
               </Card>
 
@@ -236,6 +239,7 @@ export default function PricingAdminPage() {
         </div>
       </div>
 
+      </details>
       <ConfirmDialog open={!!del} onCancel={() => setDel(null)} onConfirm={() => del && removeTier(del)} title="Remove this tier?" body="Vehicles in this range will fall back to custom pricing until another tier covers them." confirmLabel="Remove" />
     </>
   );

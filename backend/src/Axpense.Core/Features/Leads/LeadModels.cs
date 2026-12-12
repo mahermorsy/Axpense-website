@@ -14,6 +14,7 @@ public sealed record LeadDto(
 /// <summary>Payload of the public website form.</summary>
 public sealed record SubmitLeadModel
 {
+    public Guid? SubmissionId { get; init; }
     public string Name { get; init; } = string.Empty;
     public string Company { get; init; } = string.Empty;
     public string Email { get; init; } = string.Empty;

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { unstable_rethrow } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { lhref, type Lang } from '@/lib/i18n';
 import { links } from '@/content/registry';
@@ -29,8 +30,15 @@ export function RelatedLinks({ title, paths, lang }: { title: string; paths: str
 }
 
 /** Up to 3 related articles in the current language (falls back to English). */
-export function RelatedArticles({ slugs, lang, title }: { slugs: string[]; lang: Lang; title: string }) {
-  const posts = slugs.map((s) => getPost(s, lang) ?? getPost(s, 'en')).filter(Boolean).slice(0, 3) as BlogPost[];
+export async function RelatedArticles({ slugs, lang, title }: { slugs: string[]; lang: Lang; title: string }) {
+  let found: (BlogPost | undefined)[];
+  try {
+    found = await Promise.all(slugs.map(async (s) => (await getPost(s, lang)) ?? (await getPost(s, 'en'))));
+  } catch (error) {
+    unstable_rethrow(error);
+    return null;
+  }
+  const posts = found.filter(Boolean).slice(0, 3) as BlogPost[];
   if (!posts.length) return null;
   return (
     <Section alt>

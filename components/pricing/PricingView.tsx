@@ -3,7 +3,7 @@ import {
   Bell, BarChart3, CalendarClock, ClipboardCheck, ClipboardList, DollarSign, Fuel, Globe2, Headphones, Languages, Package, Rocket,
   ShieldCheck, Smartphone, Truck, UserCheck, Users, type LucideIcon,
 } from 'lucide-react';
-import { PricingCalculator } from './PricingCalculator';
+import { LivePricingCalculator as PricingCalculator } from './LivePricingCalculator';
 import { PageBreadcrumbs } from '@/components/seo/PageBreadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { FaqItem } from '@/components/home/FAQSection';
@@ -38,7 +38,7 @@ const T = {
   en: {
     crumb: 'Pricing', badge: 'Simple per-vehicle pricing',
     h1a: 'Fleet management software pricing,', h1b: 'per vehicle',
-    sub: 'One price per vehicle, everything included. Choose how many vehicles you manage, pick monthly or annual billing and your currency, and see your exact price.',
+    sub: 'Choose your market, currency and fleet size to see annual pricing.',
     featTitle: 'One platform. Everything needed to manage your fleet.', featSub: 'Every subscription includes the full Axpense feature set — no plans to compare, no add-ons to unlock.', soon: 'Coming soon',
     menaTitle: 'Local prices for Egypt, the Gulf and the wider region', menaSub: 'Prices are set per market in each currency, not converted from a daily exchange rate, so your price doesn’t move when currencies do.',
     menaNote: 'Prices are shown per vehicle per month. Annual billing saves {p}%.',
@@ -55,7 +55,7 @@ const T = {
   ar: {
     crumb: 'الأسعار', badge: 'تسعير بسيط حسب المركبة',
     h1a: 'أسعار برنامج إدارة الأسطول', h1b: 'حسب عدد المركبات',
-    sub: 'سعر واحد لكل مركبة وكل المميزات متضمنة. اختر عدد مركباتك، ثم الاشتراك الشهري أو السنوي وعملتك، واعرف سعرك بالضبط.',
+    sub: 'اختر السوق والعملة وعدد المركبات لمعرفة السعر السنوي.',
     featTitle: 'منصة واحدة. كل ما تحتاجه لإدارة أسطولك.', featSub: 'كل اشتراك يشمل كل مميزات أكسبنس — لا خطط للمقارنة ولا إضافات مدفوعة.', soon: 'قريبًا',
     menaTitle: 'أسعار محلية لمصر والخليج والمنطقة', menaSub: 'نحدد السعر لكل سوق بعملته، ولا نحوّله يوميًا من سعر الصرف، فلا يتغير سعرك مع تقلب العملات.',
     menaNote: 'الأسعار لكل مركبة شهريًا. الاشتراك السنوي يوفّر {p}%.',
@@ -71,31 +71,13 @@ const T = {
   },
 };
 
-export function pricingFaqs(config: PricingConfig, lang: Lang) {
-  const egp = getCurrency(config, 'EGP');
-  const usd = getCurrency(config, 'USD');
-  const first = (c: typeof egp) => c.tiers[0]?.monthly ?? 0;
-  const last = (c: typeof egp) => c.tiers.filter((t) => t.monthly !== null).slice(-1)[0]?.monthly ?? 0;
-  const p = egp.annualDiscountPercent;
-  if (lang === 'ar') {
-    return [
-      { q: 'كيف يُحسب سعر أكسبنس؟', a: `تدفع سعرًا ثابتًا لكل مركبة شهريًا، ويقل السعر كلما زاد عدد المركبات: من ${money(first(egp), egp, 'ar')} لكل مركبة للأساطيل من ${config.minVehicles} إلى 10 مركبات حتى ${money(last(egp), egp, 'ar')} للأساطيل من 251 إلى ${config.customAbove} مركبة. السعر الإجمالي = عدد المركبات × سعر الشريحة.` },
-      { q: 'ما الذي يتضمنه الاشتراك؟', a: 'كل المميزات: إدارة المركبات والوقود والمصروفات والصيانة الوقائية وأوامر العمل والفحوصات وقطع الغيار والسائقين والتقارير والتنبيهات، مع التهيئة المجانية.' },
-      { q: 'كم أوفر مع الاشتراك السنوي؟', a: `يوفر الاشتراك السنوي ${p}% مقارنة بالدفع الشهري لمدة 12 شهرًا. مثال: 25 مركبة × ${money(egp.tiers[1]?.monthly ?? 0, egp, 'ar')} = ${money((egp.tiers[1]?.monthly ?? 0) * 25, egp, 'ar')} شهريًا، أو ${money((egp.tiers[1]?.monthly ?? 0) * 25 * 12 * (1 - p / 100), egp, 'ar')} سنويًا.` },
-      { q: 'بأي عملات يمكنني الدفع؟', a: `نعرض الأسعار بـ ${config.currencies.map((c) => c.code).join('، ')}. لكل سوق سعر محلي محدد، وليس تحويلًا يوميًا من الدولار.` },
-      { q: `ماذا لو كان لديّ أكثر من ${config.customAbove} مركبة؟`, a: `للأساطيل الأكبر من ${config.customAbove} مركبة نقدم تسعيرًا مخصصًا حسب حجم التشغيل والمتطلبات. [تحدث مع المبيعات](/contact).` },
-      { q: 'هل يمكنني تغيير عدد المركبات لاحقًا؟', a: 'نعم. عند إضافة مركبات أو إزالتها يتغير الإجمالي، وإذا انتقل أسطولك إلى شريحة أخرى يُطبَّق سعر تلك الشريحة.' },
-      { q: 'هل يوجد تجربة مجانية؟', a: 'نعم، ابدأ مجانًا بمركباتك وبدون بطاقة ائتمان. التهيئة مجانية ومعظم الفرق تبدأ العمل خلال يوم.' },
-    ];
-  }
-  return [
-    { q: 'How is Axpense priced?', a: `You pay one price per vehicle per month, and the price per vehicle goes down as your fleet grows: from ${money(first(egp), egp, 'en')} (${money(first(usd), usd, 'en')}) per vehicle for ${config.minVehicles}–10 vehicles to ${money(last(egp), egp, 'en')} (${money(last(usd), usd, 'en')}) for 251–${config.customAbove} vehicles. Your total is the number of vehicles × your tier’s price.` },
-    { q: 'What is included in the subscription?', a: 'Everything: vehicle, fuel and expense management, preventive maintenance, work orders, inspections, parts, drivers and assignments, dashboards, reports and alerts — plus free onboarding.' },
-    { q: 'How much do I save with annual billing?', a: `Annual billing saves ${p}% compared with paying monthly for 12 months. For example, 25 vehicles × ${money(egp.tiers[1]?.monthly ?? 0, egp, 'en')} = ${money((egp.tiers[1]?.monthly ?? 0) * 25, egp, 'en')} a month, or ${money((egp.tiers[1]?.monthly ?? 0) * 25 * 12 * (1 - p / 100), egp, 'en')} a year billed annually.` },
-    { q: 'Which currencies can I pay in?', a: `Prices are available in ${config.currencies.map((c) => c.code).join(', ')}. Each market has its own local price rather than a daily conversion from US dollars.` },
-    { q: `What if I have more than ${config.customAbove} vehicles?`, a: `Fleets above ${config.customAbove} vehicles get custom pricing based on your operation and requirements. [Talk to Sales](/contact).` },
-    { q: 'Can I change the number of vehicles later?', a: 'Yes. Your total changes as you add or remove vehicles, and if your fleet moves into another size tier, that tier’s price per vehicle applies.' },
-    { q: 'Is there a free trial?', a: 'Yes. Start free with your own vehicles — no credit card required. Onboarding is free and most teams are live in one day.' },
+export function pricingFaqs(_config: PricingConfig, lang: Lang) {
+  return lang === 'ar' ? [
+    { q:'كيف يُحسب السعر؟', a:'داخل مصر 600 جنيه لكل مركبة سنويًا. خارج مصر السعر المرجعي 55 دولارًا لكل مركبة سنويًا، وتُعرض العملات الأخرى بتحويل استرشادي.' },
+    { q:'كيف تتم الفوترة؟', a:'الدفع سنوي.' },
+  ] : [
+    { q:'How is pricing calculated?', a:'In Egypt the price is 600 EGP per vehicle annually. Outside Egypt the reference price is 55 USD per vehicle annually, with indicative conversions to other currencies.' },
+    { q:'How does billing work?', a:'Billing is annual.' },
   ];
 }
 
@@ -150,30 +132,7 @@ export function PricingView({ lang, config }: { lang: Lang; config: PricingConfi
         </div>
       </section>
 
-      <section className="border-y border-border bg-card py-16">
-        <div className="mx-auto max-w-wrap px-5 sm:px-7">
-          <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.2fr]">
-            <div>
-              <Globe2 className="mb-4 h-10 w-10 text-primary" aria-hidden="true" />
-              <h2 className="text-2xl font-bold text-foreground sm:text-3xl text-balance">{t.menaTitle}</h2>
-              <p className="mt-3 text-muted-foreground">{t.menaSub}</p>
-              <p className="mt-3 text-sm text-muted-foreground">{t.menaNote.replace('{p}', String(getCurrency(config, 'USD').annualDiscountPercent))}</p>
-            </div>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {config.currencies.map((c) => {
-                const from = c.tiers.filter((x) => x.monthly !== null).slice(-1)[0]?.monthly ?? undefined;
-                return (
-                  <li key={c.code} className="rounded-xl border border-border bg-background p-4">
-                    <p className="flex items-center gap-2 font-semibold text-foreground"><span aria-hidden="true">{c.flag}</span>{c.code}</p>
-                    <p className="text-xs text-muted-foreground">{c.name[lang]}</p>
-                    {typeof from === "number" && <p className="mt-2 text-sm text-foreground"><span className="text-muted-foreground">{lang === 'ar' ? 'من ' : 'from '}</span><span dir="ltr" className="font-semibold">{money(from, c, lang)}</span></p>}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <section className="border-y border-border bg-card py-16"><div className="mx-auto max-w-wrap px-5 sm:px-7"><h2 className="text-2xl font-bold">{lang === 'ar' ? 'الأسعار حسب السوق' : 'Pricing by market'}</h2><p className="mt-3 text-muted-foreground">{lang === 'ar' ? 'سعر مصر مستقل، وتُحسب العملات الأخرى من الدولار بسعر صرف استرشادي.' : 'The Egypt price is independent; other currencies are indicative conversions from USD.'}</p></div></section>
 
       <section className="py-16">
         <div className="mx-auto max-w-wrap px-5 sm:px-7">

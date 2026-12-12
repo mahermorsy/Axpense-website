@@ -11,6 +11,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Axpense.Core\Axpense.Core.csproj" />
+    <ProjectReference Include="..\..\src\Axpense.Api\Axpense.Api.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

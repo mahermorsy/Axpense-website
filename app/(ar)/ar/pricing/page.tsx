@@ -7,7 +7,7 @@ const LANG = 'ar';
 
 export const metadata: Metadata = buildMetadata({
   title: "أسعار برنامج إدارة الأسطول",
-  description: "أسعار برنامج إدارة الأسطول حسب المركبة: من 200 جنيه أو 5.75 دولار للمركبة شهريًا، كل المميزات متضمنة، وخصم 20% على الاشتراك السنوي. ابدأ مجانًا.",
+  description: 'أسعار سنوية لكل مركبة حسب السوق.',
   path: '/ar/pricing',
   enPath: '/pricing',
   pageType: 'page',

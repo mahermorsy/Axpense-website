@@ -4,6 +4,9 @@ import { BlogIndexView } from '@/components/pages/BlogIndexView';
 
 const LANG = 'en';
 
+// Publication status is checked for each request.
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = buildMetadata({
   title: "Fleet Management Blog",
   description: "Practical guides on fleet maintenance, cost per km, total cost of ownership, inspections and spare parts for fleet teams in Egypt and MENA.",

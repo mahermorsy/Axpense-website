@@ -1,4 +1,4 @@
-import type { BlogPost } from '@/lib/blog';
+import type { StaticBlogPost as BlogPost } from '@/lib/blog-shared';
 
 export const DAILY_VEHICLE_INSPECTION_CHECKLIST: BlogPost = {
   slug: 'daily-vehicle-inspection-checklist',

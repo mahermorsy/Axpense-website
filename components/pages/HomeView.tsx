@@ -1,3 +1,4 @@
+import { ContactSection } from '@/components/home/ContactSection';
 import { Hero } from '@/components/home/Hero';
 import { ProblemSection } from '@/components/home/ProblemSection';
 import { FeaturesSection } from '@/components/home/FeaturesSection';
@@ -30,6 +31,7 @@ export function HomeView({ lang }: { lang: Lang }) {
       <PricingPreview lang={lang} />
       <FAQSection lang={lang} />
       <FinalCTA lang={lang} />
+      <ContactSection lang={lang} />
     </>
   );
 }

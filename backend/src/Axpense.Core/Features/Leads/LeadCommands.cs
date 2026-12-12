@@ -14,6 +14,7 @@ public sealed class SubmitLeadHandler(IUnitOfWork uow) : CreateCommandHandler<Su
 {
     protected override Lead Map(SubmitLeadModel m) => new()
     {
+        Id = m.SubmissionId is { } id && id != Guid.Empty ? id : Guid.NewGuid(),
         Name = m.Name.Trim(),
         Company = m.Company.Trim(),
         Email = m.Email.Trim().ToLowerInvariant(),

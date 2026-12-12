@@ -1,9 +1,7 @@
-import { BlogRoute, blogMetadata, blogParams } from '@/lib/blog-route';
+import { BlogRoute, blogMetadata } from '@/lib/blog-route';
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return blogParams('en');
-}
+// Publication status is checked for each request.
+export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const p = await params;
   return blogMetadata(p.slug, 'en');

@@ -4,8 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { trackEvent } from '@/lib/analytics';
 import type { Lang } from '@/lib/i18n';
-import { DEFAULT_PRICING } from '@/content/pricing';
-import { getCurrency, money, quote, type Billing } from '@/lib/pricing';
 
 const T = {
   en: {
@@ -41,6 +39,8 @@ export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => 
   const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const plan = usePlanFromUrl(lang);
   const [error, setError] = useState('');
+  const [notificationWarning, setNotificationWarning] = useState(false);
+  const submitting = useRef(false);
   const started = useRef(false);
   const pathname = usePathname();
 
@@ -52,15 +52,23 @@ export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => 
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting.current) return;
     const form = e.currentTarget;
     if (!form.checkValidity()) { form.reportValidity(); return; }
+    submitting.current = true;
     setState('sending');
     setError('');
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
     try {
-      const response = await fetch('/api/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, page: pathname, referrer: document.referrer || undefined, utmSource: new URLSearchParams(window.location.search).get('utm_source') || undefined, lang }) });
+      const storageKey = 'axpense-lead-submission';
+      let submissionId = sessionStorage.getItem(storageKey);
+      if (!submissionId) { submissionId = crypto.randomUUID(); sessionStorage.setItem(storageKey, submissionId); }
+      const response = await fetch('/api/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...data, submissionId, page: pathname, referrer: document.referrer || undefined, utmSource: new URLSearchParams(window.location.search).get('utm_source') || undefined, lang }) });
       const result = await response.json();
+      if (result.code === 'submission_conflict') sessionStorage.removeItem(storageKey);
       if (!response.ok) throw new Error(t.errors[result.code] || (lang === 'en' ? result.error : '') || t.fallback);
+      setNotificationWarning(['failed', 'not_configured', 'unknown'].includes(result.notifications));
+      sessionStorage.removeItem(storageKey);
       setState('success');
       const kind = /\/demo$/.test(pathname || '') ? 'demo_request' : /\/contact$/.test(pathname || '') ? 'contact_submit' : null;
       trackEvent('lead_submit', { form: formName, industry: data.industry });
@@ -69,6 +77,8 @@ export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => 
     } catch (err) {
       setState('error');
       setError(err instanceof Error && err.message ? err.message : t.fallback);
+    } finally {
+      submitting.current = false;
     }
   }
 
@@ -77,6 +87,7 @@ export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => 
       <div role="status" className="rounded-lg border border-primary/20 bg-panel-1 p-8 text-center">
         <p className="text-lg font-semibold text-ink-900">{t.thanks}</p>
         <p className="mt-2 text-sm text-ink-700">{t.follow}</p>
+        {notificationWarning && <p className="mt-3 text-sm text-foreground">{lang === 'ar' ? 'حُفظ طلبك، لكن تعذّر إرسال التنبيه. يمكنك مراسلتنا على info@axpense.net للمتابعة.' : 'Your request was saved, but the notification could not be sent. You can follow up at info@axpense.net.'}</p>}
         {onDone && (
           <button type="button" onClick={onDone} className="mt-6 inline-flex h-10 items-center justify-center rounded-lg bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/35">
             {t.done}
@@ -143,18 +154,12 @@ function usePlanFromUrl(lang: Lang) {
     const q = new URLSearchParams(window.location.search);
     const vehicles = Number(q.get('vehicles'));
     if (!vehicles || vehicles < 1) return;
-    const currency = getCurrency(DEFAULT_PRICING, q.get('currency'));
-    const billing: Billing = q.get('billing') === 'annual' ? 'annual' : 'monthly';
-    const r = quote(DEFAULT_PRICING, currency, vehicles);
+    const requestedCode = (q.get('currency') || '').toUpperCase();
+    const currencyCode = /^[A-Z]{3}$/.test(requestedCode) ? requestedCode : 'USD';
     const ar = lang === 'ar';
-    const count = ar ? `${r.vehicles} مركبة` : `${r.vehicles} vehicles`;
-    const price = r.kind === 'custom'
-      ? (ar ? 'تسعير مخصص' : 'custom pricing')
-      : billing === 'annual'
-        ? `${money(r.annualTotal, currency, lang, 0)} ${ar ? '/ سنويًا' : '/ year'}`
-        : `${money(r.monthlyTotal, currency, lang, 0)} ${ar ? '/ شهريًا' : '/ month'}`;
-    const cycle = billing === 'annual' ? (ar ? 'سنوي' : 'Annual') : (ar ? 'شهري' : 'Monthly');
-    setPlan({ vehicles: r.vehicles, label: `${count} · ${currency.code} · ${cycle} — ${price}` });
+    const count = ar ? `${Math.floor(vehicles)} مركبة` : `${Math.floor(vehicles)} vehicles`;
+    const cycle = q.get('billing') === 'annual' ? (ar ? 'سنوي' : 'Annual') : (ar ? 'شهري' : 'Monthly');
+    setPlan({ vehicles: Math.floor(vehicles), label: `${count} · ${currencyCode} · ${cycle}` });
   }, [lang]);
   return plan;
 }

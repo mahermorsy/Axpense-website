@@ -1,3 +1,4 @@
+import { safeImageSrc } from '@/lib/blog-shared';
 import { BookOpen, ClipboardCheck, DollarSign, Package, Truck, Wrench, type LucideIcon } from 'lucide-react';
 
 const COVERS: Record<string, { icon: LucideIcon; from: string; to: string }> = {
@@ -8,14 +9,15 @@ const COVERS: Record<string, { icon: LucideIcon; from: string; to: string }> = {
   'asset-management': { icon: Package, from: 'from-panel-4', to: 'to-primary' },
 };
 
-// Branded cover art (no stock photos): brand gradient, dot grid and a large
-// category icon — replace with real images later via the `image` prop.
-export function BlogCover({ category, size = 'md', image }: { category: string; size?: 'md' | 'lg'; image?: string }) {
+// The article's featured image when it has one; otherwise branded cover art (brand gradient,
+// dot grid and the category icon). Only uploaded (/media/…) or https images are used.
+export function BlogCover({ category, size = 'md', image, alt = '', priority = false }: { category: string; size?: 'md' | 'lg'; image?: string; alt?: string; priority?: boolean }) {
   const c = COVERS[category] ?? { icon: BookOpen, from: 'from-primary', to: 'to-panel-4' };
   const Icon = c.icon;
-  if (image) {
+  const src = safeImageSrc(image);
+  if (src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={image} alt="" className="h-full w-full object-cover" />;
+    return <img src={src} alt={alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" className="h-full w-full bg-muted object-cover" />;
   }
   return (
     <div aria-hidden="true" className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br ${c.from} ${c.to}`}>

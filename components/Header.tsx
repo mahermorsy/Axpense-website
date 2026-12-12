@@ -32,7 +32,9 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname() || '/';
   const t = T[lang];
-  const cta = primaryCta(lang);
+  const contactHref = lang === 'ar' ? '/ar#contact-us' : '/#contact-us';
+  const demoLabel = lang === 'ar' ? 'احجز عرضًا تجريبيًا' : 'Book a Demo';
+  const contactLabel = lang === 'ar' ? 'تواصل معنا' : 'Contact Us';
   const nav = NAV.map((n) => ({ ...n, label: n.label[lang], href: lhref(lang, n.href) }));
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -58,8 +60,9 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <LanguageSwitcher current={lang} />
-          <a href={LOGIN.href} className="hidden h-9 items-center rounded-md px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex">{loginLabel(lang)}</a>
-          <span className="hidden sm:inline-flex"><Button href={cta.href}>{cta.label}</Button></span>
+          <a href={LOGIN.href} className="hidden xl:inline-flex h-9 items-center rounded-md px-2 text-xs font-medium text-muted-foreground hover:text-foreground">{loginLabel(lang)}</a>
+          <Link href={contactHref} className="hidden h-9 items-center rounded-md px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex">{demoLabel}</Link>
+          <span className="hidden sm:inline-flex"><Button href={contactHref}>{contactLabel}</Button></span>
           <button type="button" aria-label={open ? t.close : t.open} aria-expanded={open} onClick={() => setOpen(!open)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-foreground hover:bg-muted xl:hidden">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -76,7 +79,8 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
             ))}
             <div className="my-2 h-px bg-sidebar-border" />
             <a href={LOGIN.href} className="flex h-10 items-center gap-3 rounded-lg px-4 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent"><LogIn className="h-4 w-4 rtl:rotate-180" />{loginLabel(lang)}</a>
-            <div className="px-1 pt-2 sm:hidden [&>a]:w-full"><Button href={cta.href}>{cta.label}</Button></div>
+            <Link href={contactHref} onClick={() => setOpen(false)} className="flex h-10 items-center rounded-lg px-4 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent">{demoLabel}</Link>
+            <div className="px-1 pt-2 sm:hidden [&>a]:w-full" onClick={() => setOpen(false)}><Button href={contactHref}>{contactLabel}</Button></div>
           </nav>
         </div>
       )}

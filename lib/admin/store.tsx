@@ -8,7 +8,7 @@
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { DEMO_USERS, seedFaqs, seedLeads, seedPosts } from './seed';
-import { API_MODE, DEMO_MODE, ApiError, api, fromFaq, fromLead, fromPost, fromUser, roleToApi, toFaqModel, toPostModel, tokenStore, type FaqDto, type LeadDto, type Paged, type PostDto, type UserDto } from './api';
+import { API_MODE, DEMO_MODE, ApiError, api, fromFaq, fromLead, fromPost, fromUser, roleToApi, toFaqModel, toPostModel, tokenStore, type FaqDto, type LeadDto, type Paged, type PostDto, type UserDto, refreshWebsiteBlog } from './api';
 import { computeDashboard, fromDashboardDto, type DashboardView } from './dashboard';
 import { can, type AdminPost, type AdminUser, type Faq, type Lead, type LeadStatus } from './types';
 
@@ -220,12 +220,13 @@ export function AdminProvider({ children }: { children: ReactNode }) {
           const d = await api<PostDto>(exists ? `/api/blog/${post.id}` : '/api/blog', { method: exists ? 'PUT' : 'POST', body: toPostModel(post) });
           const saved = fromPost(d);
           patchData('posts', (a) => (exists ? a.map((p) => (p.id === post.id ? saved : p)) : [saved, ...a]));
+          void refreshWebsiteBlog(); // listing, article page and sitemap update right away
           return saved;
         });
       },
       deletePost: async (id) => {
         patchData('posts', (a) => a.filter((p) => p.id !== id));
-        if (API_MODE) await guard(() => api(`/api/blog/${id}`, { method: 'DELETE' }));
+        if (API_MODE) await guard(async () => { await api(`/api/blog/${id}`, { method: 'DELETE' }); void refreshWebsiteBlog(); });
       },
 
       // ----- FAQs -----

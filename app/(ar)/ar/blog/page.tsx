@@ -4,6 +4,9 @@ import { BlogIndexView } from '@/components/pages/BlogIndexView';
 
 const LANG = 'ar';
 
+// Publication status is checked for each request.
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = buildMetadata({
   title: "مدونة إدارة الأسطول",
   description: "أدلة عملية عن صيانة الأسطول وتكلفة الكيلومتر والتكلفة الإجمالية للملكية وفحص المركبات وقطع الغيار لفرق الأسطول في مصر والشرق الأوسط.",

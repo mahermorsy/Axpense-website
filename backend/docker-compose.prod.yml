@@ -34,6 +34,9 @@ services:
 
       Cors__Origins__0: "https://axpense.net"
 
+      # Set to the verified frontend service URL on the shared network.
+      ExchangeRates__SnapshotUrl: ${EXCHANGE_RATES_SNAPSHOT_URL:-}
+
       Swagger__Enabled: "false"
 
     expose:

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
 // Only these fields are forwarded to the webhook; anything else is dropped.
-const FIELDS = ['name', 'company', 'email', 'phone', 'companySize', 'assetCount', 'industry', 'message', 'page', 'lang', 'utmSource', 'referrer', 'plan'] as const;
+const FIELDS = ['name', 'company', 'email', 'phone', 'companySize', 'assetCount', 'industry', 'message', 'page', 'lang', 'utmSource', 'referrer', 'plan', 'submissionId'] as const;
 const REQUIRED = ['name', 'company', 'email'] as const;
 const MAX_LEN: Record<string, number> = { message: 2000, referrer: 1000, plan: 300 };
 const DEFAULT_MAX = 200;
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
     const raw = await request.json() as Record<string, unknown>;
 
     // Honeypot: real users never see or fill the "website" field. Pretend success so bots don't adapt.
-    if (typeof raw.website === 'string' && raw.website.trim()) return NextResponse.json({ ok: true });
+    if (typeof raw.website === 'string' && raw.website.trim()) return err('invalid', 'Please check the form and try again.', 400);
 
     const body: Record<string, string> = {};
     for (const field of FIELDS) {
@@ -93,6 +93,8 @@ export async function POST(request: Request) {
     if (missing.length) return err('missing', `Missing required fields: ${missing.join(', ')}`, 400);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return err('invalid_email', 'Enter a valid work email.', 400);
 
+    if (!body.submissionId || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.submissionId)) return err('invalid', 'Invalid submission identifier.', 400);
+
     // 1) Save to the Axpense backend (SQL Server) when configured.
     const apiBase = (process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL || '').replace(/\/$/, '');
     const webhook = process.env.LEADS_WEBHOOK_URL;
@@ -100,7 +102,7 @@ export async function POST(request: Request) {
     const emailTo = (process.env.LEADS_EMAIL_TO || '').split(',').map((email) => email.trim()).filter(Boolean);
     const emailFrom = process.env.LEADS_EMAIL_FROM || 'Axpense <leads@axpense.net>';
     const emailConfigured = !!resendKey && emailTo.length > 0;
-    if (!apiBase && !webhook && !emailConfigured) return err('not_configured', 'Lead delivery is not configured yet. Please email info@axpense.net.', 503);
+    if (!apiBase) return err('not_configured', 'Lead saving is not configured yet. Please email info@axpense.net.', 503);
 
     let delivered = false;
     if (apiBase) {
@@ -108,7 +110,7 @@ export async function POST(request: Request) {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-forwarded-for': ip },
         body: JSON.stringify({
-          name: body.name, company: body.company, email: body.email, phone: body.phone, companySize: body.companySize,
+          submissionId: body.submissionId, name: body.name, company: body.company, email: body.email, phone: body.phone, companySize: body.companySize,
           assetCount: body.assetCount ? Number(body.assetCount) || null : null, industry: body.industry, message: body.message,
           sourcePage: body.page, lang: body.lang, utmSource: body.utmSource, referrer: body.referrer,
           countryCode: request.headers.get('x-vercel-ip-country') ?? undefined,
@@ -116,10 +118,14 @@ export async function POST(request: Request) {
         cache: 'no-store',
       }).catch(() => null);
       if (res?.status === 400) return err('invalid', 'Please check the form and try again.', 400);
-      delivered = !!res?.ok;
+      if (res?.status === 409) return err('submission_conflict', 'This submission was already used for another request. Please retry.', 409);
+      if (!res?.ok) return err('delivery_failed', 'The request could not be saved. Please try again.', 502);
+      if (res.status === 200) return NextResponse.json({ ok: true, duplicate: true, notifications: 'unknown' });
+      delivered = true;
     }
 
-    // 2) Optional webhook (e.g. Zapier/Make/CRM) — also used as a fallback if the API is down.
+    let notificationFailed = false;
+    // Notifications run only after persistence succeeds.
     if (webhook) {
       const res = await fetch(webhook, {
         method: 'POST',
@@ -127,7 +133,7 @@ export async function POST(request: Request) {
         body: JSON.stringify({ source: 'axpense.net', receivedAt: new Date().toISOString(), ...body }),
         cache: 'no-store',
       }).catch(() => null);
-      delivered = delivered || !!res?.ok;
+      if (!res?.ok) notificationFailed = true;
     }
 
     // 3) Optional email delivery through Resend.
@@ -140,11 +146,11 @@ export async function POST(request: Request) {
         subject: `New Axpense demo request — ${body.company}`,
         html: leadEmailHtml(body),
       }).catch((error) => ({ error }));
-      delivered = delivered || !error;
+      if (error) notificationFailed = true;
     }
 
     if (!delivered) return err('delivery_failed', 'Lead delivery failed. Please try again.', 502);
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, notifications: notificationFailed ? 'failed' : (!webhook && !emailConfigured ? 'not_configured' : 'ok') });
   } catch {
     return err('server_error', 'Unable to submit the form right now.', 500);
   }

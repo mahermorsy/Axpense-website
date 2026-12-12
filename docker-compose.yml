@@ -32,6 +32,7 @@ services:
       Seed__AdminPassword: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
       Cors__Origins__0: ${WEB_ORIGIN:-http://localhost:3000}
       Swagger__Enabled: ${SWAGGER_ENABLED:-true}
+      ExchangeRates__SnapshotUrl: http://web:3000/api/exchange-rates
     depends_on:
       db:
         condition: service_healthy
@@ -47,10 +48,13 @@ services:
     environment:
       # Server-side calls (lead form) go straight to the API container.
       API_INTERNAL_URL: http://api:8080
+      AXPENSE_FX_CACHE_PATH: ${AXPENSE_FX_CACHE_PATH:-/var/lib/axpense-fx/usd.json}
       LEADS_WEBHOOK_URL: ${LEADS_WEBHOOK_URL:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       LEADS_EMAIL_TO: ${LEADS_EMAIL_TO:-}
       LEADS_EMAIL_FROM: ${LEADS_EMAIL_FROM:-Axpense <leads@axpense.net>}
+    volumes:
+      - fxdata:/var/lib/axpense-fx
     depends_on:
       - api
     ports:
@@ -59,3 +63,4 @@ services:
 
 volumes:
   sqldata:
+  fxdata:

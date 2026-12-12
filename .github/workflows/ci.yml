@@ -22,6 +22,9 @@ jobs:
 
   frontend:
     runs-on: ubuntu-latest
+    env:
+      API_INTERNAL_URL: http://127.0.0.1:4319
+      PORT: 3000
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,6 +32,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Start isolated SEO blog fixture
+        run: |
+          nohup npx tsx scripts/seo-blog-fixture.ts > seo-fixture.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:4319/api/public/blog?language=en > /dev/null && exit 0
+            sleep 1
+          done
+          cat seo-fixture.log
+          exit 1
       # Build with the default SITE_URL (https://axpense.net) so canonicals/hreflang are production URLs.
       - run: npm run build
 
@@ -41,6 +53,15 @@ jobs:
           done
           echo "next start did not respond on :3000 within 60s" >&2
           exit 1
+
+      - name: Check blog outage is not reported as success
+        run: |
+          curl -sf 'http://127.0.0.1:4319/__test/unavailable?value=1' -o /dev/null
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/blog)
+          curl -sf 'http://127.0.0.1:4319/__test/unavailable?value=0' -o /dev/null
+          test "$code" = 503
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/blog)" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/blog/ci-missing-article)" = 404
 
       - name: SEO audit (titles, canonicals, hreflang, sitemap, JSON-LD, links)
         run: node --experimental-strip-types scripts/seo-audit.ts

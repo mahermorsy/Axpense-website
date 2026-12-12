@@ -23,6 +23,8 @@ var config = builder.Configuration;
 builder.Services.AddCore();
 builder.Services.AddInfrastructure(config);
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<Axpense.Api.Services.AnnualPricingService>();
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 
 // ---------- MVC + JSON (enums as snake_case strings: "demo_booked", "en") ----------

@@ -37,7 +37,14 @@ export type AdminPost = {
   authorId: string;
   seoTitle?: string;
   seoDescription?: string;
-  sections: { heading: string; body: string }[];
+  /** Article body in Markdown. */
+  content: string;
+  /** "/media/{id}" (uploaded) or an https URL. */
+  coverImageUrl?: string;
+  coverImageAlt?: string;
+  authorName?: string;
+  tags: string[];
+  createdAt?: string;
 };
 
 export type Faq = {

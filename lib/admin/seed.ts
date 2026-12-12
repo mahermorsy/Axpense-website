@@ -1,5 +1,4 @@
 import { POSTS } from '@/content/blog';
-import { CATEGORIES } from '@/lib/blog';
 import { MARKETS } from '@/lib/countries';
 import type { AdminPost, AdminUser, Faq, Lead, LeadStatus } from './types';
 
@@ -96,17 +95,19 @@ export function seedPosts(): AdminPost[] {
     slug: p.slug,
     title: p.title,
     excerpt: p.excerpt,
-    category: CATEGORIES[p.category].en,
+    category: p.category,
     status: 'published',
     lang: p.language,
     publishedAt: p.publishedAt,
     updatedAt: p.updatedAt,
     views: views[i] ?? 500,
     authorId: 'u2',
-    sections: p.sections.map((s) => ({ heading: s.heading, body: s.body })),
+    content: p.content,
+    tags: p.tags,
+    authorName: 'Axpense Team',
   }));
   posts.push(
-    { id: 'P-90', slug: 'ma-hia-idarat-al-ustul', title: 'ما هي إدارة الأسطول؟', excerpt: 'دليل مبسط لما تغطيه إدارة الأسطول.', category: 'Fleet Management', status: 'draft', lang: 'ar', publishedAt: '', updatedAt: '2026-09-15', views: 0, authorId: 'u5', sections: [{ heading: 'باختصار', body: 'إدارة الأسطول هي مجموعة العمليات…' }] },
+    { id: 'P-90', slug: 'ma-hia-idarat-al-ustul', title: 'ما هي إدارة الأسطول؟', excerpt: 'دليل مبسط لما تغطيه إدارة الأسطول.', category: 'fleet-management', status: 'draft', lang: 'ar', publishedAt: '', updatedAt: '2026-09-15', views: 0, authorId: 'u5', content: "## مقدمة\n\nمسودة.", tags: [] },
   );
   return posts;
 }
