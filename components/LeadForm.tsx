@@ -126,9 +126,12 @@ export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => 
       <div>
         <label htmlFor="lead-phone" className="label-app">{t.phone} <span className="text-primary">*</span></label>
         <div className="flex gap-2" dir="ltr">
-          <select aria-label={t.country} name="phoneRegion" value={phoneRegion} onChange={e => { setPhoneRegion(e.target.value as CountryCode); setPhoneError(''); }} className="input-app w-[44%] min-w-0" >
-            {getCountries().map(code => <option key={code} value={code}>{new Intl.DisplayNames([lang], {type:'region'}).of(code) || code} +{getCountryCallingCode(code)}</option>)}
-          </select>
+          <div className="relative w-[44%] min-w-0">
+            <select aria-label={`${t.country}: ${new Intl.DisplayNames([lang], {type:'region'}).of(phoneRegion) || phoneRegion} +${getCountryCallingCode(phoneRegion)}`} name="phoneRegion" value={phoneRegion} onChange={e => { setPhoneRegion(e.target.value as CountryCode); setPhoneError(''); }} className="input-app w-full">
+              {getCountries().map(code => <option key={code} value={code}>{'\u2066+'}{getCountryCallingCode(code)}{' '}{code}{'\u2069 · '}{new Intl.DisplayNames([lang], {type:'region'}).of(code) || code}</option>)}
+            </select>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-y-px left-px right-7 flex items-center rounded-l-lg bg-card pl-3 text-sm text-foreground">+{getCountryCallingCode(phoneRegion)} {phoneRegion}</span>
+          </div>
           <input id="lead-phone" name="phone" type="tel" required autoComplete="tel" maxLength={40} className="input-app min-w-0 flex-1" aria-invalid={!!phoneError} aria-describedby={phoneError ? 'lead-phone-error' : undefined} onInvalid={e => e.currentTarget.setCustomValidity(t.phoneError)} onInput={e => e.currentTarget.setCustomValidity('')} onChange={e => { e.currentTarget.value = asciiPhone(e.currentTarget.value); setPhoneError(''); }} />
         </div>
         {phoneError && <p id="lead-phone-error" role="alert" className="mt-1 text-sm text-destructive">{phoneError}</p>}

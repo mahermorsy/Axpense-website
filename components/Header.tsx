@@ -4,10 +4,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { BookOpen, Building2, FolderOpen, Info, LayoutGrid, Lightbulb, LogIn, Menu, Tag, X } from 'lucide-react';
+import { BookOpen, Building2, FolderOpen, Info, LayoutGrid, Lightbulb, Menu, Tag, X } from 'lucide-react';
 import { Button } from './Button';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { LOGIN, loginLabel, primaryCta } from '@/lib/cta';
 import { lhref, type Lang } from '@/lib/i18n';
 
 const NAV = [
@@ -26,7 +25,7 @@ const T = {
 };
 
 // Same proportions as the Axpense app's public header: 80px bar, 40px-tall
-// logo, centred nav, globe language menu, Sign In and one primary button.
+// logo, centred nav, globe language menu and two contact actions.
 // English and Arabic share this component; RTL mirrors it automatically.
 export function Header({ lang = 'en' }: { lang?: Lang }) {
   const [open, setOpen] = useState(false);
@@ -60,7 +59,6 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <LanguageSwitcher current={lang} />
-          <a href={LOGIN.href} className="hidden xl:inline-flex h-9 items-center rounded-md px-2 text-xs font-medium text-muted-foreground hover:text-foreground">{loginLabel(lang)}</a>
           <Link href={contactHref} className="hidden h-9 items-center rounded-md px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex">{demoLabel}</Link>
           <span className="hidden sm:inline-flex"><Button href={contactHref}>{contactLabel}</Button></span>
           <button type="button" aria-label={open ? t.close : t.open} aria-expanded={open} onClick={() => setOpen(!open)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-foreground hover:bg-muted xl:hidden">
@@ -78,7 +76,6 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
               </Link>
             ))}
             <div className="my-2 h-px bg-sidebar-border" />
-            <a href={LOGIN.href} className="flex h-10 items-center gap-3 rounded-lg px-4 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent"><LogIn className="h-4 w-4 rtl:rotate-180" />{loginLabel(lang)}</a>
             <Link href={contactHref} onClick={() => setOpen(false)} className="flex h-10 items-center rounded-lg px-4 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent">{demoLabel}</Link>
             <div className="px-1 pt-2 sm:hidden [&>a]:w-full" onClick={() => setOpen(false)}><Button href={contactHref}>{contactLabel}</Button></div>
           </nav>
