@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { trackEvent } from '@/lib/analytics';
 import type { Lang } from '@/lib/i18n';
+import { asciiPhone, getCountries, getCountryCallingCode, normalizePhone, type CountryCode } from '@/lib/phone';
 
 const T = {
   en: {
     industries: ['Logistics & Transportation', 'Construction', 'Manufacturing', 'Real Estate', 'Healthcare', 'Travel & Hospitality', 'Energy & Utilities', 'Other'],
     sizes: ['1–10 employees', '11–50 employees', '51–200 employees', '201–1,000 employees', '1,000+ employees'],
-    name: 'Name', company: 'Company', email: 'Work Email', phone: 'Phone (with country code)', size: 'Company Size', sizePh: 'Select company size',
+    name: 'Name', company: 'Company', email: 'Work Email', phone: 'Phone Number', country: 'Country code', phoneError: 'Enter a valid phone number for the selected country.', emailError: 'Enter a valid email address.', size: 'Company Size', sizePh: 'Select company size',
     assets: 'Number of Vehicles / Assets', industry: 'Industry', industryPh: 'Select an industry', message: 'What do you want to manage?',
     sending: 'Sending…', submit: 'Submit', or: 'Or email', thanks: 'Thank you. Your request has been submitted.', follow: 'The Axpense team will follow up using the details you provided.',
     done: 'Close', errors: {} as Record<string, string>, fallback: 'Unable to submit the form right now.',
@@ -17,14 +18,15 @@ const T = {
   ar: {
     industries: ['الخدمات اللوجستية والنقل', 'المقاولات', 'الصناعة والتصنيع', 'العقارات', 'الرعاية الصحية', 'السياحة والضيافة', 'الطاقة والمرافق', 'أخرى'],
     sizes: ['١–١٠ موظفين', '١١–٥٠ موظفًا', '٥١–٢٠٠ موظف', '٢٠١–١٠٠٠ موظف', 'أكثر من ١٠٠٠ موظف'],
-    name: 'الاسم', company: 'الشركة', email: 'البريد الإلكتروني للعمل', phone: 'رقم الهاتف (مع كود الدولة)', size: 'حجم الشركة', sizePh: 'اختر حجم الشركة',
+    name: 'الاسم', company: 'الشركة', email: 'البريد الإلكتروني للعمل', phone: 'رقم الهاتف', country: 'الدولة ومفتاح الاتصال', phoneError: 'أدخل رقم هاتف صحيحًا للدولة المختارة.', emailError: 'أدخل بريدًا إلكترونيًا صحيحًا.', size: 'حجم الشركة', sizePh: 'اختر حجم الشركة',
     assets: 'عدد المركبات / الأصول', industry: 'القطاع', industryPh: 'اختر القطاع', message: 'ماذا تريد أن تدير؟',
     sending: 'جارٍ الإرسال…', submit: 'إرسال', or: 'أو راسلنا عبر', thanks: 'شكرًا لك. تم إرسال طلبك بنجاح.', follow: 'سيتواصل معك فريق أكسبنس باستخدام البيانات التي أرسلتها.',
     done: 'إغلاق',
     // Server error codes → Arabic messages (the API returns English text).
     errors: {
-      missing: 'يرجى إدخال الاسم والشركة والبريد الإلكتروني.',
+      missing: 'يرجى إدخال الاسم والشركة ورقم الهاتف والدولة.',
       invalid_email: 'يرجى إدخال بريد إلكتروني صحيح للعمل.',
+      invalid_phone: 'أدخل رقم هاتف صحيحًا للدولة المختارة.',
       too_long: 'أحد الحقول أطول من المسموح.',
       rate_limited: 'عدد كبير من المحاولات. حاول لاحقًا أو راسلنا على info@axpense.net.',
       not_configured: 'استقبال الطلبات غير مفعّل حاليًا. يرجى مراسلتنا على info@axpense.net.',
@@ -39,6 +41,8 @@ export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => 
   const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const plan = usePlanFromUrl(lang);
   const [error, setError] = useState('');
+  const [phoneRegion, setPhoneRegion] = useState<CountryCode>('EG');
+  const [phoneError, setPhoneError] = useState('');
   const [notificationWarning, setNotificationWarning] = useState(false);
   const submitting = useRef(false);
   const started = useRef(false);
@@ -55,10 +59,15 @@ export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => 
     if (submitting.current) return;
     const form = e.currentTarget;
     if (!form.checkValidity()) { form.reportValidity(); return; }
+    const entered = new FormData(form);
+    const normalized = normalizePhone(String(entered.get('phone') || ''), phoneRegion);
+    if (!normalized) { setPhoneError(t.phoneError); form.querySelector<HTMLInputElement>('[name=phone]')?.focus(); return; }
+    setPhoneError('');
     submitting.current = true;
     setState('sending');
     setError('');
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    data.phone = normalized;
     try {
       const storageKey = 'axpense-lead-submission';
       let submissionId = sessionStorage.getItem(storageKey);
@@ -113,8 +122,17 @@ export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => 
       </div>
       <Field label={t.name} name="name" autoComplete="name" required />
       <Field label={t.company} name="company" autoComplete="organization" required />
-      <Field label={t.email} name="email" type="email" autoComplete="email" required ltr />
-      <Field label={t.phone} name="phone" type="tel" autoComplete="tel" placeholder="+20 / +966 / +971 …" ltr />
+      <Field label={t.email} name="email" type="email" autoComplete="email" invalidMessage={t.emailError} ltr />
+      <div>
+        <label htmlFor="lead-phone" className="label-app">{t.phone} <span className="text-primary">*</span></label>
+        <div className="flex gap-2" dir="ltr">
+          <select aria-label={t.country} name="phoneRegion" value={phoneRegion} onChange={e => { setPhoneRegion(e.target.value as CountryCode); setPhoneError(''); }} className="input-app w-[44%] min-w-0" >
+            {getCountries().map(code => <option key={code} value={code}>{new Intl.DisplayNames([lang], {type:'region'}).of(code) || code} +{getCountryCallingCode(code)}</option>)}
+          </select>
+          <input id="lead-phone" name="phone" type="tel" required autoComplete="tel" maxLength={40} className="input-app min-w-0 flex-1" aria-invalid={!!phoneError} aria-describedby={phoneError ? 'lead-phone-error' : undefined} onInvalid={e => e.currentTarget.setCustomValidity(t.phoneError)} onInput={e => e.currentTarget.setCustomValidity('')} onChange={e => { e.currentTarget.value = asciiPhone(e.currentTarget.value); setPhoneError(''); }} />
+        </div>
+        {phoneError && <p id="lead-phone-error" role="alert" className="mt-1 text-sm text-destructive">{phoneError}</p>}
+      </div>
       <div>
         <label htmlFor="companySize" className="label-app">{t.size}</label>
         <select id="companySize" name="companySize" className="input-app" defaultValue="">
@@ -139,8 +157,8 @@ export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => 
   );
 }
 
-function Field({ label, name, type = 'text', required = false, placeholder, min, autoComplete, ltr = false, defaultValue }: { label: string; name: string; type?: string; required?: boolean; placeholder?: string; min?: string; autoComplete?: string; ltr?: boolean; defaultValue?: string }) {
-  return <div><label htmlFor={name} className="label-app">{label}{required && <span className="text-primary"> *</span>}</label><input id={name} type={type} name={name} required={required} placeholder={placeholder} min={min} autoComplete={autoComplete} maxLength={200} dir={ltr ? 'ltr' : undefined} defaultValue={defaultValue} className="input-app" /></div>;
+function Field({ label, name, type = 'text', required = false, placeholder, min, autoComplete, ltr = false, defaultValue, invalidMessage }: { label: string; name: string; type?: string; required?: boolean; placeholder?: string; min?: string; autoComplete?: string; ltr?: boolean; defaultValue?: string; invalidMessage?: string }) {
+  return <div><label htmlFor={name} className="label-app">{label}{required && <span className="text-primary"> *</span>}</label><input id={name} type={type} name={name} required={required} placeholder={placeholder} min={min} autoComplete={autoComplete} onInvalid={e => { if (invalidMessage) e.currentTarget.setCustomValidity(invalidMessage); }} onInput={e => e.currentTarget.setCustomValidity('')} maxLength={200} dir={ltr ? 'ltr' : undefined} defaultValue={defaultValue} className="input-app" /></div>;
 }
 
 /**

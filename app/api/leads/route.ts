@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { normalizePhone } from '@/lib/phone';
 
 // Only these fields are forwarded to the webhook; anything else is dropped.
-const FIELDS = ['name', 'company', 'email', 'phone', 'companySize', 'assetCount', 'industry', 'message', 'page', 'lang', 'utmSource', 'referrer', 'plan', 'submissionId'] as const;
-const REQUIRED = ['name', 'company', 'email'] as const;
+const FIELDS = ['name', 'company', 'email', 'phone', 'phoneRegion', 'companySize', 'assetCount', 'industry', 'message', 'page', 'lang', 'utmSource', 'referrer', 'plan', 'submissionId'] as const;
+const REQUIRED = ['name', 'company', 'phone', 'phoneRegion'] as const;
 const MAX_LEN: Record<string, number> = { message: 2000, referrer: 1000, plan: 300 };
 const DEFAULT_MAX = 200;
 
@@ -91,7 +92,11 @@ export async function POST(request: Request) {
 
     const missing = REQUIRED.filter((field) => !body[field]);
     if (missing.length) return err('missing', `Missing required fields: ${missing.join(', ')}`, 400);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return err('invalid_email', 'Enter a valid work email.', 400);
+    if (body.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return err('invalid_email', 'Enter a valid work email.', 400);
+
+    const phone = normalizePhone(body.phone, body.phoneRegion);
+    if (!phone) return err('invalid_phone', 'Enter a valid phone number for the selected country.', 400);
+    body.phone = phone;
 
     if (!body.submissionId || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.submissionId)) return err('invalid', 'Invalid submission identifier.', 400);
 
@@ -110,7 +115,7 @@ export async function POST(request: Request) {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-forwarded-for': ip },
         body: JSON.stringify({
-          submissionId: body.submissionId, name: body.name, company: body.company, email: body.email, phone: body.phone, companySize: body.companySize,
+          submissionId: body.submissionId, name: body.name, company: body.company, email: body.email || '', phone: body.phone, phoneRegion: body.phoneRegion, companySize: body.companySize,
           assetCount: body.assetCount ? Number(body.assetCount) || null : null, industry: body.industry, message: body.message,
           sourcePage: body.page, lang: body.lang, utmSource: body.utmSource, referrer: body.referrer,
           countryCode: request.headers.get('x-vercel-ip-country') ?? undefined,
@@ -142,7 +147,7 @@ export async function POST(request: Request) {
       const { error } = await resend.emails.send({
         from: emailFrom,
         to: emailTo,
-        replyTo: body.email,
+        ...(body.email ? { replyTo: body.email } : {}),
         subject: `New Axpense demo request — ${body.company}`,
         html: leadEmailHtml(body),
       }).catch((error) => ({ error }));

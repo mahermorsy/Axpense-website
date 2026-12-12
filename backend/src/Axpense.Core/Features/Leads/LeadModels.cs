@@ -17,8 +17,9 @@ public sealed record SubmitLeadModel
     public Guid? SubmissionId { get; init; }
     public string Name { get; init; } = string.Empty;
     public string Company { get; init; } = string.Empty;
-    public string Email { get; init; } = string.Empty;
+    public string? Email { get; init; } = string.Empty;
     public string? Phone { get; init; }
+    public string? PhoneRegion { get; init; }
     public string? CompanySize { get; init; }
     public int? AssetCount { get; init; }
     public string? Industry { get; init; }

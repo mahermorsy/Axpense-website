@@ -8,8 +8,8 @@ public sealed class SubmitLeadValidator : AbstractValidator<SubmitLeadCommand>
     {
         RuleFor(x => x.Model.Name).NotEmpty().MaximumLength(200);
         RuleFor(x => x.Model.Company).NotEmpty().MaximumLength(200);
-        RuleFor(x => x.Model.Email).NotEmpty().EmailAddress().MaximumLength(200);
-        RuleFor(x => x.Model.Phone).MaximumLength(40);
+        RuleFor(x => x.Model.Email).MaximumLength(200).EmailAddress().When(x => !string.IsNullOrWhiteSpace(x.Model.Email));
+        RuleFor(x => x.Model.Phone).NotEmpty().MaximumLength(40).Must((x, phone) => LeadPhone.TryNormalize(phone, x.Model.PhoneRegion, out _)).WithMessage("Enter a valid phone number for the selected country.");
         RuleFor(x => x.Model.CompanySize).MaximumLength(60);
         RuleFor(x => x.Model.AssetCount).InclusiveBetween(0, 1_000_000).When(x => x.Model.AssetCount.HasValue);
         RuleFor(x => x.Model.Industry).MaximumLength(100);

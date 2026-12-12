@@ -27,7 +27,9 @@ public sealed class PublicController(AppDbContext db, Axpense.Api.Services.Annua
             if (model.SubmissionId is not { } id || id == Guid.Empty) return null;
             var lead = await db.Leads.IgnoreQueryFilters().AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, ct);
             if (lead is null) return null;
-            return string.Equals(lead.Email, model.Email.Trim(), StringComparison.OrdinalIgnoreCase)
+            return string.Equals(lead.Email, model.Email?.Trim() ?? string.Empty, StringComparison.OrdinalIgnoreCase)
+                && LeadPhone.TryNormalize(model.Phone, model.PhoneRegion, out var normalizedPhone)
+                && string.Equals(lead.Phone, normalizedPhone, StringComparison.Ordinal)
                 && string.Equals(lead.Name, model.Name.Trim(), StringComparison.Ordinal)
                 && string.Equals(lead.Company, model.Company.Trim(), StringComparison.Ordinal)
                 ? Ok(new { id, duplicate = true }) : Conflict(new { code = "submission_conflict" });
