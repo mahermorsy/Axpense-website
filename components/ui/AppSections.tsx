@@ -11,9 +11,9 @@ export function Pill({ children, className = '' }: { children: ReactNode; classN
 }
 
 /** "Everything You Need for <gradient>Asset Excellence</gradient>" hero */
-export function PageHero({ badge, title, accent, subtitle }: { badge: string; title: string; accent?: string; subtitle?: string }) {
+export function PageHero({ badge, title, accent, subtitle, compact = false }: { badge: string; title: string; accent?: string; subtitle?: string; compact?: boolean }) {
   return (
-    <section className="bg-gradient-hero py-20">
+    <section className={`bg-gradient-hero ${compact ? 'py-12 sm:py-14' : 'py-20'}`}>
       <div className="mx-auto max-w-wrap px-5 text-center sm:px-7">
         <Pill className="mb-6">{badge}</Pill>
         <h1 className="mb-6 text-4xl font-bold text-foreground sm:text-5xl lg:text-6xl text-balance">{title}{accent && <> <span className="text-gradient">{accent}</span></>}</h1>
@@ -24,11 +24,11 @@ export function PageHero({ badge, title, accent, subtitle }: { badge: string; ti
 }
 
 /** Centered section heading with optional pill and gradient accent words */
-export function CenteredHead({ badge, title, accent, subtitle }: { badge?: string; title: string; accent?: string; subtitle?: string }) {
+export function CenteredHead({ badge, title, accent, subtitle, compact = false }: { badge?: string; title: string; accent?: string; subtitle?: string; compact?: boolean }) {
   return (
-    <div className="mx-auto mb-16 max-w-3xl text-center">
+    <div className={`mx-auto max-w-3xl text-center ${compact ? 'mb-8 sm:mb-10' : 'mb-16'}`}>
       {badge && <Pill className="mb-4">{badge}</Pill>}
-      <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl text-balance">{title}{accent && <> <span className="text-gradient">{accent}</span></>}</h2>
+      <h2 className={`mb-4 text-3xl font-bold text-foreground sm:text-4xl text-balance ${compact ? '' : 'lg:text-5xl'}`}>{title}{accent && <> <span className="text-gradient">{accent}</span></>}</h2>
       {subtitle && <p className="text-lg text-muted-foreground">{subtitle}</p>}
     </div>
   );

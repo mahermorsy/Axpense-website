@@ -100,8 +100,8 @@ export function PricingCalculator({ config, lang, variant = 'full', children }: 
   }, [vehicles, currencyCode, billing, variant]);
 
   const query = planQuery(vehicles, currencyCode, billing);
-  const startHref = `${lhref(lang, '/demo')}${query}`;
-  const salesHref = `${lhref(lang, '/contact')}${query}`;
+  const startHref = `${lhref(lang, '/')}${query}#contact-us`;
+  const salesHref = `${lhref(lang, '/')}${query}#contact-us`;
   const quickPicks = [10, 25, 50, 100, 250];
 
   return (

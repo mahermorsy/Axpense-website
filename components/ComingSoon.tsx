@@ -18,7 +18,7 @@ export function ComingSoon({ title }: { title: string }) {
           This page is being built. In the meantime, book a demo and we&apos;ll
           walk you through it directly.
         </p>
-        <Button href="/contact">Book a Demo</Button>
+        <Button href="/#contact-us">Book a Demo</Button>
       </div>
     </Section>
   );

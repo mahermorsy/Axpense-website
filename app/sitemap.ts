@@ -26,8 +26,8 @@ export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const out: MetadataRoute.Sitemap = [];
-  // /demo redirects to the demo modal (/?demo=1), so it is not listed.
-  for (const [path, date] of Object.entries(PAGE_UPDATED)) if (path !== '/demo') out.push(...pair(path, date, path === '/' ? 1 : 0.6));
+  // Legacy demo and contact URLs redirect to the homepage contact section.
+  for (const [path, date] of Object.entries(PAGE_UPDATED)) if (path !== '/demo' && path !== '/contact') out.push(...pair(path, date, path === '/' ? 1 : 0.6));
   for (const p of SEO_PAGES.filter(isLive)) {
     const prio = p.type === 'commercial' ? 0.9 : p.type === 'location' ? 0.8 : 0.7;
     out.push(...pair(p.path, p.updatedAt, prio, p.hreflang));

@@ -24,7 +24,6 @@ const COLUMNS: Col[] = [
     title: { en: 'Product', ar: 'المنتج' },
     links: [
       ...live(['/features/vehicle-management', '/features/preventive-maintenance', '/features/work-orders', '/features/fuel-management', '/features/spare-parts', '/features/expense-management']),
-      { label: { en: 'Pricing', ar: 'الأسعار' }, href: '/pricing' },
     ],
   },
   {
@@ -38,6 +37,7 @@ const COLUMNS: Col[] = [
   {
     title: { en: 'Company', ar: 'الشركة' },
     links: [
+      { label: { en: 'Pricing', ar: 'الأسعار' }, href: '/pricing' },
       { label: { en: 'About', ar: 'من نحن' }, href: '/about' },
       { label: { en: 'Blog', ar: 'المدونة' }, href: '/blog' },
       { label: { en: 'Free resources', ar: 'موارد مجانية' }, href: '/resources' },
@@ -76,7 +76,7 @@ export function Footer({ lang = 'en' }: { lang?: Lang }) {
               <ul className="flex flex-col gap-2.5">
                 {col.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={lhref(lang, link.href)} className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                    <Link href={link.href === '/contact' ? lhref(lang, '/') + '#contact-us' : lhref(lang, link.href)} className="text-sm text-muted-foreground transition-colors hover:text-primary">
                       {link.label[lang]}
                     </Link>
                   </li>

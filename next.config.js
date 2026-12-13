@@ -17,7 +17,7 @@ const securityHeaders = [
     "object-src 'none'",
     "frame-ancestors 'self'",
     "form-action 'self'",
-    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+    `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com`,
     `connect-src ${connectSrc}`,
     // https: lets articles embed images by URL (Markdown ![alt](https://…)); uploads are same-origin (/media/…).
     "img-src 'self' data: blob: https:",

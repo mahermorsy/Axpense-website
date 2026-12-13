@@ -40,21 +40,21 @@ export async function BlogIndexView({ lang }: { lang: Lang }) {
   return (
     <>
       <PageBreadcrumbs lang={lang} label={lang === 'ar' ? 'المدونة' : 'Blog'} path="/blog" />
-      <PageHero {...t.hero} />
+      <PageHero {...t.hero} compact />
 
       <section className="-mt-10 pb-4">
         <div className="mx-auto grid max-w-3xl grid-cols-3 gap-3 px-5 sm:gap-6 sm:px-7">
           {stats.map(({ icon: Icon, value, label }) => (
             <div key={label} className="min-w-0 rounded-2xl border border-border bg-card p-2 text-center shadow-card sm:p-6">
               <Icon className="mx-auto mb-2 h-5 w-5 text-primary" aria-hidden="true" />
-              <div className="break-words text-sm font-bold text-foreground sm:text-2xl">{value}</div>
+              <div className="min-w-0 break-words text-sm font-bold leading-tight text-foreground [overflow-wrap:anywhere] sm:text-2xl">{value}</div>
               <p className="text-xs text-muted-foreground sm:text-sm">{label}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="pb-12 pt-8 sm:pb-16 sm:pt-10">
         <div className="mx-auto max-w-wrap px-5 sm:px-7">
           {featured
             ? <FeaturedPostCard post={featured} lang={lang} />
@@ -89,7 +89,7 @@ export async function BlogIndexView({ lang }: { lang: Lang }) {
         </section>
       )}
 
-      <CtaBand title={t.cta.title} accent={t.cta.accent} subtitle={t.cta.subtitle} primary={primaryCta(lang)} secondary={{ label: t.cta.sales, href: lhref(lang, '/contact') }} />
+      <CtaBand title={t.cta.title} accent={t.cta.accent} subtitle={t.cta.subtitle} primary={primaryCta(lang)} secondary={{ label: t.cta.sales, href: lhref(lang, '/') + '#contact-us' }} />
     </>
   );
 }

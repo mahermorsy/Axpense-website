@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { UserRound, Building2, Mail, Phone, CarFront, Send, type LucideIcon } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import type { Lang } from '@/lib/i18n';
+import countryNames from '@/lib/country-names.json';
 import { asciiPhone, getCountries, getCountryCallingCode, normalizePhone, type CountryCode } from '@/lib/phone';
 
 const T = {
@@ -35,7 +37,8 @@ const T = {
   },
 };
 
-export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => void }) {
+export function LeadForm({ lang = 'en', onDone, variant = 'default' }: { lang?: Lang; onDone?: () => void; variant?: 'default' | 'contact' }) {
+  const contact = variant === 'contact';
   const t = T[lang];
   const formName = lang === 'ar' ? 'lead_ar' : 'lead';
   const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -107,7 +110,7 @@ export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => 
   }
 
   return (
-    <form key={plan?.vehicles ?? 0} onSubmit={handleSubmit} onFocus={handleFirstFocus} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <form key={plan?.vehicles ?? 0} onSubmit={handleSubmit} onFocus={handleFirstFocus} className={`grid grid-cols-1 sm:grid-cols-2 ${contact ? 'gap-3' : 'gap-4'}`}>
       {plan && (
         <div className="sm:col-span-2 rounded-xl border border-primary/25 bg-primary/5 p-4 text-sm">
           <p className="font-semibold text-foreground">{lang === 'ar' ? 'الخطة التي اخترتها' : 'Your selected plan'}</p>
@@ -120,19 +123,20 @@ export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => 
         <label htmlFor="website">Website</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-      <Field label={t.name} name="name" autoComplete="name" required />
-      <Field label={t.company} name="company" autoComplete="organization" required />
-      <Field label={t.email} name="email" type="email" autoComplete="email" invalidMessage={t.emailError} ltr />
+      <Field label={t.name} name="name" autoComplete="name" icon={contact ? UserRound : undefined} required />
+      <Field label={t.company} name="company" autoComplete="organization" icon={contact ? Building2 : undefined} required />
+      <Field label={t.email} name="email" type="email" autoComplete="email" invalidMessage={t.emailError} icon={contact ? Mail : undefined} ltr />
       <div>
         <label htmlFor="lead-phone" className="label-app">{t.phone} <span className="text-primary">*</span></label>
         <div className="flex gap-2" dir="ltr">
           <div className="relative w-[44%] min-w-0">
-            <select aria-label={`${t.country}: ${new Intl.DisplayNames([lang], {type:'region'}).of(phoneRegion) || phoneRegion} +${getCountryCallingCode(phoneRegion)}`} name="phoneRegion" value={phoneRegion} onChange={e => { setPhoneRegion(e.target.value as CountryCode); setPhoneError(''); }} className="input-app w-full">
-              {getCountries().map(code => <option key={code} value={code}>{'\u2066+'}{getCountryCallingCode(code)}{' '}{code}{'\u2069 · '}{new Intl.DisplayNames([lang], {type:'region'}).of(code) || code}</option>)}
+            <select aria-label={`${t.country}: ${countryNames[lang][phoneRegion] || phoneRegion} +${getCountryCallingCode(phoneRegion)}`} name="phoneRegion" value={phoneRegion} onChange={e => { setPhoneRegion(e.target.value as CountryCode); setPhoneError(''); }} className="input-app w-full">
+              {getCountries().map(code => <option key={code} value={code}>{'\u2066+'}{getCountryCallingCode(code)}{' '}{code}{'\u2069 · '}{countryNames[lang][code] || code}</option>)}
             </select>
             <span aria-hidden="true" className="pointer-events-none absolute inset-y-px left-px right-7 flex items-center rounded-l-lg bg-card pl-3 text-sm text-foreground">+{getCountryCallingCode(phoneRegion)} {phoneRegion}</span>
           </div>
-          <input id="lead-phone" name="phone" type="tel" required autoComplete="tel" maxLength={40} className="input-app min-w-0 flex-1" aria-invalid={!!phoneError} aria-describedby={phoneError ? 'lead-phone-error' : undefined} onInvalid={e => e.currentTarget.setCustomValidity(t.phoneError)} onInput={e => e.currentTarget.setCustomValidity('')} onChange={e => { e.currentTarget.value = asciiPhone(e.currentTarget.value); setPhoneError(''); }} />
+          {contact && <span className="sr-only">{t.phone}</span>}
+          <div className="relative min-w-0 flex-1">{contact && <Phone aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />}<input id="lead-phone" name="phone" type="tel" required autoComplete="tel" maxLength={40} className={`input-app min-w-0 ${contact ? 'pl-10' : ''}`} aria-invalid={!!phoneError} aria-describedby={phoneError ? 'lead-phone-error' : undefined} onInvalid={e => e.currentTarget.setCustomValidity(t.phoneError)} onInput={e => e.currentTarget.setCustomValidity('')} onChange={e => { e.currentTarget.value = asciiPhone(e.currentTarget.value); setPhoneError(''); }} /></div>
         </div>
         {phoneError && <p id="lead-phone-error" role="alert" className="mt-1 text-sm text-destructive">{phoneError}</p>}
       </div>
@@ -142,7 +146,7 @@ export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => 
           <option value="">{t.sizePh}</option>{t.sizes.map((s) => <option key={s}>{s}</option>)}
         </select>
       </div>
-      <Field label={t.assets} name="assetCount" type="number" min="0" defaultValue={plan ? String(plan.vehicles) : undefined} />
+      <Field label={t.assets} name="assetCount" type="number" icon={contact ? CarFront : undefined} min="0" defaultValue={plan ? String(plan.vehicles) : undefined} />
       <div className="sm:col-span-2">
         <label htmlFor="industry" className="label-app">{t.industry}</label>
         <select id="industry" name="industry" className="input-app" defaultValue="">
@@ -151,17 +155,17 @@ export function LeadForm({ lang = 'en', onDone }: { lang?: Lang; onDone?: () => 
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="message" className="label-app">{t.message}</label>
-        <textarea id="message" name="message" rows={4} maxLength={2000} className="input-app" />
+        <textarea id="message" name="message" rows={contact ? 3 : 4} maxLength={2000} className="input-app" style={contact ? { minHeight: 72 } : undefined} />
       </div>
       {state === 'error' && <p role="alert" className="sm:col-span-2 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
-      <button type="submit" disabled={state === 'sending'} className="sm:col-span-2 inline-flex h-11 items-center justify-center rounded-lg bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition-all hover:shadow-xl hover:shadow-primary/40 disabled:cursor-not-allowed disabled:opacity-60">{state === 'sending' ? t.sending : t.submit}</button>
+      <button type="submit" disabled={state === 'sending'} className="sm:col-span-2 inline-flex h-11 items-center justify-center rounded-lg bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition-all hover:shadow-xl hover:shadow-primary/40 disabled:cursor-not-allowed disabled:opacity-60">{contact && <Send className="me-2 h-4 w-4" aria-hidden="true" />}{state === 'sending' ? t.sending : t.submit}</button>
       <p className="sm:col-span-2 text-xs text-ink-500">{t.or} <a className="font-medium text-primary hover:underline" href="mailto:info@axpense.net">info@axpense.net</a>.</p>
     </form>
   );
 }
 
-function Field({ label, name, type = 'text', required = false, placeholder, min, autoComplete, ltr = false, defaultValue, invalidMessage }: { label: string; name: string; type?: string; required?: boolean; placeholder?: string; min?: string; autoComplete?: string; ltr?: boolean; defaultValue?: string; invalidMessage?: string }) {
-  return <div><label htmlFor={name} className="label-app">{label}{required && <span className="text-primary"> *</span>}</label><input id={name} type={type} name={name} required={required} placeholder={placeholder} min={min} autoComplete={autoComplete} onInvalid={e => { if (invalidMessage) e.currentTarget.setCustomValidity(invalidMessage); }} onInput={e => e.currentTarget.setCustomValidity('')} maxLength={200} dir={ltr ? 'ltr' : undefined} defaultValue={defaultValue} className="input-app" /></div>;
+function Field({ label, name, type = 'text', required = false, placeholder, min, autoComplete, ltr = false, defaultValue, invalidMessage, icon: Icon }: { label: string; name: string; type?: string; required?: boolean; placeholder?: string; min?: string; autoComplete?: string; ltr?: boolean; defaultValue?: string; invalidMessage?: string; icon?: LucideIcon }) {
+  return <div><label htmlFor={name} className="label-app">{label}{required && <span className="text-primary"> *</span>}</label><div className="relative">{Icon && <Icon aria-hidden="true" className={`pointer-events-none absolute top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground ${ltr ? 'left-3' : 'start-3'}`} />}<input id={name} type={type} name={name} required={required} placeholder={placeholder} min={min} autoComplete={autoComplete} onInvalid={e => { if (invalidMessage) e.currentTarget.setCustomValidity(invalidMessage); }} onInput={e => e.currentTarget.setCustomValidity('')} maxLength={200} dir={ltr ? 'ltr' : undefined} defaultValue={defaultValue} className={`input-app ${Icon ? (ltr ? 'pl-10' : 'ps-10') : ''}`} /></div></div>;
 }
 
 /**

@@ -7,8 +7,8 @@
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.axpense.net/login';
 const DEMO_URL = process.env.NEXT_PUBLIC_DEMO_URL || 'https://app.axpense.net/demo';
 
-export const PRIMARY_CTA = { label: 'Book a Demo', href: '/demo' };
-export const PRIMARY_CTA_AR = { label: 'احجز عرضًا تجريبيًا', href: '/ar/demo' };
+export const PRIMARY_CTA = { label: 'Book a Demo', href: '/#contact-us' };
+export const PRIMARY_CTA_AR = { label: 'احجز عرضًا تجريبيًا', href: '/ar#contact-us' };
 
 export const TRIAL_CTA = { label: 'View Demo', href: DEMO_URL };
 export const TRIAL_CTA_AR = { label: 'شاهد الديمو', href: DEMO_URL };

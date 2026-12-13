@@ -128,7 +128,7 @@ export async function BlogPostView({ post }: { post: BlogPost }) {
         </section>
       )}
 
-      <CtaBand title={t.cta.title} accent={t.cta.accent} subtitle={t.cta.subtitle} primary={primaryCta(lang)} secondary={{ label: t.cta.sales, href: lhref(lang, '/contact') }} />
+      <CtaBand title={t.cta.title} accent={t.cta.accent} subtitle={t.cta.subtitle} primary={primaryCta(lang)} secondary={{ label: t.cta.sales, href: lhref(lang, '/') + '#contact-us' }} />
     </>
   );
 }

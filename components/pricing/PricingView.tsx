@@ -50,7 +50,7 @@ const T = {
       { icon: ShieldCheck, title: 'Start free', desc: 'Try Axpense with your own vehicles before you pay. No credit card required.' },
     ],
     faqTitle: 'Pricing questions',
-    cta: { title: 'See your fleet in Axpense', accent: 'this week', subtitle: 'Start free with your own vehicles, or talk to our team about a larger fleet.', sales: 'Talk to Sales' },
+    cta: { title: 'See your fleet in Axpense', accent: 'this week', subtitle: 'Start free with your own vehicles, or talk to our team about a larger fleet.', sales: 'Contact Us' },
   },
   ar: {
     crumb: 'الأسعار', badge: 'تسعير بسيط حسب المركبة',
@@ -67,7 +67,7 @@ const T = {
       { icon: ShieldCheck, title: 'ابدأ مجانًا', desc: 'جرّب أكسبنس على مركباتك قبل الدفع، بدون بطاقة ائتمان.' },
     ],
     faqTitle: 'أسئلة عن الأسعار',
-    cta: { title: 'شاهد أسطولك على أكسبنس', accent: 'هذا الأسبوع', subtitle: 'ابدأ مجانًا بمركباتك، أو تحدث مع فريقنا عن أسطول أكبر.', sales: 'تحدث مع المبيعات' },
+    cta: { title: 'شاهد أسطولك على أكسبنس', accent: 'هذا الأسبوع', subtitle: 'ابدأ مجانًا بمركباتك، أو تحدث مع فريقنا عن أسطول أكبر.', sales: 'تواصل معنا' },
   },
 };
 
@@ -156,7 +156,7 @@ export function PricingView({ lang, config }: { lang: Lang; config: PricingConfi
         </div>
       </section>
 
-      <CtaBand title={t.cta.title} accent={t.cta.accent} subtitle={t.cta.subtitle} primary={primaryCta(lang)} secondary={{ label: t.cta.sales, href: lhref(lang, '/contact') }} checks={lang === 'ar' ? TRUST_AR : TRUST_EN} />
+      <CtaBand title={t.cta.title} accent={t.cta.accent} subtitle={t.cta.subtitle} primary={primaryCta(lang)} secondary={{ label: t.cta.sales, href: lhref(lang, '/') + '#contact-us' }} checks={lang === 'ar' ? TRUST_AR : TRUST_EN} />
     </div>
   );
 }

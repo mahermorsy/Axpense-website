@@ -116,13 +116,13 @@ export function FeaturesIndexView({ lang }: { lang: Lang }) {
   return (
     <>
       <PageBreadcrumbs lang={lang} label={lang === 'ar' ? 'المميزات' : 'Features'} path="/features" />
-      <PageHero {...t.hero} />
+      <PageHero {...t.hero} compact />
 
-      <section id="features" className="relative overflow-hidden bg-background py-24">
+      <section id="features" className="relative overflow-hidden bg-background py-12 sm:py-16">
         <div aria-hidden="true" className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, hsl(var(--foreground)) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
         <div className="relative mx-auto max-w-wrap px-5 sm:px-7">
-          <CenteredHead {...t.core} />
-          <div className="mb-20 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <CenteredHead {...t.core} compact />
+          <div className={`grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 ${SHOW_STATS ? 'mb-12' : ''}`}>
             {gated(CORE).map((f, i) => <AppFeatureCard key={f.href} icon={f.icon} title={f[lang][0]} desc={f[lang][1]} href={lhref(lang, f.href)} index={i} />)}
           </div>
           {SHOW_STATS && (
@@ -138,14 +138,14 @@ export function FeaturesIndexView({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="bg-gradient-hero py-24">
+      <section className="bg-gradient-hero py-12 sm:py-16">
         <div className="mx-auto max-w-wrap px-5 sm:px-7">
-          <CenteredHead {...t.deep} />
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <CenteredHead {...t.deep} compact />
+          <div className="grid grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-2">
             {gated(DEEP_DIVE).map((d) => <DeepDiveCard key={d.en.title} icon={d.icon} {...d[lang]} points={gated(d.points).map((p) => p[lang])} />)}
           </div>
 
-          <div className="mt-16">
+          <div className="mt-10 sm:mt-12">
             <h2 className="mb-5 text-center text-lg font-semibold text-foreground">{t.guides}</h2>
             <div className="flex flex-wrap justify-center gap-3">
               {guides().map((g) => (
@@ -163,7 +163,7 @@ export function FeaturesIndexView({ lang }: { lang: Lang }) {
         accent={t.cta.accent}
         subtitle={t.cta.subtitle}
         primary={primaryCta(lang)}
-        secondary={{ label: t.cta.sales, href: lhref(lang, '/contact') }}
+        secondary={{ label: t.cta.sales, href: lhref(lang, '/') + '#contact-us' }}
         checks={t.cta.checks}
       />
     </>

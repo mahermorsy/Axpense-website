@@ -41,26 +41,26 @@ export function Hero({ lang = 'en' }: { lang?: Lang }) {
           {t.badge}
         </span>
 
-        <h1 className="mx-auto mt-7 max-w-3xl text-lg font-semibold text-foreground sm:text-xl">{t.h1}</h1>
+        <h1 className="mx-auto mt-4 max-w-3xl text-lg font-semibold text-foreground sm:text-xl">{t.h1}</h1>
 
-        <p className={`mx-auto mt-4 max-w-5xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-7xl ${lang === 'ar' ? 'leading-[1.3]' : 'leading-[1.08]'}`}>
+        <p className={`mx-auto mt-3 max-w-5xl text-3xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-7xl ${lang === 'ar' ? 'leading-[1.3]' : 'leading-[1.08]'}`}>
           {t.headline[0]}
           <br />
           <span className="text-gradient">{t.headline[1]}</span>
         </p>
 
-        <p className="mx-auto mt-7 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{t.sub}</p>
+        <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{t.sub}</p>
 
-        <div className="mt-9 flex justify-center">
+        <div className="mt-6 flex justify-center">
           <DemoCtaLink href={cta.href} className="group inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] px-10 text-lg font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/40 sm:w-auto">
             {cta.label}
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
           </DemoCtaLink>
         </div>
 
-        <TrustLine lang={lang} className="mt-7" />
+        <TrustLine lang={lang} className="mt-4" />
 
-        <figure className="relative mx-auto mt-14 max-w-6xl">
+        <figure className="relative mx-auto mt-8 max-w-6xl">
           <div aria-hidden="true" className="absolute -inset-x-10 -top-10 bottom-0 rounded-[40px] bg-primary/10 blur-3xl" />
           <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-elevated">
             <Image src="/screens/dashboard.webp" alt={t.alt} width={1920} height={1200} priority sizes="(max-width: 1200px) 100vw, 1152px" className="h-auto w-full" />

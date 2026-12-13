@@ -1,4 +1,6 @@
 import { Analytics } from '@/components/Analytics';
+import { Suspense } from 'react';
+import { DemoModalProvider } from '@/components/DemoModalProvider';
 import { organizationSchema, websiteSchema } from '@/lib/schema';
 
 /**
@@ -17,6 +19,7 @@ export function RootDocument({ lang, dir, className, bodyClassName, children }: 
     <html lang={lang} dir={dir} className={className} data-scroll-behavior="smooth">
       <body className={bodyClassName}>
         <Analytics lang={lang} />
+        <Suspense fallback={null}><DemoModalProvider lang={lang} /></Suspense>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }} />
         {children}
