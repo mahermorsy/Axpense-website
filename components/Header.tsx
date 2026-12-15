@@ -8,6 +8,7 @@ import { BookOpen, Building2, FolderOpen, Info, LayoutGrid, Lightbulb, Menu, Tag
 import { Button } from './Button';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { lhref, type Lang } from '@/lib/i18n';
+import { BOOK_DEMO_LABEL, CONTACT_HREF, bookDemoHref, isExternalHref } from '@/lib/cta';
 
 const NAV = [
   { label: { en: 'Features', ar: 'المميزات' }, href: '/features', icon: LayoutGrid },
@@ -31,8 +32,10 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname() || '/';
   const t = T[lang];
-  const contactHref = lang === 'ar' ? '/ar#contact-us' : '/#contact-us';
-  const demoLabel = lang === 'ar' ? 'احجز عرضًا تجريبيًا' : 'Book a Demo';
+  const contactHref = CONTACT_HREF[lang];
+  const demoHref = bookDemoHref(lang); // NEXT_PUBLIC_BOOK_DEMO_URL, or the contact section
+  const demoExternal = isExternalHref(demoHref);
+  const demoLabel = BOOK_DEMO_LABEL[lang];
   const contactLabel = lang === 'ar' ? 'تواصل معنا' : 'Contact Us';
   const nav = NAV.map((n) => ({ ...n, label: n.label[lang], href: lhref(lang, n.href) }));
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -59,7 +62,9 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <LanguageSwitcher current={lang} />
-          <Link href={contactHref} className="hidden h-9 items-center rounded-md px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex">{demoLabel}</Link>
+          {demoExternal
+            ? <a href={demoHref} data-cta-id="header_book_demo" className="hidden h-9 items-center rounded-md px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex">{demoLabel}</a>
+            : <Link href={demoHref} data-cta-id="header_book_demo" className="hidden h-9 items-center rounded-md px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex">{demoLabel}</Link>}
           <span className="hidden sm:inline-flex"><Button href={contactHref}>{contactLabel}</Button></span>
           <button type="button" aria-label={open ? t.close : t.open} aria-expanded={open} onClick={() => setOpen(!open)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-foreground hover:bg-muted xl:hidden">
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -76,7 +81,9 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
               </Link>
             ))}
             <div className="my-2 h-px bg-sidebar-border" />
-            <Link href={contactHref} onClick={() => setOpen(false)} className="flex h-10 items-center rounded-lg px-4 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent">{demoLabel}</Link>
+            {demoExternal
+              ? <a href={demoHref} data-cta-id="mobile_menu_book_demo" onClick={() => setOpen(false)} className="flex h-10 items-center rounded-lg px-4 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent">{demoLabel}</a>
+              : <Link href={demoHref} data-cta-id="mobile_menu_book_demo" onClick={() => setOpen(false)} className="flex h-10 items-center rounded-lg px-4 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent">{demoLabel}</Link>}
             <div className="px-1 pt-2 sm:hidden [&>a]:w-full" onClick={() => setOpen(false)}><Button href={contactHref}>{contactLabel}</Button></div>
           </nav>
         </div>

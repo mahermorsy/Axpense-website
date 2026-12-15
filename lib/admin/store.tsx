@@ -290,8 +290,16 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         if (DEMO_MODE) return computeDashboard(dataRef.current.leads, dataRef.current.posts, dataRef.current.faqs, days, country, includeLeads);
         if (!API_MODE) return computeDashboard([], [], [], days, null, false);
         const qs = new URLSearchParams({ days: String(days), ...(country ? { country } : {}) });
-        const d = await guard(() => api<DashboardView>(`/api/analytics/dashboard?${qs}`));
-        return d ? fromDashboardDto(d) : computeDashboard([], [], [], days, null, false);
+        // Not through guard(): guard reloads all data on failure, and the dashboard re-fetches when
+        // data changes — a failing analytics endpoint then looped forever (thousands of requests).
+        try {
+          return fromDashboardDto(await api<DashboardView>(`/api/analytics/dashboard?${qs}`));
+        } catch (e) {
+          const err = e as ApiError;
+          if (err.status === 401) { toast('Your session has ended. Please sign in again.', 'error'); signOut(); }
+          else toast(err.message || 'Analytics are unavailable right now.', 'error');
+          return computeDashboard([], [], [], days, null, false);
+        }
       },
 
       resetDemo: () => { if (DEMO_MODE) setData(freshDemo()); },

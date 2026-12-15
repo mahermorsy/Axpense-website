@@ -45,6 +45,7 @@ services:
       context: .
       args:
         NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:8080}
+        NEXT_PUBLIC_BOOK_DEMO_URL: ${BOOK_DEMO_URL:-https://app.axpense.net/login}
     environment:
       # Server-side calls (lead form) go straight to the API container.
       API_INTERNAL_URL: http://api:8080

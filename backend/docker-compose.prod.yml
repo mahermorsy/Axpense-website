@@ -33,6 +33,8 @@ services:
       Seed__WebsiteContent: "true"
 
       Cors__Origins__0: "https://axpense.net"
+      # www redirects to the apex, but browsers that already loaded a www page still call the API.
+      Cors__Origins__1: "https://www.axpense.net"
 
       # Set to the verified frontend service URL on the shared network.
       ExchangeRates__SnapshotUrl: ${EXCHANGE_RATES_SNAPSHOT_URL:-}

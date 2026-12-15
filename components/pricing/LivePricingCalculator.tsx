@@ -5,6 +5,8 @@ import { Minus, Plus, Layers, CarFront, ArrowRight } from 'lucide-react';
 
 import { lhref, type Lang } from '@/lib/i18n';
 import type { PricingConfig } from '@/lib/pricing';
+import { DemoCtaLink } from '@/components/DemoCtaLink';
+import { BOOK_DEMO_LABEL, bookDemoHref, isExternalHref } from '@/lib/cta';
 
 type Props = { config:PricingConfig; lang:Lang; variant?:'full'|'compact'; children?:ReactNode };
 const currencies = ['USD','SAR','AED','QAR','KWD','BHD','OMR','EUR'];
@@ -65,7 +67,7 @@ export function LivePricingCalculator({ lang, variant='full', children }:Props) 
         {price?.updatedAt && unit!==null && <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{price.rateStatus==='stale'?(ar?'آخر سعر محفوظ وقد يكون قديمًا':'Last saved rate may be outdated'):(ar?'تاريخ سعر الصرف':'Exchange rate date')}: {new Date(price.updatedAt).toLocaleDateString(ar?'ar-EG':'en-US')}</p>}
         <p className="mt-2 text-sm text-muted-foreground"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" className="underline">Rates By Exchange Rate API</a></p>
         <p className="mt-2 text-sm text-muted-foreground"><a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" className="underline">IP Geolocation by DB-IP</a></p>
-        <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row"><Link href={lhref(lang,'/')+query+'#contact-us'} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] px-6 font-semibold text-primary-foreground">{ar?'احجز عرضًا تجريبيًا':'Book a Demo'}<ArrowRight className="h-4 w-4 rtl:rotate-180" /></Link><Link href={lhref(lang,'/')+query+'#contact-us'} className="inline-flex h-12 w-full items-center justify-center rounded-xl border-2 border-primary/50 px-6">{ar?'تواصل معنا':'Contact Us'}</Link></div>
+        <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row"><DemoCtaLink href={isExternalHref(bookDemoHref(lang)) ? bookDemoHref(lang) : lhref(lang,'/')+query+'#contact-us'} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] px-6 font-semibold text-primary-foreground">{BOOK_DEMO_LABEL[lang]}<ArrowRight className="h-4 w-4 rtl:rotate-180" /></DemoCtaLink><Link href={lhref(lang,'/')+query+'#contact-us'} className="inline-flex h-12 w-full items-center justify-center rounded-xl border-2 border-primary/50 px-6">{ar?'تواصل معنا':'Contact Us'}</Link></div>
       </div>
     </div>{variant==='full' ? children : <p className="text-center"><Link href={lhref(lang,'/pricing')} className="text-sm font-semibold text-primary hover:underline">{ar?'اطّلع على كل الأسعار':'See full pricing'}</Link></p>}
   </div>;

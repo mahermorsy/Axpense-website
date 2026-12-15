@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { lhref, type Lang } from '@/lib/i18n';
+import { bookDemoHref, isExternalHref } from '@/lib/cta';
 import { headingSlugger, safeHref, safeImageSrc } from '@/lib/blog-shared';
 
 /**
@@ -41,6 +42,8 @@ export function MarkdownContent({ markdown, lang, className = '' }: { markdown: 
     a: ({ href = '', children }) => {
       if (!href) return <>{children}</>;
       const cls = 'font-medium text-primary underline underline-offset-2 hover:no-underline';
+      // "/demo" means Book a Demo: follow NEXT_PUBLIC_BOOK_DEMO_URL like every other demo button.
+      if (href === '/demo' && isExternalHref(bookDemoHref(lang))) return <a href={bookDemoHref(lang)} className={cls}>{children}</a>;
       if (href.startsWith('/')) return <Link href={lhref(lang, href)} className={cls}>{children}</Link>;
       if (href.startsWith('#')) return <a href={href} className={cls}>{children}</a>;
       return <a href={href} className={cls} rel="noopener noreferrer" target="_blank">{children}</a>;

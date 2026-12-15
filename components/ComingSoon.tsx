@@ -1,3 +1,4 @@
+import { PRIMARY_CTA } from '@/lib/cta';
 import { Button } from './Button';
 import { Section } from './Section';
 
@@ -18,7 +19,7 @@ export function ComingSoon({ title }: { title: string }) {
           This page is being built. In the meantime, book a demo and we&apos;ll
           walk you through it directly.
         </p>
-        <Button href="/#contact-us">Book a Demo</Button>
+        <Button href={PRIMARY_CTA.href}>{PRIMARY_CTA.label}</Button>
       </div>
     </Section>
   );

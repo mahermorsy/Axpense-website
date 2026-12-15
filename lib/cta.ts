@@ -7,8 +7,20 @@
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://app.axpense.net/login';
 const DEMO_URL = process.env.NEXT_PUBLIC_DEMO_URL || 'https://app.axpense.net/demo';
 
-export const PRIMARY_CTA = { label: 'Book a Demo', href: '/#contact-us' };
-export const PRIMARY_CTA_AR = { label: 'احجز عرضًا تجريبيًا', href: '/ar#contact-us' };
+/**
+ * "Book a Demo" destination — ONE setting for every Book a Demo button on the site
+ * (header, mobile menu, hero, CTA bands, campaign landings, coming-soon page).
+ * Set NEXT_PUBLIC_BOOK_DEMO_URL (absolute https URL, build-time) once the booking link is ready.
+ * Until then the buttons open the Contact Us section on the homepage.
+ */
+const BOOK_DEMO_URL = (process.env.NEXT_PUBLIC_BOOK_DEMO_URL || '').trim();
+export const CONTACT_HREF = { en: '/#contact-us', ar: '/ar#contact-us' } as const;
+export const bookDemoHref = (lang: 'en' | 'ar') => (/^https:\/\//.test(BOOK_DEMO_URL) ? BOOK_DEMO_URL : CONTACT_HREF[lang]);
+export const isExternalHref = (href: string) => /^https?:\/\//.test(href);
+export const BOOK_DEMO_LABEL = { en: 'Book a Demo', ar: 'احجز عرضًا تجريبيًا' } as const;
+
+export const PRIMARY_CTA = { label: BOOK_DEMO_LABEL.en, href: bookDemoHref('en') };
+export const PRIMARY_CTA_AR = { label: BOOK_DEMO_LABEL.ar, href: bookDemoHref('ar') };
 
 export const TRIAL_CTA = { label: 'View Demo', href: DEMO_URL };
 export const TRIAL_CTA_AR = { label: 'شاهد الديمو', href: DEMO_URL };

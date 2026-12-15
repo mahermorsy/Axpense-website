@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { lhref, type Lang } from '@/lib/i18n';
+import { bookDemoHref, isExternalHref } from '@/lib/cta';
 
 /**
  * Minimal, safe "markdown-lite" renderer for content files (no HTML injection).
@@ -54,7 +55,11 @@ export function inline(s: string, lang: Lang): ReactNode[] {
     if (m[1]) out.push(<strong key={k++} className="font-semibold text-foreground">{m[1]}</strong>);
     else {
       const href = m[3];
-      out.push(href.startsWith('/')
+      // "/demo" in content means Book a Demo: follow NEXT_PUBLIC_BOOK_DEMO_URL like every other demo button.
+      const demo = href === '/demo' && isExternalHref(bookDemoHref(lang)) ? bookDemoHref(lang) : null;
+      out.push(demo
+        ? <a key={k++} href={demo} className="font-medium text-primary underline-offset-2 hover:underline">{m[2]}</a>
+        : href.startsWith('/')
         ? <Link key={k++} href={lhref(lang, href)} className="font-medium text-primary underline-offset-2 hover:underline">{m[2]}</Link>
         : <a key={k++} href={href} rel="noopener" className="font-medium text-primary underline-offset-2 hover:underline">{m[2]}</a>);
     }

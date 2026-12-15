@@ -1,3 +1,4 @@
+import { PRIMARY_CTA } from '@/lib/cta';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,7 +10,7 @@ export const metadata: Metadata = { robots: { index: false, follow: true } };
 export default function LandingLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-border bg-card/80 backdrop-blur-sm"><div className="mx-auto flex h-16 max-w-wrap items-center justify-between px-5 sm:px-7"><Link href="/" aria-label="Axpense home"><Image src="/logo.png" alt="Axpense" width={130} height={29} /></Link><Link href="/#contact-us" className="inline-flex h-10 items-center rounded-lg border border-border bg-card px-5 text-sm font-medium text-foreground hover:bg-muted">Book a Demo</Link></div></header>
+      <header className="sticky top-0 z-50 border-b border-border bg-card/80 backdrop-blur-sm"><div className="mx-auto flex h-16 max-w-wrap items-center justify-between px-5 sm:px-7"><Link href="/" aria-label="Axpense home"><Image src="/logo.png" alt="Axpense" width={130} height={29} /></Link><a href={PRIMARY_CTA.href} data-cta-id="landing_header_book_demo" className="inline-flex h-10 items-center rounded-lg border border-border bg-card px-5 text-sm font-medium text-foreground hover:bg-muted">{PRIMARY_CTA.label}</a></div></header>
       <main>{children}</main>
       {/* Minimal footer — ad platforms require a visible privacy policy link on landing pages. */}
       <footer className="border-t border-border bg-card py-8">

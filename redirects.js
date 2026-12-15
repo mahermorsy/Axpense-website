@@ -57,13 +57,18 @@ for (const [from, to] of Object.entries(pairs)) {
 
 const redirects = Object.entries(pairs).map(([source, destination]) => ({ source, destination, permanent: true }));
 
-// Canonical host: 308 from the Vercel domain and www to the canonical origin (https://axpense.net).
-// Off by default — switch on (ENFORCE_CANONICAL_HOST=true) only once axpense.net
-// serves this deployment, otherwise the site would redirect visitors away from itself.
-if (process.env.ENFORCE_CANONICAL_HOST === 'true') {
+// Canonical host.
+// - www.axpense.net always 308-redirects to https://axpense.net when that is the canonical site:
+//   both names serve this deployment, and the API only accepts the canonical origin (CORS), so
+//   admin sign-in from www failed with "Can't reach the server".
+// - Any other host rewrite (the Vercel domain, or the apex when NEXT_PUBLIC_SITE_URL points
+//   elsewhere, e.g. staging) stays behind ENFORCE_CANONICAL_HOST=true, as before.
+{
   const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://axpense.net').replace(/\/$/, '');
   const canonicalHost = new URL(site).host;
-  for (const host of ['axpense-website.vercel.app', 'axpense.net', 'www.axpense.net'].filter((h) => h !== canonicalHost)) {
+  const hosts = canonicalHost === 'axpense.net' ? ['www.axpense.net'] : [];
+  if (process.env.ENFORCE_CANONICAL_HOST === 'true') hosts.push('axpense-website.vercel.app', 'axpense.net', 'www.axpense.net');
+  for (const host of [...new Set(hosts)].filter((h) => h !== canonicalHost)) {
     redirects.push({ source: '/:path*', has: [{ type: 'host', value: host }], destination: `${site}/:path*`, permanent: true });
   }
 }

@@ -16,6 +16,22 @@ export const tokenStore = {
   clear: () => { try { localStorage.removeItem(TOKEN_KEY); } catch { /* ignore */ } },
 };
 
+/**
+ * A failed fetch means the browser never got a usable answer: offline, API down, or the API
+ * refused this page's origin (CORS). The last one happened on www.axpense.net, so point
+ * people to the canonical address when they are on another host.
+ */
+function unreachableMessage() {
+  try {
+    const site = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://axpense.net');
+    const here = window.location;
+    if (here.hostname !== site.hostname && here.hostname !== 'localhost' && here.hostname !== '127.0.0.1') {
+      return `Can’t reach the server from ${here.host}. Open ${site.origin}/admin and sign in there.`;
+    }
+  } catch { /* fall through */ }
+  return 'Can’t reach the server. Check your connection and try again.';
+}
+
 export class ApiError extends Error {
   constructor(message: string, public status: number, public errors?: Record<string, string[]>) { super(message); }
 }
@@ -30,7 +46,7 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
   try {
     res = await fetch(`${API_URL}${path}`, { method: init.method ?? 'GET', headers, body: init.body === undefined ? undefined : JSON.stringify(init.body) });
   } catch {
-    throw new ApiError('Can’t reach the server. Check your connection and try again.', 0);
+    throw new ApiError(unreachableMessage(), 0);
   }
   if (res.status === 204) return undefined as T;
   const data = await res.json().catch(() => undefined);
@@ -109,7 +125,7 @@ export async function uploadImage(file: File): Promise<MediaDto> {
   try {
     res = await fetch(`${API_URL}/api/media`, { method: 'POST', headers: token ? { authorization: `Bearer ${token}` } : {}, body: form });
   } catch {
-    throw new ApiError('Can’t reach the server. Check your connection and try again.', 0);
+    throw new ApiError(unreachableMessage(), 0);
   }
   const data = await res.json().catch(() => undefined);
   if (!res.ok) {
