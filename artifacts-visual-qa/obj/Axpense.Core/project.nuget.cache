@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "dgSpecHash": "l9HJh5IslV8=",
+  "success": true,
+  "projectFilePath": "D:\\Programming\\Projects\\Expense\\axpense-website_3\\backend\\src\\Axpense.Core\\Axpense.Core.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\maher\\.nuget\\packages\\fluentvalidation\\11.10.0\\fluentvalidation.11.10.0.nupkg.sha512",
+    "C:\\Users\\maher\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\11.10.0\\fluentvalidation.dependencyinjectionextensions.11.10.0.nupkg.sha512",
+    "C:\\Users\\maher\\.nuget\\packages\\libphonenumber-csharp\\9.0.44\\libphonenumber-csharp.9.0.44.nupkg.sha512",
+    "C:\\Users\\maher\\.nuget\\packages\\mediatr\\12.4.1\\mediatr.12.4.1.nupkg.sha512",
+    "C:\\Users\\maher\\.nuget\\packages\\mediatr.contracts\\2.0.1\\mediatr.contracts.2.0.1.nupkg.sha512",
+    "C:\\Users\\maher\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.2\\microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512",
+    "C:\\Users\\maher\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.2\\microsoft.extensions.logging.abstractions.8.0.2.nupkg.sha512",
+    "C:\\Users\\maher\\.nuget\\packages\\skiasharp\\3.119.4\\skiasharp.3.119.4.nupkg.sha512",
+    "C:\\Users\\maher\\.nuget\\packages\\skiasharp.nativeassets.linux.nodependencies\\3.119.4\\skiasharp.nativeassets.linux.nodependencies.3.119.4.nupkg.sha512",
+    "C:\\Users\\maher\\.nuget\\packages\\skiasharp.nativeassets.macos\\3.119.4\\skiasharp.nativeassets.macos.3.119.4.nupkg.sha512",
+    "C:\\Users\\maher\\.nuget\\packages\\skiasharp.nativeassets.win32\\3.119.4\\skiasharp.nativeassets.win32.3.119.4.nupkg.sha512"
+  ],
+  "logs": []
+}

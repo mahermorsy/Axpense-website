@@ -7,7 +7,7 @@ namespace Axpense.Core.Features.Leads;
 public sealed record LeadNoteDto(Guid Id, string Text, Guid? AuthorId, string AuthorName, DateTime CreatedAt);
 
 public sealed record LeadDto(
-    Guid Id, string Name, string Company, string Email, string? Phone, string? CompanySize, int? AssetCount,
+    Guid Id, string Name, string Company, string Email, string? Phone, string? CompanySize, string? FleetSize, int? AssetCount,
     string Industry, string Country, string? Message, string SourcePage, LeadChannel Channel,
     ContentLanguage Language, LeadStatus Status, Guid? OwnerId, DateTime CreatedAt, List<LeadNoteDto> Notes);
 
@@ -21,6 +21,7 @@ public sealed record SubmitLeadModel
     public string? Phone { get; init; }
     public string? PhoneRegion { get; init; }
     public string? CompanySize { get; init; }
+    public string? FleetSize { get; init; }
     public int? AssetCount { get; init; }
     public string? Industry { get; init; }
     public string? Message { get; init; }
@@ -44,7 +45,7 @@ public static class LeadMappings
 {
     /// <summary>Single projection used by every lead query — translated to SQL by EF Core.</summary>
     public static readonly Expression<Func<Lead, LeadDto>> ToDto = l => new LeadDto(
-        l.Id, l.Name, l.Company, l.Email, l.Phone, l.CompanySize, l.AssetCount, l.Industry, l.Country, l.Message,
+        l.Id, l.Name, l.Company, l.Email, l.Phone, l.CompanySize, l.FleetSize, l.AssetCount, l.Industry, l.Country, l.Message,
         l.SourcePage, l.Channel, l.Language, l.Status, l.OwnerId, l.CreatedAt,
         l.Notes.Where(n => !n.IsDeleted).OrderBy(n => n.CreatedAt)
             .Select(n => new LeadNoteDto(n.Id, n.Text, n.AuthorId, n.AuthorName, n.CreatedAt)).ToList());

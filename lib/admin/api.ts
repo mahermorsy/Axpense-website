@@ -45,7 +45,7 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
 // ---------- DTOs (as returned by the API; enums are snake_case strings) ----------
 type ChannelDto = 'direct' | 'google' | 'linked_in' | 'facebook' | 'referral' | 'other';
 export type LeadDto = {
-  id: string; name: string; company: string; email: string; phone?: string | null; companySize?: string | null; assetCount?: number | null;
+  id: string; name: string; company: string; email: string; phone?: string | null; companySize?: string | null; fleetSize?: string | null; assetCount?: number | null;
   industry: string; country: string; message?: string | null; sourcePage: string; channel: ChannelDto; language: 'en' | 'ar';
   status: LeadStatus; ownerId?: string | null; createdAt: string;
   notes: { id: string; text: string; authorId?: string | null; authorName: string; createdAt: string }[];
@@ -63,7 +63,7 @@ export type Paged<T> = { items: T[]; total: number; page: number; pageSize: numb
 const CHANNEL: Record<ChannelDto, Lead['channel']> = { direct: 'Direct', google: 'Google', linked_in: 'LinkedIn', facebook: 'Facebook', referral: 'Referral', other: 'Other' };
 
 export const fromLead = (d: LeadDto): Lead => ({
-  id: d.id, name: d.name, company: d.company, email: d.email, phone: d.phone ?? undefined, companySize: d.companySize ?? undefined,
+  id: d.id, name: d.name, company: d.company, email: d.email, phone: d.phone ?? undefined, companySize: d.companySize ?? undefined, fleetSize: d.fleetSize ?? undefined,
   assetCount: d.assetCount ?? undefined, industry: d.industry, country: d.country, message: d.message ?? undefined,
   sourcePage: d.sourcePage, channel: CHANNEL[d.channel] ?? 'Other', lang: d.language, status: d.status, ownerId: d.ownerId ?? undefined,
   createdAt: d.createdAt,

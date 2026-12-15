@@ -32,6 +32,7 @@ public sealed class PublicController(AppDbContext db, Axpense.Api.Services.Annua
                 && string.Equals(lead.Phone, normalizedPhone, StringComparison.Ordinal)
                 && string.Equals(lead.Name, model.Name.Trim(), StringComparison.Ordinal)
                 && string.Equals(lead.Company, model.Company.Trim(), StringComparison.Ordinal)
+                && string.Equals(lead.FleetSize, model.FleetSize?.Trim(), StringComparison.Ordinal)
                 ? Ok(new { id, duplicate = true }) : Conflict(new { code = "submission_conflict" });
         }
         if (await Existing() is { } existing) return existing;

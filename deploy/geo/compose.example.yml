@@ -1,0 +1,47 @@
+# Review and adapt alongside the actual production Compose; this file changes no live services.
+services:
+  # Merge with the existing frontend Compose; retain all existing web networks.
+  web:
+    environment:
+      AXPENSE_GEO_SIGNING_KEY: ${AXPENSE_GEO_SIGNING_KEY:?set a separate 32+ character random secret}
+    networks:
+      - geo-web
+  geo-gateway:
+    build:
+      context: ../..
+      dockerfile: deploy/geo/Dockerfile
+    environment:
+      PORT: "8090"
+      AXPENSE_GEO_BIND: 0.0.0.0
+      AXPENSE_GEO_UPSTREAM: http://web:3000
+      AXPENSE_GEO_DB_PATH: /var/lib/axpense-geo/country.mmdb
+      AXPENSE_GEO_MAX_AGE_DAYS: "45"
+      AXPENSE_GEO_GATEWAY_TOKEN: ${AXPENSE_GEO_GATEWAY_TOKEN:?set a separate 32+ character random secret}
+      AXPENSE_GEO_SIGNING_KEY: ${AXPENSE_GEO_SIGNING_KEY:?set a separate 32+ character random secret}
+    volumes:
+      - geo-data:/var/lib/axpense-geo:ro
+    networks:
+      - edge
+      - geo-web
+    restart: unless-stopped
+  geo-updater:
+    build:
+      context: ../..
+      dockerfile: deploy/geo/Dockerfile
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["while true; do node /app/update.cjs; sleep 86400; done"]
+    environment:
+      AXPENSE_GEO_DB_PATH: /var/lib/axpense-geo/country.mmdb
+    volumes:
+      - geo-data:/var/lib/axpense-geo
+    networks:
+      - geo-outbound
+    restart: unless-stopped
+volumes:
+  geo-data:
+networks:
+  edge:
+    external: true
+  geo-web:
+    internal: true
+  geo-outbound: {}

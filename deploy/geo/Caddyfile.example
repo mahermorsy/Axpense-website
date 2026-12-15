@@ -1,0 +1,17 @@
+# Merge into the actual axpense.net site block; retain all existing routes and TLS.
+# Gateway first; if it cannot be reached, proxy directly to the existing web service.
+# Caddy must be the direct public edge and must not trust client-supplied XFF.
+reverse_proxy geo-gateway:8090 axpense-website-web-1:3000 {
+    lb_policy first
+    fail_duration 3s
+    max_fails 1
+    lb_try_duration 4s
+    lb_try_interval 100ms
+    transport http {
+        dial_timeout 1s
+    }
+    header_up X-Axpense-Gateway-Token {$AXPENSE_GEO_GATEWAY_TOKEN}
+    header_up -X-Axpense-Geo
+    header_up -CF-IPCountry
+    header_up -X-Vercel-IP-Country
+}

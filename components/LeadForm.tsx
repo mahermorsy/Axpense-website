@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { UserRound, Building2, Mail, Phone, CarFront, Send, type LucideIcon } from 'lucide-react';
+import { UserRound, Building2, Mail, Phone, Send, type LucideIcon } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import type { Lang } from '@/lib/i18n';
 import countryNames from '@/lib/country-names.json';
@@ -11,24 +11,25 @@ import { asciiPhone, getCountries, getCountryCallingCode, normalizePhone, type C
 const T = {
   en: {
     industries: ['Logistics & Transportation', 'Construction', 'Manufacturing', 'Real Estate', 'Healthcare', 'Travel & Hospitality', 'Energy & Utilities', 'Other'],
-    sizes: ['1–10 employees', '11–50 employees', '51–200 employees', '201–1,000 employees', '1,000+ employees'],
-    name: 'Name', company: 'Company', email: 'Work Email', phone: 'Phone Number', country: 'Country code', phoneError: 'Enter a valid phone number for the selected country.', emailError: 'Enter a valid email address.', size: 'Company Size', sizePh: 'Select company size',
+    sizes: ['1–10', '11–50', '51–200', '201–1,000', 'More than 1,000'],
+    name: 'Name', company: 'Company', email: 'Work Email', phone: 'Phone Number', country: 'Country code', phoneError: 'Enter a valid phone number for the selected country.', emailError: 'Enter a valid email address.', size: 'Fleet Size', sizePh: 'Select fleet size',
     assets: 'Number of Vehicles / Assets', industry: 'Industry', industryPh: 'Select an industry', message: 'What do you want to manage?',
     sending: 'Sending…', submit: 'Submit', or: 'Or email', thanks: 'Thank you. Your request has been submitted.', follow: 'The Axpense team will follow up using the details you provided.',
     done: 'Close', errors: {} as Record<string, string>, fallback: 'Unable to submit the form right now.',
   },
   ar: {
     industries: ['الخدمات اللوجستية والنقل', 'المقاولات', 'الصناعة والتصنيع', 'العقارات', 'الرعاية الصحية', 'السياحة والضيافة', 'الطاقة والمرافق', 'أخرى'],
-    sizes: ['١–١٠ موظفين', '١١–٥٠ موظفًا', '٥١–٢٠٠ موظف', '٢٠١–١٠٠٠ موظف', 'أكثر من ١٠٠٠ موظف'],
-    name: 'الاسم', company: 'الشركة', email: 'البريد الإلكتروني للعمل', phone: 'رقم الهاتف', country: 'الدولة ومفتاح الاتصال', phoneError: 'أدخل رقم هاتف صحيحًا للدولة المختارة.', emailError: 'أدخل بريدًا إلكترونيًا صحيحًا.', size: 'حجم الشركة', sizePh: 'اختر حجم الشركة',
+    sizes: ['١–١٠', '١١–٥٠', '٥١–٢٠٠', '٢٠١–١٬٠٠٠', 'أكثر من ١٬٠٠٠'],
+    name: 'الاسم', company: 'الشركة', email: 'البريد الإلكتروني للعمل', phone: 'رقم الهاتف', country: 'الدولة ومفتاح الاتصال', phoneError: 'أدخل رقم هاتف صحيحًا للدولة المختارة.', emailError: 'أدخل بريدًا إلكترونيًا صحيحًا.', size: 'حجم الأسطول', sizePh: 'اختر حجم الأسطول',
     assets: 'عدد المركبات / الأصول', industry: 'القطاع', industryPh: 'اختر القطاع', message: 'ماذا تريد أن تدير؟',
     sending: 'جارٍ الإرسال…', submit: 'إرسال', or: 'أو راسلنا عبر', thanks: 'شكرًا لك. تم إرسال طلبك بنجاح.', follow: 'سيتواصل معك فريق أكسبنس باستخدام البيانات التي أرسلتها.',
     done: 'إغلاق',
     // Server error codes → Arabic messages (the API returns English text).
     errors: {
-      missing: 'يرجى إدخال الاسم والشركة ورقم الهاتف والدولة.',
+      missing: 'يرجى إدخال الاسم والشركة ورقم الهاتف والدولة وحجم الأسطول.',
       invalid_email: 'يرجى إدخال بريد إلكتروني صحيح للعمل.',
       invalid_phone: 'أدخل رقم هاتف صحيحًا للدولة المختارة.',
+      invalid_fleet_size: 'اختر حجم أسطول صحيحًا.',
       too_long: 'أحد الحقول أطول من المسموح.',
       rate_limited: 'عدد كبير من المحاولات. حاول لاحقًا أو راسلنا على info@axpense.net.',
       not_configured: 'استقبال الطلبات غير مفعّل حاليًا. يرجى مراسلتنا على info@axpense.net.',
@@ -140,13 +141,12 @@ export function LeadForm({ lang = 'en', onDone, variant = 'default' }: { lang?: 
         </div>
         {phoneError && <p id="lead-phone-error" role="alert" className="mt-1 text-sm text-destructive">{phoneError}</p>}
       </div>
-      <div>
-        <label htmlFor="companySize" className="label-app">{t.size}</label>
-        <select id="companySize" name="companySize" className="input-app" defaultValue="">
-          <option value="">{t.sizePh}</option>{t.sizes.map((s) => <option key={s}>{s}</option>)}
+      <div className="sm:col-span-2">
+        <label htmlFor="fleetSize" className="label-app">{t.size} <span className="text-primary">*</span></label>
+        <select id="fleetSize" name="fleetSize" className="input-app" defaultValue="" required>
+          <option value="">{t.sizePh}</option>{t.sizes.map((label, i) => <option key={i} value={['1-10','11-50','51-200','201-1000','1001+'][i]}>{label}</option>)}
         </select>
       </div>
-      <Field label={t.assets} name="assetCount" type="number" icon={contact ? CarFront : undefined} min="0" defaultValue={plan ? String(plan.vehicles) : undefined} />
       <div className="sm:col-span-2">
         <label htmlFor="industry" className="label-app">{t.industry}</label>
         <select id="industry" name="industry" className="input-app" defaultValue="">

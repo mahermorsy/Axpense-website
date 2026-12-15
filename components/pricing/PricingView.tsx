@@ -38,7 +38,7 @@ const T = {
   en: {
     crumb: 'Pricing', badge: 'Simple per-vehicle pricing',
     h1a: 'Fleet management software pricing,', h1b: 'per vehicle',
-    sub: 'Choose your market, currency and fleet size to see annual pricing.',
+    sub: 'Choose your currency and fleet size to see annual pricing.',
     featTitle: 'One platform. Everything needed to manage your fleet.', featSub: 'Every subscription includes the full Axpense feature set — no plans to compare, no add-ons to unlock.', soon: 'Coming soon',
     menaTitle: 'Local prices for Egypt, the Gulf and the wider region', menaSub: 'Prices are set per market in each currency, not converted from a daily exchange rate, so your price doesn’t move when currencies do.',
     menaNote: 'Prices are shown per vehicle per month. Annual billing saves {p}%.',
@@ -55,7 +55,7 @@ const T = {
   ar: {
     crumb: 'الأسعار', badge: 'تسعير بسيط حسب المركبة',
     h1a: 'أسعار برنامج إدارة الأسطول', h1b: 'حسب عدد المركبات',
-    sub: 'اختر السوق والعملة وعدد المركبات لمعرفة السعر السنوي.',
+    sub: 'اختر العملة وعدد المركبات لمعرفة السعر السنوي.',
     featTitle: 'منصة واحدة. كل ما تحتاجه لإدارة أسطولك.', featSub: 'كل اشتراك يشمل كل مميزات أكسبنس — لا خطط للمقارنة ولا إضافات مدفوعة.', soon: 'قريبًا',
     menaTitle: 'أسعار محلية لمصر والخليج والمنطقة', menaSub: 'نحدد السعر لكل سوق بعملته، ولا نحوّله يوميًا من سعر الصرف، فلا يتغير سعرك مع تقلب العملات.',
     menaNote: 'الأسعار لكل مركبة شهريًا. الاشتراك السنوي يوفّر {p}%.',

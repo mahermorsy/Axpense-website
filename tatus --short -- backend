@@ -1,0 +1,30 @@
+warning: in the working copy of 'backend/src/Axpense.Api/Controllers/BlogController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/Axpense.Api/Controllers/PublicController.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/Axpense.Core/Axpense.Core.csproj', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/Axpense.Core/Features/Blog/BlogCommands.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/Axpense.Core/Features/Blog/BlogModels.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/Axpense.Core/Features/Blog/BlogQueries.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/Axpense.Core/Features/Blog/BlogValidators.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/Axpense.Domain/Entities/BlogPost.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/Axpense.Infrastructure/Persistence/AppDbContext.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/Axpense.Infrastructure/Persistence/Configurations/EntityConfigurations.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/Axpense.Infrastructure/Persistence/Seed/DbInitializer.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/Axpense.Infrastructure/Persistence/Seed/blog-posts.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/Axpense.Infrastructure/Persistence/Seed/pricing.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/tests/Axpense.Tests/Features/ContentTests.cs', LF will be replaced by CRLF the next time Git touches it
+ .../src/Axpense.Api/Controllers/BlogController.cs  |  22 [32m+[m[31m-[m
+ .../Axpense.Api/Controllers/PublicController.cs    |  20 [32m+[m[31m-[m
+ backend/src/Axpense.Core/Axpense.Core.csproj       |   2 [32m+[m
+ .../src/Axpense.Core/Features/Blog/BlogCommands.cs |  31 [32m+[m[31m-[m
+ .../src/Axpense.Core/Features/Blog/BlogModels.cs   |  35 [32m+[m[31m-[m
+ .../src/Axpense.Core/Features/Blog/BlogQueries.cs  |  30 [32m+[m[31m-[m
+ .../Axpense.Core/Features/Blog/BlogValidators.cs   |  11 [32m+[m
+ backend/src/Axpense.Domain/Entities/BlogPost.cs    |  27 [32m+[m[31m-[m
+ .../Persistence/AppDbContext.cs                    |   1 [32m+[m
+ .../Configurations/EntityConfigurations.cs         |  28 [32m+[m[31m-[m
+ .../Migrations/AppDbContextModelSnapshot.cs        |  70 [32m+++[m
+ .../Persistence/Seed/DbInitializer.cs              |  41 [32m+[m[31m-[m
+ .../Persistence/Seed/blog-posts.json               | 633 [32m+++[m[31m------------------[m
+ .../Persistence/Seed/pricing.json                  | 442 [32m+[m[31m-------------[m
+ .../tests/Axpense.Tests/Features/ContentTests.cs   |   2 [32m+[m[31m-[m
+ 15 files changed, 394 insertions(+), 1001 deletions(-)

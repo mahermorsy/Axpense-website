@@ -17,7 +17,7 @@ export function BlogCover({ category, size = 'md', image, alt = '', priority = f
   const src = safeImageSrc(image);
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" className="h-full w-full bg-muted object-cover" />;
+    return <img src={src} alt={alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" className="h-full w-full bg-muted object-contain" />;
   }
   return (
     <div aria-hidden="true" className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br ${c.from} ${c.to}`}>

@@ -50,7 +50,7 @@ function Leads() {
   const ownerName = (id?: string) => users.find((u) => u.id === id)?.name;
 
   function exportCsv(list: Lead[]) {
-    const cols: (keyof Lead)[] = ['id', 'createdAt', 'name', 'company', 'email', 'phone', 'industry', 'country', 'companySize', 'assetCount', 'status', 'sourcePage', 'channel', 'lang', 'message'];
+    const cols: (keyof Lead)[] = ['id', 'createdAt', 'name', 'company', 'email', 'phone', 'industry', 'country', 'companySize', 'fleetSize', 'assetCount', 'status', 'sourcePage', 'channel', 'lang', 'message'];
     const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const csv = [cols.join(','), ...list.map((l) => cols.map((c) => esc(l[c])).join(',')), ].join('\n');
     const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
@@ -182,7 +182,8 @@ function LeadDrawer({ lead, onClose, onDelete }: { lead: Lead; onClose: () => vo
         <Info label="Phone"><span className="flex items-center gap-2"><Phone className="h-4 w-4 text-muted-foreground" />{lead.phone ?? '—'}{lead.phone && <button type="button" onClick={() => copy(lead.phone!)} aria-label="Copy phone" className="text-muted-foreground hover:text-primary"><Copy className="h-3.5 w-3.5" /></button>}</span></Info>
         <Info label="Industry">{lead.industry}</Info>
         <Info label="Country">{lead.country}</Info>
-        <Info label="Company size">{lead.companySize ?? '—'}</Info>
+        <Info label="Fleet size (vehicles / assets)">{lead.fleetSize ?? '—'}</Info>
+        <Info label="Company size (legacy)">{lead.companySize ?? '—'}</Info>
         <Info label="Vehicles / assets">{lead.assetCount ?? '—'}</Info>
         <Info label="Source page"><span className="font-mono text-xs">{lead.sourcePage}</span></Info>
         <Info label="Channel · language">{lead.channel} · {lead.lang === 'ar' ? 'Arabic' : 'English'}</Info>

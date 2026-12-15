@@ -230,6 +230,10 @@ namespace Axpense.Infrastructure.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("FleetSize")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<string>("Industry")
                         .IsRequired()
                         .HasMaxLength(100)

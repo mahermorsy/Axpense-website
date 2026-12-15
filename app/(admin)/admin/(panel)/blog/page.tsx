@@ -47,7 +47,7 @@ export default function BlogAdminPage() {
                       <div className="flex items-center gap-3">
                         <div className="h-10 w-16 shrink-0 overflow-hidden rounded-md border border-border bg-gradient-to-br from-primary/30 to-panel-4/40">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          {safeImageSrc(p.coverImageUrl) && <img src={safeImageSrc(p.coverImageUrl)} alt="" loading="lazy" className="h-full w-full object-cover" />}
+                          {safeImageSrc(p.coverImageUrl) && <img src={safeImageSrc(p.coverImageUrl)} alt="" loading="lazy" className="h-full w-full object-contain" />}
                         </div>
                         <div className="min-w-0">
                           <Link href={`/admin/blog/${p.id}`} className={cx('block truncate font-medium text-foreground hover:text-primary', p.lang === 'ar' && 'font-arabic')} dir={p.lang === 'ar' ? 'rtl' : undefined}>{p.title || 'Untitled'}</Link>

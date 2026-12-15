@@ -1,0 +1,16 @@
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\bin\Axpense.Core\release\Axpense.Core.deps.json
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\bin\Axpense.Core\release\Axpense.Core.dll
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\bin\Axpense.Core\release\Axpense.Core.pdb
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\bin\Axpense.Core\release\Axpense.Domain.dll
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\bin\Axpense.Core\release\Axpense.Domain.pdb
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Core\release\Axpense.Core.csproj.AssemblyReference.cache
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Core\release\Axpense.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Core\release\Axpense.Core.AssemblyInfoInputs.cache
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Core\release\Axpense.Core.AssemblyInfo.cs
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Core\release\Axpense.Core.csproj.CoreCompileInputs.cache
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Core\release\Axpense.Core.sourcelink.json
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Core\release\Axpense..153B5B13.Up2Date
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Core\release\Axpense.Core.dll
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Core\release\refint\Axpense.Core.dll
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Core\release\Axpense.Core.pdb
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Core\release\ref\Axpense.Core.dll

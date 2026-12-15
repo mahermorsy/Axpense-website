@@ -50,7 +50,7 @@ export function CoverImageField({ value, onChange, onError }: { value?: string; 
             {broken
               ? <div className="flex h-full items-center justify-center p-4 text-center text-xs text-muted-foreground">The image can’t be loaded. Replace or remove it.</div>
               // eslint-disable-next-line @next/next/no-img-element
-              : <img src={src} alt="Featured image preview" className="h-full w-full object-cover" onError={() => setBroken(true)} />}
+              : <img src={src} alt="Featured image preview" className="h-full w-full object-contain" onError={() => setBroken(true)} />}
             {busy && <div className="absolute inset-0 flex items-center justify-center bg-card/70"><Loader2 className="h-6 w-6 animate-spin text-primary" /><span className="sr-only">Uploading…</span></div>}
           </div>
           <div className="flex gap-2">

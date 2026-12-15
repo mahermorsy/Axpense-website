@@ -28,7 +28,7 @@ public class LeadPhoneTests
     [InlineData("not-an-email", false)]
     public void Email_is_optional_but_valid_when_present(string? email, bool valid)
     {
-        var result = new SubmitLeadValidator().Validate(new SubmitLeadCommand(new SubmitLeadModel { Name="Test", Company="Test Co", Phone="01001234567", PhoneRegion="EG", Email=email }));
+        var result = new SubmitLeadValidator().Validate(new SubmitLeadCommand(new SubmitLeadModel { Name="Test", Company="Test Co", Phone="01001234567", PhoneRegion="EG", FleetSize="1-10", Email=email }));
         Assert.Equal(valid, result.IsValid);
     }
 }

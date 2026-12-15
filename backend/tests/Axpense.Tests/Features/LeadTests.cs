@@ -43,12 +43,14 @@ public class LeadTests
         var handler = new SubmitLeadHandler(_uow);
         var result = await handler.Handle(new SubmitLeadCommand(new SubmitLeadModel
         {
-            Name = " Omar ", Company = "Nile Logistics", Email = "OMAR@Nile.com", Phone = "+966 55 000 0000", SourcePage = "/demo", Lang = "ar", UtmSource = "google",
+            Name = " Omar ", Company = "Nile Logistics", FleetSize = "11-50", Email = "OMAR@Nile.com", Phone = "+966 55 000 0000", SourcePage = "/demo", Lang = "ar", UtmSource = "google",
         }), default);
 
         Assert.True(result.IsSuccess);
         var lead = Assert.Single(_uow.Set<Lead>());
         Assert.Equal("Omar", lead.Name);
+        Assert.Equal("11-50", lead.FleetSize);
+        Assert.Null(lead.CompanySize);
         Assert.Equal("omar@nile.com", lead.Email);
         Assert.Equal("Saudi Arabia", lead.Country);
         Assert.Equal(LeadChannel.Google, lead.Channel);
@@ -63,6 +65,16 @@ public class LeadTests
         Assert.False(result.IsValid);
         Assert.Contains(result.Errors, e => e.PropertyName.EndsWith("Name"));
         Assert.Contains(result.Errors, e => e.PropertyName.EndsWith("Email"));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("employees")]
+    [InlineData("1000+")]
+    public void Submit_validator_rejects_invalid_fleet_size(string? size)
+    {
+        var result = new SubmitLeadValidator().Validate(new SubmitLeadCommand(new SubmitLeadModel { Name = "Test", Company = "Test", Phone = "+201001234567", PhoneRegion = "EG", FleetSize = size }));
+        Assert.Contains(result.Errors, e => e.PropertyName.EndsWith("FleetSize"));
     }
 
     [Fact]

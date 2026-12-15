@@ -11,6 +11,7 @@ public class Lead : BaseEntity
     public string Email { get; set; } = string.Empty;
     public string? Phone { get; set; }
     public string? CompanySize { get; set; }
+    public string? FleetSize { get; set; }
     public int? AssetCount { get; set; }
     public string Industry { get; set; } = "Other";
     public string Country { get; set; } = "Unknown";

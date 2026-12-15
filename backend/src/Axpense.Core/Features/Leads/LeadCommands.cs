@@ -20,6 +20,7 @@ public sealed class SubmitLeadHandler(IUnitOfWork uow) : CreateCommandHandler<Su
         Email = m.Email?.Trim().ToLowerInvariant() ?? string.Empty,
         Phone = LeadPhone.TryNormalize(m.Phone, m.PhoneRegion, out var phone) ? phone : null,
         CompanySize = m.CompanySize?.Trim(),
+        FleetSize = m.FleetSize?.Trim(),
         AssetCount = m.AssetCount,
         Industry = string.IsNullOrWhiteSpace(m.Industry) ? "Other" : m.Industry.Trim(),
         Country = LeadMappings.InferCountry(m),

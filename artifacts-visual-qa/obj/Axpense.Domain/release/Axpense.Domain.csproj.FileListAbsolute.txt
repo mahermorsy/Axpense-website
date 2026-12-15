@@ -1,0 +1,13 @@
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\bin\Axpense.Domain\release\Axpense.Domain.deps.json
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\bin\Axpense.Domain\release\Axpense.Domain.dll
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\bin\Axpense.Domain\release\Axpense.Domain.pdb
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Domain\release\Axpense.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Domain\release\Axpense.Domain.AssemblyInfoInputs.cache
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Domain\release\Axpense.Domain.AssemblyInfo.cs
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Domain\release\Axpense.Domain.csproj.CoreCompileInputs.cache
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Domain\release\Axpense.Domain.sourcelink.json
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Domain\release\Axpense.Domain.dll
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Domain\release\refint\Axpense.Domain.dll
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Domain\release\Axpense.Domain.pdb
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Domain\release\ref\Axpense.Domain.dll
+D:\Programming\Projects\Expense\axpense-website_3\artifacts-visual-qa\obj\Axpense.Domain\release\Axpense..0EC6EBD8.Up2Date

@@ -11,6 +11,7 @@ public sealed class SubmitLeadValidator : AbstractValidator<SubmitLeadCommand>
         RuleFor(x => x.Model.Email).MaximumLength(200).EmailAddress().When(x => !string.IsNullOrWhiteSpace(x.Model.Email));
         RuleFor(x => x.Model.Phone).NotEmpty().MaximumLength(40).Must((x, phone) => LeadPhone.TryNormalize(phone, x.Model.PhoneRegion, out _)).WithMessage("Enter a valid phone number for the selected country.");
         RuleFor(x => x.Model.CompanySize).MaximumLength(60);
+        RuleFor(x => x.Model.FleetSize).NotEmpty().Must(value => value is "1-10" or "11-50" or "51-200" or "201-1000" or "1001+").WithMessage("Select a valid fleet size.");
         RuleFor(x => x.Model.AssetCount).InclusiveBetween(0, 1_000_000).When(x => x.Model.AssetCount.HasValue);
         RuleFor(x => x.Model.Industry).MaximumLength(100);
         RuleFor(x => x.Model.Message).MaximumLength(2000);

@@ -29,6 +29,7 @@ public sealed class LeadConfiguration : IEntityTypeConfiguration<Lead>
         b.Property(l => l.Email).HasMaxLength(200).IsRequired();
         b.Property(l => l.Phone).HasMaxLength(40);
         b.Property(l => l.CompanySize).HasMaxLength(60);
+        b.Property(l => l.FleetSize).HasMaxLength(20);
         b.Property(l => l.Industry).HasMaxLength(100).IsRequired();
         b.Property(l => l.Country).HasMaxLength(80).IsRequired();
         b.Property(l => l.Message).HasMaxLength(2000);

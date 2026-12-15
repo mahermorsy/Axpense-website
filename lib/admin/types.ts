@@ -9,6 +9,7 @@ export type Lead = {
   email: string;
   phone?: string;
   companySize?: string;
+  fleetSize?: string;
   assetCount?: number;
   industry: string;
   country: string;
