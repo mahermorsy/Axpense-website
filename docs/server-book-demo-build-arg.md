@@ -3,11 +3,11 @@
 `NEXT_PUBLIC_*` values are baked into the JS **at build time**. Setting the value in the container's
 runtime `environment:` has no effect; it must be a **build arg** of the web image.
 
-Value: `https://app.axpense.net/login`
+Value: `https://app.axpense.net/register`
 
 The frontend compose file on the server (`/root/axpense-website/docker-compose.frontend.yml`) is not in
 the repo, so the change below has to be made there by hand. The repo `Dockerfile` already declares
-`ARG NEXT_PUBLIC_BOOK_DEMO_URL="https://app.axpense.net/login"` (and passes it to `ENV`) as a safety net:
+`ARG NEXT_PUBLIC_BOOK_DEMO_URL="https://app.axpense.net/register"` (and passes it to `ENV`) as a safety net:
 even without the compose change, the next build from this commit uses the right link. The explicit
 build arg makes it visible and lets you change it later without a code change.
 
@@ -27,7 +27,7 @@ grep -n 'BOOK_DEMO' "$F" .env 2>/dev/null
 ```
 
 If the deploy script uses `docker build` directly (not `docker compose build`), add
-`--build-arg NEXT_PUBLIC_BOOK_DEMO_URL=https://app.axpense.net/login` to that command instead of step 3.
+`--build-arg NEXT_PUBLIC_BOOK_DEMO_URL=https://app.axpense.net/register` to that command instead of step 3.
 
 ## 2. Backup
 
@@ -45,7 +45,7 @@ services:
       context: .            # keep existing values
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_BOOK_DEMO_URL: ${BOOK_DEMO_URL:-https://app.axpense.net/login}
+        NEXT_PUBLIC_BOOK_DEMO_URL: ${BOOK_DEMO_URL:-https://app.axpense.net/register}
         # keep any args that are already here (NEXT_PUBLIC_API_URL, NEXT_PUBLIC_SITE_URL, ...)
 ```
 
@@ -56,18 +56,18 @@ Check the result without building:
 ```bash
 docker compose -f docker-compose.frontend.yml config --format json \
   | jq '.services[].build.args // empty | {NEXT_PUBLIC_BOOK_DEMO_URL}'
-# expected: "https://app.axpense.net/login"
+# expected: "https://app.axpense.net/register"
 ```
 
 ## 4. Verify after the next deploy (read-only)
 
 ```bash
-docker exec axpense-website-web-1 sh -c 'grep -rl "app.axpense.net/login" .next/static .next/server | head -3'
-curl -s https://axpense.net/ | grep -o 'href="https://app.axpense.net/login"[^>]*header_book_demo' | head -1
-curl -sI https://axpense.net/demo | grep -i '^location'   # → https://app.axpense.net/login
+docker exec axpense-website-web-1 sh -c 'grep -rl "app.axpense.net/register" .next/static .next/server | head -3'
+curl -s https://axpense.net/ | grep -o 'href="https://app.axpense.net/register"[^>]*header_book_demo' | head -1
+curl -sI https://axpense.net/demo | grep -i '^location'   # → https://app.axpense.net/register
 ```
 
-Browser check: header "Book a Demo" (EN/AR, desktop and mobile menu) opens the login page;
+Browser check: header "Book a Demo" (EN/AR, desktop and mobile menu) opens the registration page (app.axpense.net/register);
 "Contact Us" still scrolls to the contact section on the home page.
 
 ## Rollback

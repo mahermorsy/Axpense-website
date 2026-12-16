@@ -16,30 +16,30 @@ import { lhref, type Lang } from '@/lib/i18n';
 import { primaryCta } from '@/lib/cta';
 import { plain } from '@/components/seo/Md';
 
-type Feature = { icon: LucideIcon; en: string; ar: string; href?: string; requires?: Capability; soon?: boolean };
+type Feature = { icon: LucideIcon; en: string; ar: string; d: { en: string; ar: string }; href?: string; requires?: Capability; soon?: boolean };
 
 // Everything is included in every subscription — no plan tiers to compare.
 const FEATURES: Feature[] = [
-  { icon: Truck, en: 'Vehicle Management', ar: 'إدارة المركبات', href: '/features/vehicle-management' },
-  { icon: Fuel, en: 'Fuel Management', ar: 'إدارة الوقود', href: '/features/fuel-management', requires: 'fuelModule' },
-  { icon: DollarSign, en: 'Expense Tracking', ar: 'تتبع المصروفات', href: '/features/expense-management' },
-  { icon: CalendarClock, en: 'Preventive Maintenance', ar: 'الصيانة الوقائية', href: '/features/preventive-maintenance' },
-  { icon: ClipboardList, en: 'Work Orders', ar: 'أوامر العمل', href: '/features/work-orders', requires: 'workOrders' },
-  { icon: ClipboardCheck, en: 'Vehicle Inspections', ar: 'فحص المركبات', href: '/features/inspection-management' },
-  { icon: Package, en: 'Parts Management', ar: 'إدارة قطع الغيار', href: '/features/spare-parts' },
-  { icon: Users, en: 'Driver Management', ar: 'إدارة السائقين', href: '/features/drivers' },
-  { icon: UserCheck, en: 'Assignments', ar: 'تعيين المركبات', href: '/features/drivers' },
-  { icon: BarChart3, en: 'Dashboard & Reports', ar: 'لوحات المتابعة والتقارير', href: '/features/reports-analytics' },
-  { icon: Bell, en: 'Alerts & Reminders', ar: 'التنبيهات والتذكيرات', href: '/features/preventive-maintenance', requires: 'alerts' },
-  { icon: Smartphone, en: 'Mobile Access', ar: 'الوصول من الجوال', soon: true },
+  { icon: Truck, en: 'Vehicle Management', ar: 'إدارة المركبات', d: { en: 'Every vehicle, its documents and history in one place.', ar: 'كل مركبة ووثائقها وسجلها في مكان واحد.' }, href: '/features/vehicle-management' },
+  { icon: Fuel, en: 'Fuel Management', ar: 'إدارة الوقود', d: { en: 'Record fill-ups and follow fuel costs per vehicle.', ar: 'سجّل التعبئة وتابع تكلفة الوقود لكل مركبة.' }, href: '/features/fuel-management', requires: 'fuelModule' },
+  { icon: DollarSign, en: 'Expense Tracking', ar: 'تتبع المصروفات', d: { en: 'Log every fleet expense and see where money goes.', ar: 'سجّل كل مصروفات الأسطول واعرف أين تُنفق.' }, href: '/features/expense-management' },
+  { icon: CalendarClock, en: 'Preventive Maintenance', ar: 'الصيانة الوقائية', d: { en: 'Service reminders by distance traveled.', ar: 'تذكيرات الصيانة حسب المسافة المقطوعة.' }, href: '/features/preventive-maintenance' },
+  { icon: ClipboardList, en: 'Work Orders', ar: 'أوامر العمل', d: { en: 'Plan maintenance jobs and their tasks.', ar: 'خطّط أعمال الصيانة ومهامها.' }, href: '/features/work-orders', requires: 'workOrders' },
+  { icon: ClipboardCheck, en: 'Vehicle Inspections', ar: 'فحص المركبات', d: { en: 'Inspections with a checklist for each vehicle.', ar: 'فحوصات بقائمة تحقق لكل مركبة.' }, href: '/features/inspection-management' },
+  { icon: Package, en: 'Parts Management', ar: 'إدارة قطع الغيار', d: { en: 'Track vehicle parts and their lifecycle.', ar: 'تابع قطع الغيار ودورة حياتها.' }, href: '/features/spare-parts' },
+  { icon: Users, en: 'Driver Management', ar: 'إدارة السائقين', d: { en: 'Driver records in one list.', ar: 'بيانات السائقين في قائمة واحدة.' }, href: '/features/drivers' },
+  { icon: UserCheck, en: 'Assignments', ar: 'تعيين المركبات', d: { en: 'Know which driver has which vehicle.', ar: 'اعرف أي سائق يستخدم أي مركبة.' }, href: '/features/drivers' },
+  { icon: BarChart3, en: 'Dashboard & Reports', ar: 'لوحات المتابعة والتقارير', d: { en: 'Costs and activity at a glance.', ar: 'التكاليف والنشاط في نظرة واحدة.' }, href: '/features/reports-analytics' },
+  { icon: Bell, en: 'Alerts & Reminders', ar: 'التنبيهات والتذكيرات', d: { en: 'Get notified before something is due.', ar: 'تنبيه قبل موعد الاستحقاق.' }, href: '/features/preventive-maintenance', requires: 'alerts' },
+  { icon: Smartphone, en: 'Mobile Access', ar: 'الوصول من الجوال', d: { en: 'Use Axpense from your phone.', ar: 'استخدم أكسبنس من جوالك.' }, soon: true },
 ];
 
 const T = {
   en: {
     crumb: 'Pricing', badge: 'Simple per-vehicle pricing',
     h1a: 'Fleet management software pricing,', h1b: 'per vehicle',
-    sub: 'Choose your currency and fleet size to see annual pricing.',
-    featTitle: 'One platform. Everything needed to manage your fleet.', featSub: 'Every subscription includes the full Axpense feature set — no plans to compare, no add-ons to unlock.', soon: 'Coming soon',
+    sub: 'A simple, transparent plan that scales with your fleet.',
+    featTitle: 'What’s included in your plan', featSub: 'Every subscription includes the full Axpense feature set — no plans to compare, no add-ons to unlock.', soon: 'Coming soon',
     menaTitle: 'Local prices for Egypt, the Gulf and the wider region', menaSub: 'Prices are set per market in each currency, not converted from a daily exchange rate, so your price doesn’t move when currencies do.',
     menaNote: 'Prices are shown per vehicle per month. Annual billing saves {p}%.',
     trustTitle: 'Onboarding and support included',
@@ -55,8 +55,8 @@ const T = {
   ar: {
     crumb: 'الأسعار', badge: 'تسعير بسيط حسب المركبة',
     h1a: 'أسعار برنامج إدارة الأسطول', h1b: 'حسب عدد المركبات',
-    sub: 'اختر العملة وعدد المركبات لمعرفة السعر السنوي.',
-    featTitle: 'منصة واحدة. كل ما تحتاجه لإدارة أسطولك.', featSub: 'كل اشتراك يشمل كل مميزات أكسبنس — لا خطط للمقارنة ولا إضافات مدفوعة.', soon: 'قريبًا',
+    sub: 'خطة بسيطة وواضحة تنمو مع أسطولك.',
+    featTitle: 'ما تشمله خطتك', featSub: 'كل اشتراك يشمل كل مميزات أكسبنس — لا خطط للمقارنة ولا إضافات مدفوعة.', soon: 'قريبًا',
     menaTitle: 'أسعار محلية لمصر والخليج والمنطقة', menaSub: 'نحدد السعر لكل سوق بعملته، ولا نحوّله يوميًا من سعر الصرف، فلا يتغير سعرك مع تقلب العملات.',
     menaNote: 'الأسعار لكل مركبة شهريًا. الاشتراك السنوي يوفّر {p}%.',
     trustTitle: 'التهيئة والدعم متضمنان',
@@ -94,34 +94,35 @@ export function PricingView({ lang, config }: { lang: Lang; config: PricingConfi
 
       <section className="relative overflow-hidden pb-16 pt-10 sm:pt-14">
         <div aria-hidden="true" className="pointer-events-none absolute left-1/4 top-0 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
-        <div className="relative mx-auto max-w-wrap px-5 sm:px-7">
-          <div className="mx-auto mb-10 max-w-3xl text-center">
-            <span className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">{t.badge}</span>
-            <h1 className="text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl text-balance rtl:leading-[1.3]">{t.h1a} <span className="text-gradient">{t.h1b}</span></h1>
-            <p className="mt-4 text-lg text-muted-foreground">{t.sub}</p>
+        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-7">
+          <div className="mx-auto mb-10 max-w-6xl text-center">
+            <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance rtl:leading-[1.3]">{t.h1a} {t.h1b}</h1>
+            <p className="mt-4 text-lg text-muted-foreground sm:text-xl">{t.sub}</p>
           </div>
 
           <PricingCalculator config={config} lang={lang}>
-            <section aria-labelledby="included-title" className="rounded-2xl border border-border bg-card p-6 shadow-card sm:p-10">
+            <section aria-labelledby="included-title" className="pt-6">
               <div className="mx-auto mb-8 max-w-2xl text-center">
                 <h2 id="included-title" className="text-2xl font-bold text-foreground sm:text-3xl text-balance">{t.featTitle}</h2>
-                <p className="mt-3 text-muted-foreground">{t.featSub}</p>
+                <p className="mt-3 text-muted-foreground sm:text-lg">{t.featSub}</p>
               </div>
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {features.map(({ icon: Icon, href, soon, ...f }) => {
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {features.map(({ icon: Icon, href, soon, d, ...f }) => {
                   const body = (
                     <>
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sidebar-accent text-sidebar-primary"><Icon className="h-5 w-5" aria-hidden="true" /></span>
-                      <span className="flex-1 font-medium text-foreground">{f[lang]}</span>
-                      {soon && <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">{t.soon}</span>}
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-6 w-6" aria-hidden="true" /></span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex flex-wrap items-center gap-2 font-bold text-foreground">{f[lang]}{soon && <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">{t.soon}</span>}</span>
+                        <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{d[lang]}</span>
+                      </span>
                     </>
                   );
                   return (
-                    <li key={f.en}>
+                    <li key={f.en} className="h-full">
                       {href ? (
-                        <Link href={lhref(lang, href)} className="flex items-center gap-3 rounded-xl border border-border p-3 transition-colors hover:border-primary/40 hover:bg-sidebar-accent/40">{body}</Link>
+                        <Link href={lhref(lang, href)} className="flex h-full items-start gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-primary/40">{body}</Link>
                       ) : (
-                        <div className="flex items-center gap-3 rounded-xl border border-dashed border-border p-3">{body}</div>
+                        <div className="flex h-full items-start gap-4 rounded-2xl border border-dashed border-border bg-card p-5">{body}</div>
                       )}
                     </li>
                   );
