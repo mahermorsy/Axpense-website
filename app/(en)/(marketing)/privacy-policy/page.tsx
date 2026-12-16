@@ -35,6 +35,12 @@ export default function Page() {
           <section>
             <h2 className="mb-2 text-lg font-semibold text-ink-900">3. Data sharing</h2>
             <p>We do not sell personal information. We may share data with service providers who help us operate our business (e.g. hosting, analytics), under confidentiality obligations. [List actual sub-processors here.]</p>
+            {/* Attribution required by the DB-IP Lite licence (CC BY 4.0) and ExchangeRate-API's free open access (moved here from the footer). */}
+            <p className="mt-2">Country detection for regional pricing uses{' '}
+              <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">IP Geolocation by DB-IP</a>
+              {' '}and currency conversion uses{' '}
+              <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">Rates By Exchange Rate API</a>.
+            </p>
           </section>
           <section>
             <h2 className="mb-2 text-lg font-semibold text-ink-900">4. Data retention</h2>

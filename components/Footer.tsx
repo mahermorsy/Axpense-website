@@ -3,12 +3,28 @@ import Link from 'next/link';
 import { SocialLinks } from './SocialLinks';
 import { lhref, type Lang } from '@/lib/i18n';
 import { isLinkable, linkLabel } from '@/content/registry';
+import { CalendarDays, Mail } from 'lucide-react';
+import { BOOK_DEMO_LABEL, bookDemoHref, isExternalHref } from '@/lib/cta';
 
 type Col = { title: { en: string; ar: string }; links: { label: { en: string; ar: string }; href: string }[] };
 
+// Short footer labels where the column heading already gives the context
+// ("Industries → Logistics"), so links fit on one line. Pages keep their full navLabel.
+const SHORT: Record<string, { en: string; ar: string }> = {
+  '/industries/logistics': { en: 'Logistics', ar: 'النقل والشحن' },
+  '/industries/distribution': { en: 'Distribution', ar: 'التوزيع' },
+  '/industries/construction': { en: 'Construction', ar: 'المقاولات' },
+  '/industries/oil-and-gas': { en: 'Oil and gas', ar: 'البترول والغاز' },
+  '/industries/manufacturing': { en: 'Manufacturing', ar: 'المصانع' },
+  '/industries/field-services': { en: 'Field services', ar: 'الخدمات الميدانية' },
+  '/locations/egypt': { en: 'Egypt', ar: 'مصر' },
+  '/locations/saudi-arabia': { en: 'Saudi Arabia', ar: 'السعودية' },
+  '/locations/mena': { en: 'Middle East', ar: 'الشرق الأوسط' },
+};
+
 const L = (path: string): { label: { en: string; ar: string }; href: string } | null => {
   if (!isLinkable(path)) return null;
-  return { label: { en: linkLabel(path, 'en') as string, ar: linkLabel(path, 'ar') as string }, href: path };
+  return { label: SHORT[path] ?? { en: linkLabel(path, 'en') as string, ar: linkLabel(path, 'ar') as string }, href: path };
 };
 const live = (paths: string[]) => paths.map(L).filter(Boolean) as Col['links'];
 
@@ -44,15 +60,15 @@ const COLUMNS: Col[] = [
       { label: { en: 'Contact', ar: 'اتصل بنا' }, href: '/contact' },
     ],
   },
-  {
-    title: { en: 'Legal', ar: 'قانوني' },
-    links: [
-      { label: { en: 'Privacy Policy', ar: 'سياسة الخصوصية' }, href: '/privacy-policy' },
-      { label: { en: 'Terms', ar: 'الشروط والأحكام' }, href: '/terms' },
-      { label: { en: 'Cookie Policy', ar: 'سياسة ملفات الارتباط' }, href: '/cookie-policy' },
-    ],
-  },
 ];
+
+const LEGAL = [
+  { label: { en: 'Privacy Policy', ar: 'سياسة الخصوصية' }, href: '/privacy-policy' },
+  { label: { en: 'Terms', ar: 'الشروط والأحكام' }, href: '/terms' },
+  { label: { en: 'Cookie Policy', ar: 'سياسة ملفات الارتباط' }, href: '/cookie-policy' },
+];
+
+const DEMO_CLS = 'inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[hsl(var(--primary-button))] to-[hsl(var(--primary-strong))] px-4 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition-all duration-300 hover:shadow-lg hover:shadow-primary/35 hover:brightness-95';
 
 const T = {
   en: { blurb: 'Fleet, asset, maintenance and spare parts management for businesses in Egypt and MENA.', rights: 'Axpense. All rights reserved.' },
@@ -61,21 +77,31 @@ const T = {
 
 export function Footer({ lang = 'en' }: { lang?: Lang }) {
   const t = T[lang];
+  const demoHref = bookDemoHref(lang);
+  const demo = <><CalendarDays className="h-4 w-4" aria-hidden="true" />{BOOK_DEMO_LABEL[lang]}</>;
   return (
-    <footer className="border-t border-border bg-card pb-10 pt-12">
+    <footer className="border-t border-border bg-[hsl(210_33%_98%)] pb-8 pt-12">
       <div className="mx-auto max-w-wrap px-5 sm:px-7">
-        <div className="flex flex-col gap-5 border-b border-border pb-10 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-6 border-b border-border pb-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
             <Image src="/logo.png" alt={lang === 'ar' ? 'أكسبنس' : 'Axpense'} width={120} height={26} className="shrink-0" />
-            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">{t.blurb}</p>
+            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">{t.blurb}</p>
           </div>
-          <SocialLinks />
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            {isExternalHref(demoHref)
+              ? <a href={demoHref} data-cta-id="footer_book_demo" className={DEMO_CLS}>{demo}</a>
+              : <Link href={demoHref} data-cta-id="footer_book_demo" className={DEMO_CLS}>{demo}</Link>}
+            <a href="mailto:info@axpense.net" className="inline-flex h-10 items-center gap-2 rounded-lg px-2 text-sm font-medium text-foreground/80 transition-colors hover:text-primary">
+              <Mail className="h-4 w-4" aria-hidden="true" />info@axpense.net
+            </a>
+            <SocialLinks />
+          </div>
         </div>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 sm:grid-cols-3 lg:grid-cols-6">
+        <nav aria-label={lang === 'ar' ? 'روابط الموقع' : 'Site links'} className="grid grid-cols-2 gap-x-6 gap-y-9 py-10 sm:grid-cols-3 lg:grid-cols-5">
           {COLUMNS.map((col) => (
             <div key={col.title.en}>
               <p className="mb-4 text-sm font-semibold text-foreground">{col.title[lang]}</p>
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-2.5">
                 {col.links.map((link) => (
                   <li key={link.href}>
                     <Link href={link.href === '/contact' ? lhref(lang, '/') + '#contact-us' : lhref(lang, link.href)} className="text-sm leading-snug text-muted-foreground transition-colors hover:text-primary">
@@ -86,16 +112,16 @@ export function Footer({ lang = 'en' }: { lang?: Lang }) {
               </ul>
             </div>
           ))}
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 text-sm text-muted-foreground">
+        </nav>
+        <div className="flex flex-col gap-3 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} {t.rights}</span>
-          <a href="mailto:info@axpense.net" className="hover:text-primary">info@axpense.net</a>
-          {/* Attribution required by the DB-IP Lite licence (CC BY 4.0) and ExchangeRate-API's free open access. */}
-          <span className="w-full text-xs text-muted-foreground">
-            <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" className="inline-block py-1 underline-offset-2 hover:text-primary hover:underline">IP Geolocation by DB-IP</a>
-            {' · '}
-            <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" className="inline-block py-1 underline-offset-2 hover:text-primary hover:underline">Rates By Exchange Rate API</a>
-          </span>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {LEGAL.map((link) => (
+              <li key={link.href}>
+                <Link href={lhref(lang, link.href)} className="transition-colors hover:text-primary">{link.label[lang]}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>
