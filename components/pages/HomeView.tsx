@@ -6,7 +6,6 @@ import { ModulesSection } from '@/components/home/ModulesSection';
 import { BenefitsSection } from '@/components/home/BenefitsSection';
 import { HowItWorks } from '@/components/home/HowItWorks';
 import { IndustriesSection } from '@/components/home/IndustriesSection';
-import { UseCasesSection } from '@/components/home/UseCasesSection';
 import { WhyAxpense } from '@/components/home/WhyAxpense';
 import { PricingPreview } from '@/components/home/PricingPreview';
 import { FAQSection, HOME_FAQS } from '@/components/home/FAQSection';
@@ -15,6 +14,8 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { FAQJsonLd } from '@/components/seo/FAQJsonLd';
 import type { Lang } from '@/lib/i18n';
 
+// UseCasesSection (daily operations, maintenance, fuel/expenses, inspections) is no longer shown:
+// it repeated the Core features cards above with the same links.
 export function HomeView({ lang }: { lang: Lang }) {
   return (
     <>
@@ -26,7 +27,6 @@ export function HomeView({ lang }: { lang: Lang }) {
       <BenefitsSection lang={lang} />
       <HowItWorks lang={lang} />
       <IndustriesSection lang={lang} />
-      <UseCasesSection lang={lang} />
       <WhyAxpense lang={lang} />
       <PricingPreview lang={lang} />
       <FAQSection lang={lang} />

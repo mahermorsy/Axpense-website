@@ -3,7 +3,7 @@ import { loadPricing } from '@/lib/pricing-server';
 import type { Lang } from '@/lib/i18n';
 
 const T = {
-  en: { badge: 'Simple Pricing', title1: 'Pay per ', title2: 'vehicle', sub: 'Annual per-vehicle pricing for your market.' },
+  en: { badge: 'Simple pricing', title1: 'Pay per ', title2: 'vehicle', sub: 'Annual per-vehicle pricing for your market.' },
   ar: { badge: 'أسعار بسيطة', title1: 'ادفع حسب ', title2: 'عدد المركبات', sub: 'سعر سنوي لكل مركبة حسب السوق.' },
 };
 
@@ -13,7 +13,7 @@ export async function PricingPreview({ lang = 'en' }: { lang?: Lang }) {
   const t = T[lang];
   return (
     <div className="border-y border-border bg-gradient-light">
-      <section id="pricing" className="relative overflow-hidden py-20 sm:py-24">
+      <section id="pricing" className="relative overflow-hidden py-16 sm:py-20">
         <div aria-hidden="true" className="pointer-events-none absolute left-1/4 top-0 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
         <div className="relative mx-auto max-w-wrap px-5 sm:px-7">
           <div className="mx-auto mb-10 max-w-3xl text-center">

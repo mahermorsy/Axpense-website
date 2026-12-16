@@ -18,14 +18,14 @@ const T = {
     h1: 'Fleet & asset management software for growing businesses',
     headline: ['Stop missing services.', 'Start controlling fleet costs.'],
     sub: 'Axpense reminds you when each vehicle is due for service based on the kilometres it actually drives. It also tracks spare parts and inspections, and shows every expense, replacing spreadsheets and WhatsApp groups.',
-    alt: 'Axpense dashboard: fleet KPIs, cost trend, cost breakdown, fleet map and maintenance notifications',
+    alt: 'Axpense dashboard: fleet KPIs, cost trend and cost breakdown',
   },
   ar: {
     badge: 'مصمم لفرق الأسطول في مصر ومنطقة الشرق الأوسط',
     h1: 'برنامج إدارة الأسطول والأصول للشركات النامية',
     headline: ['توقف عن تفويت مواعيد الصيانة.', 'وتحكّم في تكاليف أسطولك.'],
     sub: 'يذكّرك أكسبنس بموعد صيانة كل مركبة حسب الكيلومترات التي تقطعها فعليًا، ويتابع قطع الغيار والفحوصات، ويعرض كل المصروفات — بدلًا من جداول إكسل ومجموعات واتساب.',
-    alt: 'لوحة تحكم أكسبنس: مؤشرات الأسطول واتجاه التكاليف وتوزيعها وخريطة الأسطول وتنبيهات الصيانة',
+    alt: 'لوحة تحكم أكسبنس: مؤشرات الأسطول واتجاه التكاليف وتوزيعها',
   },
 };
 
@@ -52,7 +52,7 @@ export function Hero({ lang = 'en' }: { lang?: Lang }) {
         <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{t.sub}</p>
 
         <div className="mt-6 flex justify-center">
-          <DemoCtaLink href={cta.href} className="group inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] px-10 text-lg font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/40 sm:w-auto">
+          <DemoCtaLink href={cta.href} className="group inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[hsl(var(--primary-button))] to-[hsl(var(--primary-strong))] px-10 text-lg font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/40 sm:w-auto">
             {cta.label}
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
           </DemoCtaLink>
@@ -63,7 +63,7 @@ export function Hero({ lang = 'en' }: { lang?: Lang }) {
         <figure className="relative mx-auto mt-8 max-w-6xl">
           <div aria-hidden="true" className="absolute -inset-x-10 -top-10 bottom-0 rounded-[40px] bg-primary/10 blur-3xl" />
           <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-elevated">
-            <Image src="/screens/dashboard.webp" alt={t.alt} width={1920} height={1200} priority sizes="(max-width: 1200px) 100vw, 1152px" className="h-auto w-full" />
+            <Image src="/screens/dashboard-overview.webp" alt={t.alt} width={1920} height={846} priority sizes="(max-width: 1200px) 100vw, 1152px" className="h-auto w-full" />
           </div>
         </figure>
       </div>

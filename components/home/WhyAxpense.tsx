@@ -34,8 +34,8 @@ export function WhyAxpense({ lang = 'en' }: { lang?: Lang }) {
   const points = ar ? POINTS_AR : POINTS_EN;
   const rows = ar ? ROWS_AR : ROWS_EN;
   return (
-    <section className="relative overflow-hidden border-t border-border py-20 sm:py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8">
+    <section className="relative overflow-hidden border-t border-border py-16 sm:py-20">
+      <div className="mx-auto grid max-w-wrap items-center gap-12 px-5 sm:px-7 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
           <span className="inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">{ar ? 'لماذا أكسبنس' : 'Why Axpense'}</span>
           <h2 className="mt-4 text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl text-balance">

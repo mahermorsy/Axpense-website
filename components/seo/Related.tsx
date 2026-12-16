@@ -16,11 +16,12 @@ export function RelatedLinks({ title, paths, lang }: { title: string; paths: str
   return (
     <div>
       <h2 className="mb-4 text-lg font-semibold text-foreground">{title}</h2>
-      <ul className="flex flex-wrap gap-3">
+      {/* Even grid of link rows instead of free-flowing pills of different lengths. */}
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((l) => (
           <li key={l.path}>
-            <Link href={lhref(lang, l.path)} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-sidebar-accent hover:text-primary">
-              {l.label}<ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            <Link href={lhref(lang, l.path)} className="group flex h-full min-h-12 items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium leading-snug text-foreground transition-colors hover:border-primary/40 hover:bg-sidebar-accent hover:text-primary">
+              <span>{l.label}</span><ArrowRight className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
             </Link>
           </li>
         ))}

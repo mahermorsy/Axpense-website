@@ -5,8 +5,8 @@ import type { Lang } from '@/lib/i18n';
 export function ContactSection({ lang }: { lang: Lang }) {
   const ar = lang === 'ar';
   const points = ar ? ['عرض المنتج', 'الأسعار والخطط', 'المساعدة في التطبيق', 'الإجابة عن أسئلتك'] : ['Product demo', 'Pricing & plans', 'Implementation support', 'Answers to your questions'];
-  return <section id="contact-us" className="scroll-mt-16 bg-background px-5 py-8 sm:px-7 lg:scroll-mt-20 lg:py-6" aria-labelledby="home-contact-title">
-    <div className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-border bg-card shadow-card lg:grid-cols-[minmax(280px,0.85fr)_minmax(0,1.65fr)]">
+  return <section id="contact-us" className="scroll-mt-16 bg-background px-5 py-12 sm:px-7 sm:py-16 lg:scroll-mt-20" aria-labelledby="home-contact-title">
+    <div className="mx-auto grid max-w-[calc(theme(maxWidth.wrap)-3.5rem)] overflow-hidden rounded-3xl border border-border bg-card shadow-card lg:grid-cols-[minmax(280px,0.85fr)_minmax(0,1.65fr)]">
       <div className="relative overflow-hidden bg-primary/5 p-6 lg:p-7">
         <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary"><Headphones className="h-4 w-4" />{ar ? 'تواصل معنا' : 'Contact Us'}</span>
         <h2 id="home-contact-title" className="mt-4 text-3xl font-bold leading-tight text-foreground">{ar ? 'تواصل مع' : 'Get in touch with'} <span className="text-primary">Axpense</span></h2>

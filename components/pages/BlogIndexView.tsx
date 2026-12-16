@@ -9,15 +9,15 @@ import { lhref, type Lang } from '@/lib/i18n';
 const T = {
   en: {
     hero: { badge: 'Blog', title: 'Insights on fleet &', accent: 'asset management', subtitle: 'Practical guides on fleet operations, maintenance, expenses, and asset management for teams in Egypt and MENA.' },
-    articles: 'Articles', latestPublish: 'Latest publish', categories: 'Categories', latest: 'Latest ', latestAccent: 'articles',
+    articles: 'Articles', latestPublish: 'Latest publish', categories: 'Categories', latest: 'Latest ', latestAccent: 'articles', topics: 'Topics',
     empty: 'New articles are on the way. Check back soon.',
-    cta: { title: 'Ready to put this into', accent: 'practice?', subtitle: 'See how Axpense handles fleet, maintenance, spare parts and expenses in one platform.', sales: 'Talk to Sales' },
+    cta: { title: 'Ready to put this into', accent: 'practice?', subtitle: 'See how Axpense handles fleet, maintenance, spare parts and expenses in one platform.', sales: 'Contact Us' },
   },
   ar: {
     hero: { badge: 'المدونة', title: 'رؤى حول إدارة', accent: 'الأسطول والأصول', subtitle: 'أدلة عملية حول تشغيل الأسطول والصيانة والمصروفات وإدارة الأصول لفرق التشغيل في مصر ومنطقة الشرق الأوسط وشمال أفريقيا.' },
-    articles: 'مقالات', latestPublish: 'آخر نشر', categories: 'تصنيفات', latest: 'أحدث ', latestAccent: 'المقالات',
+    articles: 'مقالات', latestPublish: 'آخر نشر', categories: 'تصنيفات', latest: 'أحدث ', latestAccent: 'المقالات', topics: 'المواضيع',
     empty: 'مقالات جديدة في الطريق. تابعنا قريبًا.',
-    cta: { title: 'هل أنت مستعد لتطبيق', accent: 'ذلك عمليًا؟', subtitle: 'شاهد كيف يدير أكسبنس الأسطول والصيانة وقطع الغيار والمصروفات في منصة واحدة.', sales: 'تحدث مع المبيعات' },
+    cta: { title: 'هل أنت مستعد لتطبيق', accent: 'ذلك عمليًا؟', subtitle: 'شاهد كيف يدير أكسبنس الأسطول والصيانة وقطع الغيار والمصروفات في منصة واحدة.', sales: 'تواصل معنا' },
   },
 };
 
@@ -30,7 +30,7 @@ export async function BlogIndexView({ lang }: { lang: Lang }) {
   const [featured, ...rest] = posts;
   const categories = Array.from(new Set([...posts, ...englishOnly].map((p) => p.category)));
   const newest = posts[0] ?? englishOnly[0];
-  const latestDate = newest ? formatPostDate(newest.publishedAt, lang, 'long').replace(/,?\s*[\d٠-٩]{4}$/, '') : '—';
+  const latestDate = newest ? formatPostDate(newest.publishedAt, lang, 'long') : '—';
   const stats = [
     { icon: BookOpen, value: String(posts.length + englishOnly.length), label: t.articles },
     { icon: CalendarDays, value: latestDate, label: t.latestPublish },
@@ -63,15 +63,14 @@ export async function BlogIndexView({ lang }: { lang: Lang }) {
       </section>
 
       {rest.length > 0 && (
-        <section className="pb-24">
+        <section className="pb-16 sm:pb-20">
           <div className="mx-auto max-w-wrap px-5 sm:px-7">
             <div className="mb-8 flex items-end justify-between gap-4">
               <h2 className="text-2xl font-bold text-foreground sm:text-3xl">{t.latest}<span className="text-gradient">{t.latestAccent}</span></h2>
-              <div className="hidden flex-wrap gap-2 sm:flex">
-                {categories.map((c) => <span key={c} className="rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">{categoryLabel(c, lang)}</span>)}
-              </div>
+              {/* Topics list (plain text, not filters, so it no longer looks clickable). */}
+              <p className="hidden text-sm text-muted-foreground sm:block"><span className="font-medium text-foreground">{t.topics}:</span> {categories.map((c) => categoryLabel(c, lang)).join(' · ')}</p>
             </div>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid-center-3 grid grid-cols-1 gap-6">
               {rest.map((post) => <BlogCard key={post.slug} post={post} lang={lang} />)}
             </div>
           </div>
@@ -79,10 +78,10 @@ export async function BlogIndexView({ lang }: { lang: Lang }) {
       )}
 
       {englishOnly.length > 0 && (
-        <section className="pb-24">
+        <section className="pb-16 sm:pb-20">
           <div className="mx-auto max-w-wrap px-5 sm:px-7">
             <h2 className="mb-8 text-2xl font-bold text-foreground sm:text-3xl">أدلة <span className="text-gradient">بالإنجليزية</span></h2>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid-center-3 grid grid-cols-1 gap-6">
               {englishOnly.map((post) => <BlogCard key={post.slug} post={post} lang={lang} />)}
             </div>
           </div>

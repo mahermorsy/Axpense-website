@@ -4,8 +4,9 @@ import type { ScreenName } from '@/lib/seo-page';
 
 export const SCREENS: Record<ScreenName | 'legacy', { src: string; width: number; height: number; alt: { en: string; ar: string } }> = {
   dashboard: {
-    src: '/screens/fleet-dashboard-costs-maintenance.webp', width: 1920, height: 1200,
-    alt: { en: 'Axpense fleet dashboard showing vehicle KPIs, cost trend, cost breakdown and maintenance notifications', ar: 'لوحة تحكم أكسبنس: مؤشرات المركبات واتجاه التكاليف وتوزيعها وتنبيهات الصيانة' },
+    // Cropped above the dashboard's "Fleet overview" map row: live GPS tracking is not a current feature.
+    src: '/screens/dashboard-overview.webp', width: 1920, height: 846,
+    alt: { en: 'Axpense fleet dashboard showing vehicle KPIs, cost trend and cost breakdown', ar: 'لوحة تحكم أكسبنس: مؤشرات المركبات واتجاه التكاليف وتوزيعها' },
   },
   vehicles: {
     src: '/screens/vehicle-list-km-until-service.webp', width: 1920, height: 1200,

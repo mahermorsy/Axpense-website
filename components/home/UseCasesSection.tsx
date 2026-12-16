@@ -19,7 +19,7 @@ const USE_CASES = [
 ];
 
 const T = {
-  en: { eyebrow: 'Use Cases', title: 'Built around the work your team does every day' },
+  en: { eyebrow: 'Use cases', title: 'Built around the work your team does every day' },
   ar: { eyebrow: 'حالات الاستخدام', title: 'مبني حول العمل الذي يقوم به فريقك كل يوم' },
 };
 

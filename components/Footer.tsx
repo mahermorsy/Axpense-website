@@ -62,21 +62,23 @@ const T = {
 export function Footer({ lang = 'en' }: { lang?: Lang }) {
   const t = T[lang];
   return (
-    <footer className="border-t border-border bg-card py-14">
+    <footer className="border-t border-border bg-card pb-10 pt-12">
       <div className="mx-auto max-w-wrap px-5 sm:px-7">
-        <div className="grid grid-cols-2 gap-10 pb-12 md:grid-cols-4 lg:grid-cols-7">
-          <div className="col-span-2 md:col-span-4 lg:col-span-1">
-            <Image src="/logo.png" alt={lang === 'ar' ? 'أكسبنس' : 'Axpense'} width={120} height={26} />
-            <p className="mt-4 max-w-[220px] text-sm leading-relaxed text-muted-foreground">{t.blurb}</p>
-            <div className="mt-4"><SocialLinks /></div>
+        <div className="flex flex-col gap-5 border-b border-border pb-10 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
+            <Image src="/logo.png" alt={lang === 'ar' ? 'أكسبنس' : 'Axpense'} width={120} height={26} className="shrink-0" />
+            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">{t.blurb}</p>
           </div>
+          <SocialLinks />
+        </div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 sm:grid-cols-3 lg:grid-cols-6">
           {COLUMNS.map((col) => (
             <div key={col.title.en}>
-              <p className="mb-3 text-sm font-semibold text-foreground">{col.title[lang]}</p>
-              <ul className="flex flex-col gap-2.5">
+              <p className="mb-4 text-sm font-semibold text-foreground">{col.title[lang]}</p>
+              <ul className="flex flex-col gap-3">
                 {col.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href === '/contact' ? lhref(lang, '/') + '#contact-us' : lhref(lang, link.href)} className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                    <Link href={link.href === '/contact' ? lhref(lang, '/') + '#contact-us' : lhref(lang, link.href)} className="text-sm leading-snug text-muted-foreground transition-colors hover:text-primary">
                       {link.label[lang]}
                     </Link>
                   </li>
@@ -88,6 +90,12 @@ export function Footer({ lang = 'en' }: { lang?: Lang }) {
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 text-sm text-muted-foreground">
           <span>© {new Date().getFullYear()} {t.rights}</span>
           <a href="mailto:info@axpense.net" className="hover:text-primary">info@axpense.net</a>
+          {/* Attribution required by the DB-IP Lite licence (CC BY 4.0) and ExchangeRate-API's free open access. */}
+          <span className="w-full text-xs text-muted-foreground">
+            <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" className="inline-block py-1 underline-offset-2 hover:text-primary hover:underline">IP Geolocation by DB-IP</a>
+            {' · '}
+            <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" className="inline-block py-1 underline-offset-2 hover:text-primary hover:underline">Rates By Exchange Rate API</a>
+          </span>
         </div>
       </div>
     </footer>

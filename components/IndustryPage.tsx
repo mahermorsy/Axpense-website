@@ -18,7 +18,7 @@ export type IndustryPageData = {
 };
 
 const T = {
-  en: { crumb: 'Industries', badge: 'Industry Solution', manage: 'What Axpense helps your team manage', relevant: 'Relevant features' },
+  en: { crumb: 'Industries', badge: 'Industry solution', manage: 'What Axpense helps your team manage', relevant: 'Relevant features' },
   ar: { crumb: 'القطاعات', badge: 'حلول القطاعات', manage: 'ما يساعد أكسبنس فريقك على إدارته', relevant: 'المميزات المرتبطة' },
 };
 
@@ -38,7 +38,7 @@ export function IndustryPage({ data, lang = 'en' }: { data: IndustryPageData; la
               <Button href={cta.href}>{cta.label}</Button>
             </div>
           </div>
-          <ProductScreenshot lang={lang} />
+          <ProductScreenshot screen="dashboard" lang={lang} />
         </div>
       </div>
       <Section>

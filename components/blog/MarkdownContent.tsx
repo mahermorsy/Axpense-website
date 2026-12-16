@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { getImageProps } from 'next/image';
 import type { ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -50,8 +51,14 @@ export function MarkdownContent({ markdown, lang, className = '' }: { markdown: 
     },
     img: ({ src, alt }) => {
       const s = typeof src === 'string' ? safeImageSrc(src) : '';
-      // eslint-disable-next-line @next/next/no-img-element
-      return s ? <img src={s} alt={alt ?? ''} loading="lazy" decoding="async" className="my-6 h-auto w-full rounded-xl border border-border" /> : null;
+      if (!s) return null;
+      /* eslint-disable @next/next/no-img-element -- plain <img> so Markdown images keep their natural height */
+      // Uploaded images get a resized WebP/AVIF srcset; the 16:9 width/height only reserve space until the image loads.
+      const opt = s.startsWith('/media/') ? getImageProps({ src: s, alt: alt ?? '', width: 1600, height: 900, sizes: '(min-width: 896px) 848px, 100vw' }).props : null;
+      return opt
+        ? <img {...opt} alt={alt ?? ''} loading="lazy" decoding="async" style={undefined} className="my-6 h-auto w-full rounded-xl border border-border" />
+        : <img src={s} alt={alt ?? ''} loading="lazy" decoding="async" className="my-6 h-auto w-full rounded-xl border border-border" />;
+      /* eslint-enable @next/next/no-img-element */
     },
     blockquote: ({ children }) => <blockquote className="my-6 rounded-xl border border-primary/20 border-s-4 border-s-primary bg-primary/5 px-5 py-1 text-foreground">{children}</blockquote>,
     hr: () => <hr className="my-10 border-border" />,

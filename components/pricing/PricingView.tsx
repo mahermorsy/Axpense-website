@@ -47,10 +47,10 @@ const T = {
       { icon: Rocket, title: 'Live in one day', desc: 'We help you add your vehicles, set your first maintenance intervals and show your team the daily routine.' },
       { icon: Languages, title: 'Arabic & English', desc: 'Your team works in the language they prefer, from the workshop to management.' },
       { icon: Headphones, title: 'Free onboarding', desc: 'Onboarding is included in every subscription, whatever your fleet size.' },
-      { icon: ShieldCheck, title: 'Start free', desc: 'Try Axpense with your own vehicles before you pay. No credit card required.' },
+      { icon: ShieldCheck, title: 'Free sign-up', desc: 'Sign up without a credit card. Your account is activated after our team reviews it.' },
     ],
     faqTitle: 'Pricing questions',
-    cta: { title: 'See your fleet in Axpense', accent: 'this week', subtitle: 'Start free with your own vehicles, or talk to our team about a larger fleet.', sales: 'Contact Us' },
+    cta: { title: 'See your fleet in Axpense', accent: 'this week', subtitle: 'Sign up for free, or talk to our team about a larger fleet.', sales: 'Contact Us' },
   },
   ar: {
     crumb: 'الأسعار', badge: 'تسعير بسيط حسب المركبة',
@@ -64,10 +64,10 @@ const T = {
       { icon: Rocket, title: 'التشغيل خلال يوم', desc: 'نساعدك في إضافة مركباتك وضبط أول فترات صيانة وتعريف فريقك بالروتين اليومي.' },
       { icon: Languages, title: 'العربية والإنجليزية', desc: 'يعمل فريقك باللغة التي يفضّلها، من الورشة إلى الإدارة.' },
       { icon: Headphones, title: 'تهيئة مجانية', desc: 'التهيئة متضمنة في كل اشتراك أيًّا كان حجم أسطولك.' },
-      { icon: ShieldCheck, title: 'ابدأ مجانًا', desc: 'جرّب أكسبنس على مركباتك قبل الدفع، بدون بطاقة ائتمان.' },
+      { icon: ShieldCheck, title: 'التسجيل مجاني', desc: 'سجّل بدون بطاقة ائتمان، ويُفعَّل حسابك بعد مراجعة فريقنا له.' },
     ],
     faqTitle: 'أسئلة عن الأسعار',
-    cta: { title: 'شاهد أسطولك على أكسبنس', accent: 'هذا الأسبوع', subtitle: 'ابدأ مجانًا بمركباتك، أو تحدث مع فريقنا عن أسطول أكبر.', sales: 'تواصل معنا' },
+    cta: { title: 'شاهد أسطولك على أكسبنس', accent: 'هذا الأسبوع', subtitle: 'سجّل مجانًا، أو تحدث مع فريقنا عن أسطول أكبر.', sales: 'تواصل معنا' },
   },
 };
 
@@ -94,7 +94,7 @@ export function PricingView({ lang, config }: { lang: Lang; config: PricingConfi
 
       <section className="relative overflow-hidden pb-16 pt-10 sm:pt-12">
         <div aria-hidden="true" className="pointer-events-none absolute left-1/4 top-0 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
-        <div className="relative mx-auto max-w-[1320px] px-5 sm:px-7">
+        <div className="relative mx-auto max-w-wrap px-5 sm:px-7">
           <div className="mx-auto mb-8 max-w-6xl text-center">
             <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance rtl:leading-[1.3]">{t.h1a} {t.h1b}</h1>
             <p className="mt-4 text-lg text-muted-foreground sm:text-xl">{t.sub}</p>
@@ -133,7 +133,7 @@ export function PricingView({ lang, config }: { lang: Lang; config: PricingConfi
         </div>
       </section>
 
-      <section className="border-y border-border bg-card py-16"><div className="mx-auto max-w-wrap px-5 sm:px-7"><h2 className="text-2xl font-bold">{lang === 'ar' ? 'الأسعار حسب السوق' : 'Pricing by market'}</h2><p className="mt-3 text-muted-foreground">{lang === 'ar' ? 'سعر مصر مستقل، وتُحسب العملات الأخرى من الدولار بسعر صرف استرشادي.' : 'The Egypt price is independent; other currencies are indicative conversions from USD.'}</p></div></section>
+      <section className="pb-4"><div className="mx-auto max-w-wrap px-5 sm:px-7"><div className="mx-auto flex max-w-3xl items-start gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Globe2 className="h-5 w-5" aria-hidden="true" /></span><div><h2 className="text-lg font-bold text-foreground">{lang === 'ar' ? 'الأسعار حسب السوق' : 'Pricing by market'}</h2><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{lang === 'ar' ? 'سعر مصر مستقل، وتُحسب العملات الأخرى من الدولار بسعر صرف استرشادي.' : 'The Egypt price is independent; other currencies are indicative conversions from USD.'}</p></div></div></div></section>
 
       <section className="py-16">
         <div className="mx-auto max-w-wrap px-5 sm:px-7">

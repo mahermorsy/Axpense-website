@@ -102,7 +102,7 @@ export function LeadForm({ lang = 'en', onDone, variant = 'default' }: { lang?: 
         <p className="mt-2 text-sm text-ink-700">{t.follow}</p>
         {notificationWarning && <p className="mt-3 text-sm text-foreground">{lang === 'ar' ? 'حُفظ طلبك، لكن تعذّر إرسال التنبيه. يمكنك مراسلتنا على info@axpense.net للمتابعة.' : 'Your request was saved, but the notification could not be sent. You can follow up at info@axpense.net.'}</p>}
         {onDone && (
-          <button type="button" onClick={onDone} className="mt-6 inline-flex h-10 items-center justify-center rounded-lg bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/35">
+          <button type="button" onClick={onDone} className="mt-6 inline-flex h-10 items-center justify-center rounded-lg bg-gradient-to-r from-[hsl(var(--primary-button))] to-[hsl(var(--primary-strong))] px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/35">
             {t.done}
           </button>
         )}
@@ -158,7 +158,7 @@ export function LeadForm({ lang = 'en', onDone, variant = 'default' }: { lang?: 
         <textarea id="message" name="message" rows={contact ? 3 : 4} maxLength={2000} className="input-app" style={contact ? { minHeight: 72 } : undefined} />
       </div>
       {state === 'error' && <p role="alert" className="sm:col-span-2 rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
-      <button type="submit" disabled={state === 'sending'} className="sm:col-span-2 inline-flex h-11 items-center justify-center rounded-lg bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition-all hover:shadow-xl hover:shadow-primary/40 disabled:cursor-not-allowed disabled:opacity-60">{contact && <Send className="me-2 h-4 w-4" aria-hidden="true" />}{state === 'sending' ? t.sending : t.submit}</button>
+      <button type="submit" disabled={state === 'sending'} className="sm:col-span-2 inline-flex h-11 items-center justify-center rounded-lg bg-gradient-to-r from-[hsl(var(--primary-button))] to-[hsl(var(--primary-strong))] px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition-all hover:shadow-xl hover:shadow-primary/40 disabled:cursor-not-allowed disabled:opacity-60">{contact && <Send className="me-2 h-4 w-4" aria-hidden="true" />}{state === 'sending' ? t.sending : t.submit}</button>
       <p className="sm:col-span-2 text-xs text-ink-500">{t.or} <a className="font-medium text-primary hover:underline" href="mailto:info@axpense.net">info@axpense.net</a>.</p>
     </form>
   );

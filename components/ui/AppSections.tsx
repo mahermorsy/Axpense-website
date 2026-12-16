@@ -13,10 +13,10 @@ export function Pill({ children, className = '' }: { children: ReactNode; classN
 /** "Everything You Need for <gradient>Asset Excellence</gradient>" hero */
 export function PageHero({ badge, title, accent, subtitle, compact = false }: { badge: string; title: string; accent?: string; subtitle?: string; compact?: boolean }) {
   return (
-    <section className={`bg-gradient-hero ${compact ? 'py-12 sm:py-14' : 'py-20'}`}>
+    <section className={`bg-gradient-hero ${compact ? 'pb-12 pt-8 sm:pb-14 sm:pt-10' : 'pb-14 pt-10 sm:pb-16 sm:pt-12'}`}>
       <div className="mx-auto max-w-wrap px-5 text-center sm:px-7">
         <Pill className="mb-6">{badge}</Pill>
-        <h1 className="mb-6 text-4xl font-bold text-foreground sm:text-5xl lg:text-6xl text-balance">{title}{accent && <> <span className="text-gradient">{accent}</span></>}</h1>
+        <h1 className="mb-5 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl text-balance rtl:leading-[1.25]">{title}{accent && <> <span className="text-gradient">{accent}</span></>}</h1>
         {subtitle && <p className="mx-auto max-w-3xl text-lg text-muted-foreground sm:text-xl">{subtitle}</p>}
       </div>
     </section>
@@ -26,7 +26,7 @@ export function PageHero({ badge, title, accent, subtitle, compact = false }: { 
 /** Centered section heading with optional pill and gradient accent words */
 export function CenteredHead({ badge, title, accent, subtitle, compact = false }: { badge?: string; title: string; accent?: string; subtitle?: string; compact?: boolean }) {
   return (
-    <div className={`mx-auto max-w-3xl text-center ${compact ? 'mb-8 sm:mb-10' : 'mb-16'}`}>
+    <div className={`mx-auto max-w-3xl text-center ${compact ? 'mb-8 sm:mb-10' : 'mb-10 sm:mb-12'}`}>
       {badge && <Pill className="mb-4">{badge}</Pill>}
       <h2 className={`mb-4 text-3xl font-bold text-foreground sm:text-4xl text-balance ${compact ? '' : 'lg:text-5xl'}`}>{title}{accent && <> <span className="text-gradient">{accent}</span></>}</h2>
       {subtitle && <p className="text-lg text-muted-foreground">{subtitle}</p>}
@@ -34,28 +34,21 @@ export function CenteredHead({ badge, title, accent, subtitle, compact = false }
   );
 }
 
-const TILE_GRADIENTS = [
-  'from-primary to-panel-4',
-  'from-panel-2 to-panel-3',
-  'from-panel-3 to-primary',
-  'from-primary to-panel-2',
-  'from-panel-4 to-primary',
-  'from-panel-2 to-panel-4',
-];
-
 /** Feature/value card: 48px gradient icon tile, lifts on hover */
-export function AppFeatureCard({ icon: Icon, title, desc, index = 0, href, solid = false }: { icon: LucideIcon; title: string; desc: string; index?: number; href?: string; solid?: boolean }) {
-  const tile = solid ? 'bg-gradient-primary' : `bg-gradient-to-br ${TILE_GRADIENTS[index % TILE_GRADIENTS.length]}`;
+export function AppFeatureCard({ icon: Icon, title, desc, href }: { icon: LucideIcon; title: string; desc: string; index?: number; href?: string; solid?: boolean }) {
+  // One tile style for every card (`index`/`solid` are accepted for older callers; the light
+  // panel gradients they used to pick made white icons look disabled).
+  const tile = 'bg-gradient-primary';
   const body = (
     <>
       <div className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl ${tile} transition-transform duration-300 group-hover:scale-110`}>
         <Icon className="h-6 w-6 text-primary-foreground" aria-hidden="true" />
       </div>
-      <h3 className="mb-2 text-xl font-semibold text-foreground">{title}</h3>
+      <h3 className="mb-2 text-lg font-semibold text-foreground">{title}</h3>
       <p className="text-muted-foreground">{desc}</p>
     </>
   );
-  const cls = 'group block rounded-2xl border border-border bg-gradient-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-elevated';
+  const cls = 'group block h-full rounded-2xl border border-border bg-gradient-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-card';
   return href ? <Link href={href} className={cls}>{body}</Link> : <article className={cls}>{body}</article>;
 }
 
@@ -76,13 +69,13 @@ export function DeepDiveCard({ icon: Icon, title, desc, points }: { icon: Lucide
 /** "Ready to Transform Your Asset Management?" band */
 export function CtaBand({ title, accent, subtitle, primary, secondary, checks }: { title: string; accent: string; subtitle: string; primary: { label: string; href: string }; secondary?: { label: string; href: string }; checks?: string[] }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-hero py-24">
+    <section className="relative overflow-hidden bg-gradient-hero py-16 sm:py-20">
       <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.10),transparent_70%)]" />
       <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-7">
         <h2 className="mb-6 text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl text-balance">{title} <span className="text-gradient">{accent}</span></h2>
         <p className="mx-auto mb-8 max-w-2xl text-lg text-muted-foreground sm:text-xl">{subtitle}</p>
         <div className="mb-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <DemoCtaLink href={primary.href} className="group inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] px-10 text-lg font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/40 sm:w-auto">
+          <DemoCtaLink href={primary.href} className="group inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[hsl(var(--primary-button))] to-[hsl(var(--primary-strong))] px-10 text-lg font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/40 sm:w-auto">
             {primary.label}<ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true" />
           </DemoCtaLink>
           {secondary && (

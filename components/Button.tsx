@@ -12,7 +12,7 @@ const base =
   'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold transition-all duration-300 ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&_svg]:size-4 [&_svg]:shrink-0';
 const styles: Record<Variant, string> = {
-  primary: 'bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] text-primary-foreground shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:brightness-105',
+  primary: 'bg-gradient-to-r from-[hsl(var(--primary-button))] to-[hsl(var(--primary-strong))] text-primary-foreground shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:brightness-95',
   outline: 'border border-border bg-card text-foreground font-medium hover:bg-muted',
   ghost: 'text-primary font-medium hover:bg-muted',
   white: 'bg-card text-primary shadow-lg hover:bg-panel-1',

@@ -20,12 +20,12 @@ const T = {
   en: {
     home: 'Home', blog: 'Blog', back: 'Back to Blog', toc: 'In this article', faq: 'Frequently asked questions',
     next: 'Put this into practice', more: 'More', moreAccent: 'articles', tags: 'Tags', empty: 'This article has no content yet.',
-    cta: { title: 'Ready to take control of your', accent: 'fleet?', subtitle: 'Book a demo and see Axpense with your own vehicles: km-based maintenance, inspections, spare parts and costs in one place.', sales: 'Talk to Sales' },
+    cta: { title: 'Ready to take control of your', accent: 'fleet?', subtitle: 'Book a demo and see Axpense with your own vehicles: km-based maintenance, inspections, spare parts and costs in one place.', sales: 'Contact Us' },
   },
   ar: {
     home: 'الرئيسية', blog: 'المدونة', back: 'العودة إلى المدونة', toc: 'في هذا المقال', faq: 'الأسئلة الشائعة',
     next: 'طبّق ذلك عمليًا', more: 'مقالات', moreAccent: 'أخرى', tags: 'الوسوم', empty: 'لا يوجد محتوى لهذا المقال بعد.',
-    cta: { title: 'هل أنت مستعد للتحكم في', accent: 'أسطولك؟', subtitle: 'احجز عرضًا تجريبيًا وشاهد أكسبنس مع مركباتك: الصيانة حسب الكيلومترات والفحوصات وقطع الغيار والتكاليف في مكان واحد.', sales: 'تحدث مع المبيعات' },
+    cta: { title: 'هل أنت مستعد للتحكم في', accent: 'أسطولك؟', subtitle: 'احجز عرضًا تجريبيًا وشاهد أكسبنس مع مركباتك: الصيانة حسب الكيلومترات والفحوصات وقطع الغيار والتكاليف في مكان واحد.', sales: 'تواصل معنا' },
   },
 };
 
@@ -68,7 +68,7 @@ export async function BlogPostView({ post }: { post: BlogPost }) {
       </header>
 
       <div className="mx-auto max-w-4xl px-5 sm:px-7">
-        <div className="aspect-[21/9] overflow-hidden rounded-2xl border border-border shadow-elevated"><BlogCover category={post.category} size="lg" image={post.coverImageUrl} alt={post.coverImageAlt} priority /></div>
+        <div className="aspect-[21/9] overflow-hidden rounded-2xl border border-border shadow-elevated"><BlogCover category={post.category} size="lg" image={post.coverImageUrl} alt={post.coverImageAlt} priority sizes="(min-width: 896px) 848px, 100vw" /></div>
       </div>
 
       <div className="mx-auto grid max-w-5xl gap-10 px-5 py-14 sm:px-7 lg:grid-cols-[1fr_220px]">

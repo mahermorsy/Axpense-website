@@ -5,39 +5,42 @@ import { lhref, type Lang } from '@/lib/i18n';
 type Copy = { title: string; desc: string; points: string[] };
 type Industry = { icon: LucideIcon; href: string; en: Copy; ar: Copy };
 
+// Points state only capabilities confirmed in the SaaS (see lib/capabilities.ts):
+// no live GPS (the app's map uses simulated telemetry), route optimisation,
+// non-vehicle equipment, sites/projects or production lines.
 const INDUSTRIES: Industry[] = [
   { icon: Truck, href: '/industries/logistics',
-    en: { title: 'Logistics & Transportation', desc: 'Optimize fleet operations, reduce fuel costs, and ensure vehicle compliance.', points: ['Real-time GPS tracking', 'Route optimization', 'Driver management'] },
-    ar: { title: 'اللوجستيات والنقل', desc: 'حسّن تشغيل الأسطول، وقلّل تكاليف الوقود، وحافظ على التزام المركبات.', points: ['تتبع GPS لحظي', 'تحسين المسارات', 'إدارة السائقين'] } },
+    en: { title: 'Logistics & Transportation', desc: 'Keep trucks and vans serviced on time, track fuel and costs, and know who drives each vehicle.', points: ['Km-based preventive maintenance', 'Fuel and expense tracking', 'Driver assignment'] },
+    ar: { title: 'اللوجستيات والنقل', desc: 'حافظ على صيانة الشاحنات والفانات في موعدها، وتابع الوقود والتكاليف، واعرف من يقود كل مركبة.', points: ['صيانة وقائية حسب الكيلومترات', 'تتبع الوقود والمصروفات', 'تعيين السائقين'] } },
   { icon: HardHat, href: '/industries/construction',
-    en: { title: 'Construction', desc: 'Track heavy equipment, manage tool inventory, and schedule maintenance.', points: ['Equipment utilization', 'Project-based tracking', 'Safety compliance'] },
-    ar: { title: 'المقاولات والإنشاءات', desc: 'تتبع المعدات الثقيلة، وأدر مخزون الأدوات، وجدول الصيانة.', points: ['استغلال المعدات', 'متابعة حسب المشروع', 'الالتزام بالسلامة'] } },
+    en: { title: 'Construction', desc: 'Keep pickups, trucks and machinery serviced, inspected and costed.', points: ['Trucks, pickups and machinery records', 'Inspection checklists', 'Repair and spare parts costs'] },
+    ar: { title: 'المقاولات والإنشاءات', desc: 'حافظ على صيانة البيك أب والشاحنات والمعدات الثقيلة وفحصها ومعرفة تكلفتها.', points: ['سجلات الشاحنات والبيك أب والمعدات', 'قوائم الفحص', 'تكاليف الإصلاح وقطع الغيار'] } },
   { icon: Factory, href: '/industries/manufacturing',
-    en: { title: 'Manufacturing', desc: 'Monitor production equipment, reduce downtime, and optimize maintenance.', points: ['Preventive maintenance', 'Production line tracking', 'Spare parts management'] },
-    ar: { title: 'التصنيع', desc: 'راقب معدات الإنتاج، وقلّل التوقفات، وحسّن الصيانة.', points: ['الصيانة الوقائية', 'متابعة خطوط الإنتاج', 'إدارة قطع الغيار'] } },
+    en: { title: 'Manufacturing', desc: 'Keep delivery trucks, staff buses and company cars serviced, with parts and costs per vehicle.', points: ['Preventive maintenance', 'Spare parts lifecycle', 'Cost per vehicle'] },
+    ar: { title: 'التصنيع', desc: 'حافظ على صيانة شاحنات التوزيع وحافلات الموظفين وسيارات الشركة، مع قطع الغيار والتكاليف لكل مركبة.', points: ['الصيانة الوقائية', 'دورة حياة قطع الغيار', 'التكلفة لكل مركبة'] } },
   { icon: Building, href: '/industries/real-estate',
-    en: { title: 'Real Estate & Facilities', desc: 'Manage property vehicles, facility equipment, and service contracts across sites.', points: ['Multi-site asset register', 'Facility equipment servicing', 'Contractor work orders'] },
-    ar: { title: 'العقارات والمرافق', desc: 'أدر مركبات العقارات ومعدات المرافق وعقود الخدمة عبر المواقع.', points: ['سجل أصول متعدد المواقع', 'صيانة معدات المرافق', 'أوامر شغل المقاولين'] } },
+    en: { title: 'Real Estate & Facilities', desc: 'Manage the service vehicles your property teams rely on, with servicing, inspections and costs.', points: ['Vehicle records and drivers', 'Service history per vehicle', 'Work orders and repair costs'] },
+    ar: { title: 'العقارات والمرافق', desc: 'أدر مركبات الخدمة التي تعتمد عليها فرق العقارات، مع الصيانة والفحوصات والتكاليف.', points: ['سجلات المركبات والسائقين', 'سجل الصيانة لكل مركبة', 'أوامر العمل وتكاليف الإصلاح'] } },
   { icon: Hotel, href: '/industries/travel-hospitality',
-    en: { title: 'Travel & Hospitality', desc: 'Keep guest-transport fleets safe, on time, and serviced before every season.', points: ['Guest transport fleets', 'Pre-trip inspections', 'Cost per vehicle'] },
-    ar: { title: 'السياحة والضيافة', desc: 'حافظ على أساطيل نقل الضيوف آمنة وفي موعدها ومصانة قبل كل موسم.', points: ['أساطيل نقل الضيوف', 'فحص ما قبل الرحلة', 'التكلفة لكل مركبة'] } },
+    en: { title: 'Travel & Hospitality', desc: 'Keep guest-transport vehicles inspected, serviced and costed before every season.', points: ['Pre-trip inspections', 'Km-based servicing', 'Cost per vehicle'] },
+    ar: { title: 'السياحة والضيافة', desc: 'حافظ على فحص مركبات نقل الضيوف وصيانتها ومعرفة تكلفتها قبل كل موسم.', points: ['فحص ما قبل الرحلة', 'صيانة حسب الكيلومترات', 'التكلفة لكل مركبة'] } },
   { icon: HeartPulse, href: '/industries/healthcare',
-    en: { title: 'Healthcare', desc: 'Manage medical equipment, ensure compliance, and track device maintenance.', points: ['Medical device tracking', 'Compliance documentation', 'Service scheduling'] },
-    ar: { title: 'الرعاية الصحية', desc: 'أدر المعدات الطبية، وحافظ على الالتزام، وتابع صيانة الأجهزة.', points: ['تتبع الأجهزة الطبية', 'توثيق الالتزام', 'جدولة الصيانة'] } },
+    en: { title: 'Healthcare', desc: 'Keep ambulances and patient-transport vehicles serviced, inspected and documented.', points: ['Scheduled servicing', 'Inspection checklists', 'Service history per vehicle'] },
+    ar: { title: 'الرعاية الصحية', desc: 'حافظ على صيانة سيارات الإسعاف ومركبات نقل المرضى وفحصها وتوثيقها.', points: ['صيانة مجدولة', 'قوائم الفحص', 'سجل الصيانة لكل مركبة'] } },
 ];
 
 const T = {
-  en: { badge: 'Industry Solutions', title: 'Built for ', accent: 'Every Industry', sub: 'Axpense adapts to your industry’s unique requirements with specialized features and workflows.' },
-  ar: { badge: 'حلول القطاعات', title: 'مصمم ', accent: 'لكل القطاعات', sub: 'يتكيف أكسبنس مع متطلبات قطاعك الخاصة بمميزات وسير عمل متخصصة.' },
+  en: { badge: 'Industry solutions', title: 'Built for ', accent: 'every industry', sub: 'One platform for the vehicles and machinery each industry runs, from servicing to costs.' },
+  ar: { badge: 'حلول القطاعات', title: 'مصمم ', accent: 'لكل القطاعات', sub: 'منصة واحدة للمركبات والمعدات التي يعتمد عليها كل قطاع، من الصيانة إلى التكاليف.' },
 };
 
 // Layout copied from the Axpense app's "Built for Every Industry" section.
 export function IndustriesSection({ lang = 'en' }: { lang?: Lang }) {
   const t = T[lang];
   return (
-    <section className="bg-gradient-light py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-16 max-w-3xl text-center">
+    <section className="bg-gradient-light py-16 sm:py-20">
+      <div className="mx-auto max-w-wrap px-5 sm:px-7">
+        <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
           <span className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">{t.badge}</span>
           <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">{t.title}<span className="text-gradient">{t.accent}</span></h2>
           <p className="text-lg text-muted-foreground">{t.sub}</p>
@@ -46,9 +49,9 @@ export function IndustriesSection({ lang = 'en' }: { lang?: Lang }) {
           {INDUSTRIES.map(({ icon: Icon, href, ...copy }) => {
             const { title, desc, points } = copy[lang];
             return (
-              <Link key={href} href={lhref(lang, href)} className="group rounded-2xl border border-border bg-gradient-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-elevated">
-                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-muted transition-colors group-hover:bg-primary/10">
-                  <Icon className="h-7 w-7 text-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
+              <Link key={href} href={lhref(lang, href)} className="group h-full rounded-2xl border border-border bg-gradient-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-card">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/15">
+                  <Icon className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h3 className="mb-3 text-xl font-semibold text-foreground transition-colors group-hover:text-primary">{title}</h3>
                 <p className="mb-5 text-muted-foreground">{desc}</p>

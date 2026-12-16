@@ -168,7 +168,7 @@ export function PricingCalculator({ config, lang, variant = 'full', children }: 
             <>
               <p className="mt-4 text-4xl font-bold text-foreground">{t.custom}</p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t.customText(config.customAbove)}</p>
-              <Link href={salesHref} data-cta-id="pricing_talk_to_sales" data-cta-position={variant === 'compact' ? 'home_pricing' : 'pricing_card'} className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] px-6 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5 hover:shadow-xl">
+              <Link href={salesHref} data-cta-id="pricing_talk_to_sales" data-cta-position={variant === 'compact' ? 'home_pricing' : 'pricing_card'} className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[hsl(var(--primary-button))] to-[hsl(var(--primary-strong))] px-6 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5 hover:shadow-xl">
                 {t.talk}<ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               </Link>
             </>
@@ -194,7 +194,7 @@ export function PricingCalculator({ config, lang, variant = 'full', children }: 
                 <p className="mt-2 text-xs text-muted-foreground">{t.tier(tierLabel(q.tier))}</p>
               </div>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Link href={startHref} data-cta-id="pricing_start_free" data-cta-position={variant === 'compact' ? 'home_pricing' : 'pricing_card'} className="inline-flex h-12 w-full shrink-0 items-center sm:w-auto sm:flex-1 justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] px-6 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5 hover:shadow-xl">
+                <Link href={startHref} data-cta-id="pricing_start_free" data-cta-position={variant === 'compact' ? 'home_pricing' : 'pricing_card'} className="inline-flex h-12 w-full shrink-0 items-center sm:w-auto sm:flex-1 justify-center gap-2 rounded-xl bg-gradient-to-r from-[hsl(var(--primary-button))] to-[hsl(var(--primary-strong))] px-6 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5 hover:shadow-xl">
                   {t.startFree}<ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                 </Link>
                 <Link href={salesHref} data-cta-id="pricing_talk_to_sales" data-cta-position={variant === 'compact' ? 'home_pricing' : 'pricing_card'} className="inline-flex h-12 w-full shrink-0 items-center sm:w-auto sm:flex-1 justify-center rounded-xl border-2 border-primary/50 bg-transparent px-6 text-base font-medium text-foreground transition-all hover:border-primary hover:bg-primary/10">

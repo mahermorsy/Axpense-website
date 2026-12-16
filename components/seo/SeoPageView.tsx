@@ -130,7 +130,7 @@ export function SectionBlock({ s, lang, alt }: { s: S; lang: Lang; alt: boolean 
           <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {steps.map((step, i) => (
               <li key={step.title} className="card-app p-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-primary text-sm font-bold text-primary-foreground shadow-glow">{i + 1}</div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-button text-sm font-bold text-primary-foreground shadow-glow">{i + 1}</div>
                 <h3 className="mt-4 text-base font-semibold text-foreground">{step.title}</h3>
                 <Md text={step.desc} lang={lang} className="mt-1 !text-sm" />
               </li>
@@ -207,7 +207,7 @@ export function SectionBlock({ s, lang, alt }: { s: S; lang: Lang; alt: boolean 
             {nodes.map((n, i) => (
               <li key={n.label} className="flex flex-col items-center gap-2 md:flex-row">
                 <span className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-xl border border-primary/25 bg-card px-5 py-3 text-center text-sm font-semibold text-foreground shadow-card md:w-auto">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-primary text-xs text-primary-foreground">{i + 1}</span>{n.label}
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-button text-xs text-primary-foreground">{i + 1}</span>{n.label}
                 </span>
                 {i < nodes.length - 1 && (
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 rotate-90 text-primary md:rotate-0 rtl:md:rotate-180" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>

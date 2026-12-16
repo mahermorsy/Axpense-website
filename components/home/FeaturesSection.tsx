@@ -25,7 +25,7 @@ const FEATURES = [
 ];
 
 const T = {
-  en: { eyebrow: 'Core Features', title: 'Everything your operations team needs', desc: 'One platform for the day-to-day work of running vehicles, equipment, and the teams behind them.' },
+  en: { eyebrow: 'Core features', title: 'Everything your operations team needs', desc: 'One platform for the day-to-day work of running vehicles, equipment, and the teams behind them.' },
   ar: { eyebrow: 'المميزات الأساسية', title: 'كل ما يحتاجه فريق التشغيل', desc: 'منصة واحدة للعمل اليومي في تشغيل المركبات والمعدات والفرق التي تديرها.' },
 };
 

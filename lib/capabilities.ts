@@ -24,8 +24,8 @@ export const capabilities = {
   reports: 'confirmed',
   alerts: 'confirmed', // owner 30 Sep: alerts & notifications (maintenance due / overdue)
   multiCurrency: 'unconfirmed',
-  gps: 'unconfirmed',
-  routeOptimization: 'unconfirmed',
+  gps: 'not_available', // owner 16 Dec: GPS / live tracking is a future feature under study (the SaaS map uses simulated data)
+  routeOptimization: 'not_available', // owner 16 Dec: future feature under study
   ai: 'unconfirmed',
   publicApi: 'unconfirmed',
   mobileApp: 'unconfirmed', // owner 30 Sep: planned (shown as "coming soon" on /pricing)

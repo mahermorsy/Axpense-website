@@ -96,18 +96,18 @@ const guides = () => seoPagesOfType('feature').filter(isLive);
 
 const T = {
   en: {
-    hero: { badge: 'Platform Features', title: 'Everything You Need for', accent: 'Asset Excellence', subtitle: 'Axpense gives your team the tools to manage every vehicle, from registration and daily use to maintenance, costs and replacement.' },
-    core: { badge: 'Powerful Features', title: 'Everything You Need to', accent: 'Manage Assets', subtitle: 'From vehicle registration to km-based maintenance, inspections and cost reports, Axpense covers the daily work of running a fleet.' },
-    deep: { title: 'Deep Dive into', accent: 'Features', subtitle: 'A closer look at what each part of Axpense does for your fleet team.' },
+    hero: { badge: 'Platform features', title: 'Everything you need for', accent: 'asset excellence', subtitle: 'Axpense gives your team the tools to manage every vehicle, from registration and daily use to maintenance, costs and replacement.' },
+    core: { badge: 'Core features', title: 'Everything you need to', accent: 'manage assets', subtitle: 'From vehicle registration to km-based maintenance, inspections and cost reports, Axpense covers the daily work of running a fleet.' },
+    deep: { title: 'Features', accent: 'in detail', subtitle: 'A closer look at what each part of Axpense does for your fleet team.' },
     guides: 'Explore feature guides',
-    cta: { title: 'Ready to Transform Your', accent: 'Asset Management?', subtitle: 'Book a demo and see how Axpense can streamline your asset operations from day one.', sales: 'Talk to Sales', checks: ['Start free', 'No credit card required', 'Cancel anytime'] },
+    cta: { title: 'Ready to transform your', accent: 'asset management?', subtitle: 'Book a demo and see how Axpense can streamline your asset operations from day one.', sales: 'Contact Us', checks: ['Free sign-up', 'No credit card to sign up', 'Free onboarding'] },
   },
   ar: {
     hero: { badge: 'مميزات المنصة', title: 'كل ما تحتاجه من أجل', accent: 'إدارة أصول متميزة', subtitle: 'يمنح أكسبنس فريقك الأدوات لإدارة كل مركبة، من التسجيل والاستخدام اليومي إلى الصيانة والتكاليف والاستبدال.' },
     core: { badge: 'مميزات قوية', title: 'كل ما تحتاجه', accent: 'لإدارة الأصول', subtitle: 'من تسجيل المركبات إلى الصيانة حسب الكيلومترات والفحوصات وتقارير التكاليف، يغطي أكسبنس العمل اليومي لإدارة الأسطول.' },
     deep: { title: 'تعمّق في', accent: 'المميزات', subtitle: 'نظرة أقرب على ما يقدمه كل جزء من أكسبنس لفريق الأسطول.' },
     guides: 'استكشف أدلة المميزات',
-    cta: { title: 'هل أنت مستعد لتطوير', accent: 'إدارة أصولك؟', subtitle: 'احجز عرضًا تجريبيًا وشاهد كيف يبسّط أكسبنس تشغيل أصولك من اليوم الأول.', sales: 'تحدث مع المبيعات', checks: ['ابدأ مجانًا', 'بدون بطاقة ائتمان', 'إلغاء في أي وقت'] },
+    cta: { title: 'هل أنت مستعد لتطوير', accent: 'إدارة أصولك؟', subtitle: 'احجز عرضًا تجريبيًا وشاهد كيف يبسّط أكسبنس تشغيل أصولك من اليوم الأول.', sales: 'تواصل معنا', checks: ['التسجيل مجاني', 'بدون بطاقة ائتمان عند التسجيل', 'تهيئة مجانية'] },
   },
 };
 
@@ -122,7 +122,7 @@ export function FeaturesIndexView({ lang }: { lang: Lang }) {
         <div aria-hidden="true" className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, hsl(var(--foreground)) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
         <div className="relative mx-auto max-w-wrap px-5 sm:px-7">
           <CenteredHead {...t.core} compact />
-          <div className={`grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 ${SHOW_STATS ? 'mb-12' : ''}`}>
+          <div className={`grid-center-3 grid grid-cols-1 gap-4 sm:gap-6 ${SHOW_STATS ? 'mb-12' : ''}`}>
             {gated(CORE).map((f, i) => <AppFeatureCard key={f.href} icon={f.icon} title={f[lang][0]} desc={f[lang][1]} href={lhref(lang, f.href)} index={i} />)}
           </div>
           {SHOW_STATS && (

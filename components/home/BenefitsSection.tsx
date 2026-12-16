@@ -19,7 +19,7 @@ const BENEFITS = [
 ];
 
 const T = {
-  en: { eyebrow: 'Business Benefits', title: 'Turn operational data into control', desc: 'Axpense connects the records your operations team already needs to maintain with the costs and actions behind them.' },
+  en: { eyebrow: 'Business benefits', title: 'Turn operational data into control', desc: 'Axpense connects the records your operations team already needs to maintain with the costs and actions behind them.' },
   ar: { eyebrow: 'الفوائد للأعمال', title: 'حوّل بيانات التشغيل إلى سيطرة فعلية', desc: 'يربط أكسبنس السجلات التي يحتاج فريق التشغيل للاحتفاظ بها أصلًا بالتكاليف والإجراءات المرتبطة بها.' },
 };
 

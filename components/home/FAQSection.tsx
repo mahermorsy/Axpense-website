@@ -5,15 +5,15 @@ import { inline } from '../seo/Md';
 
 export const HOME_FAQS = {
   en: [
-    { q: 'Who is Axpense built for?', a: 'Businesses in Egypt and MENA that manage vehicles, equipment, or other physical assets — logistics, construction, manufacturing, real estate, and more.' },
-    { q: 'How do I get started?', a: 'Book a demo. The Axpense team will walk you through the product and set up your account.' },
-    { q: 'Does Axpense work in Arabic?', a: 'The Axpense website includes Arabic pages, and the product can be discussed with the team for your language and workflow requirements.' },
+    { q: 'Who is Axpense built for?', a: 'Businesses in Egypt and MENA that run vehicles and machinery — logistics, construction, manufacturing, real estate, and more.' },
+    { q: 'How do I get started?', a: 'Click Book a Demo to create your company account. The Axpense team reviews new accounts and helps you set up your vehicles; you can also contact us for a walkthrough.' },
+    { q: 'Does Axpense work in Arabic?', a: 'Yes. The Axpense app has a full Arabic interface with a right-to-left layout, alongside English and French. The language is set in your company settings.' },
     { q: 'How are maintenance reminders triggered?', a: 'Service intervals can be set by kilometres driven or by date, so each vehicle is reminded based on how it is actually used.' },
   ],
   ar: [
-    { q: 'لمن صُمم أكسبنس؟', a: 'للشركات في مصر ومنطقة الشرق الأوسط وشمال أفريقيا التي تدير مركبات أو معدات أو أصولًا مادية أخرى — اللوجستيات والمقاولات والتصنيع والعقارات وغيرها.' },
-    { q: 'كيف أبدأ؟', a: 'احجز عرضًا تجريبيًا. سيعرض لك فريق أكسبنس المنتج ويجهّز حسابك.' },
-    { q: 'هل يعمل أكسبنس باللغة العربية؟', a: 'يتضمن موقع أكسبنس صفحات عربية، ويمكنك مناقشة متطلبات اللغة وسير العمل مع الفريق.' },
+    { q: 'لمن صُمم أكسبنس؟', a: 'للشركات في مصر ومنطقة الشرق الأوسط وشمال أفريقيا التي تشغّل مركبات ومعدات — اللوجستيات والمقاولات والتصنيع والعقارات وغيرها.' },
+    { q: 'كيف أبدأ؟', a: 'اضغط «احجز عرضًا تجريبيًا» لإنشاء حساب شركتك. يراجع فريق أكسبنس الحسابات الجديدة ويساعدك في إضافة مركباتك، ويمكنك أيضًا التواصل معنا لجولة في المنتج.' },
+    { q: 'هل يعمل أكسبنس باللغة العربية؟', a: 'نعم. يتوفر تطبيق أكسبنس بواجهة عربية كاملة من اليمين إلى اليسار، إلى جانب الإنجليزية والفرنسية. تُحدَّد اللغة من إعدادات الشركة.' },
     { q: 'كيف تعمل تنبيهات الصيانة؟', a: 'يمكن ضبط فترات الصيانة حسب الكيلومترات المقطوعة أو حسب التاريخ، فتصل التنبيهات لكل مركبة بناءً على استخدامها الفعلي.' },
   ],
 };

@@ -3,7 +3,7 @@ import type { Lang } from '@/lib/i18n';
 
 const T = {
   en: {
-    eyebrow: 'How It Works', title: 'Set up once, run every day',
+    eyebrow: 'How it works', title: 'Set up once, run every day',
     steps: [
       ['Add your vehicles and assets', 'Bring your fleet, equipment, and asset records into Axpense in one setup pass.'],
       ['Set up maintenance and inspections', 'Set service intervals by kilometres or date, and build digital inspection checklists.'],
@@ -30,7 +30,7 @@ export function HowItWorks({ lang = 'en' }: { lang?: Lang }) {
       <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {t.steps.map(([title, desc], i) => (
           <li key={title} className="card-app p-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-primary text-sm font-bold text-primary-foreground shadow-glow">{i + 1}</div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-button text-sm font-bold text-primary-foreground shadow-glow">{i + 1}</div>
             <h3 className="mt-4 text-base font-semibold text-foreground">{title}</h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
           </li>
