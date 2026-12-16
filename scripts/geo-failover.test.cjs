@@ -39,7 +39,7 @@ async function ready(){
   caddyProc=spawn(caddy,['run','--config',config,'--adapter','caddyfile'],{env:{...process.env,AXPENSE_GEO_GATEWAY_TOKEN:token},stdio:'ignore'});
   await ready();
   let r=await json('/api/market');assert.equal(r.status,200);assert.equal(r.body.market,'egypt');
-  r=await json('/api/price-quote?currency=EGP&vehicles=10');assert.equal(r.status,200);assert.equal(r.body.annualTotal,6000);
+  r=await json('/api/price-quote?currency=EGP&vehicles=10');assert.equal(r.status,200);assert.equal(r.body.annualTotal,7000);
   await stop(geoProc);geoProc=undefined;await wait(200);
   const when=String(Math.floor(Date.now()/1000)),payload='EG.'+when;
   const sig=createHmac('sha256',key).update(payload).digest('hex');

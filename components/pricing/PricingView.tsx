@@ -39,7 +39,7 @@ const T = {
     crumb: 'Pricing', badge: 'Simple per-vehicle pricing',
     h1a: 'Fleet management software pricing,', h1b: 'per vehicle',
     sub: 'A simple, transparent plan that scales with your fleet.',
-    featTitle: 'What’s included in your plan', featSub: 'Every subscription includes the full Axpense feature set — no plans to compare, no add-ons to unlock.', soon: 'Coming soon',
+    featTitle: 'What’s included in your plan', featSub: 'Everything you need to manage, track, and optimize your fleet.', soon: 'Coming soon',
     menaTitle: 'Local prices for Egypt, the Gulf and the wider region', menaSub: 'Prices are set per market in each currency, not converted from a daily exchange rate, so your price doesn’t move when currencies do.',
     menaNote: 'Prices are shown per vehicle per month. Annual billing saves {p}%.',
     trustTitle: 'Onboarding and support included',
@@ -56,7 +56,7 @@ const T = {
     crumb: 'الأسعار', badge: 'تسعير بسيط حسب المركبة',
     h1a: 'أسعار برنامج إدارة الأسطول', h1b: 'حسب عدد المركبات',
     sub: 'خطة بسيطة وواضحة تنمو مع أسطولك.',
-    featTitle: 'ما تشمله خطتك', featSub: 'كل اشتراك يشمل كل مميزات أكسبنس — لا خطط للمقارنة ولا إضافات مدفوعة.', soon: 'قريبًا',
+    featTitle: 'ما تشمله خطتك', featSub: 'كل ما تحتاجه لإدارة أسطولك ومتابعته وتحسينه.', soon: 'قريبًا',
     menaTitle: 'أسعار محلية لمصر والخليج والمنطقة', menaSub: 'نحدد السعر لكل سوق بعملته، ولا نحوّله يوميًا من سعر الصرف، فلا يتغير سعرك مع تقلب العملات.',
     menaNote: 'الأسعار لكل مركبة شهريًا. الاشتراك السنوي يوفّر {p}%.',
     trustTitle: 'التهيئة والدعم متضمنان',
@@ -73,10 +73,10 @@ const T = {
 
 export function pricingFaqs(_config: PricingConfig, lang: Lang) {
   return lang === 'ar' ? [
-    { q:'كيف يُحسب السعر؟', a:'داخل مصر 600 جنيه لكل مركبة سنويًا. خارج مصر السعر المرجعي 55 دولارًا لكل مركبة سنويًا، وتُعرض العملات الأخرى بتحويل استرشادي.' },
+    { q:'كيف يُحسب السعر؟', a:'داخل مصر 700 جنيه لكل مركبة سنويًا. خارج مصر السعر المرجعي 55 دولارًا لكل مركبة سنويًا، وتُعرض العملات الأخرى بتحويل استرشادي.' },
     { q:'كيف تتم الفوترة؟', a:'الدفع سنوي.' },
   ] : [
-    { q:'How is pricing calculated?', a:'In Egypt the price is 600 EGP per vehicle annually. Outside Egypt the reference price is 55 USD per vehicle annually, with indicative conversions to other currencies.' },
+    { q:'How is pricing calculated?', a:'In Egypt the price is 700 EGP per vehicle annually. Outside Egypt the reference price is 55 USD per vehicle annually, with indicative conversions to other currencies.' },
     { q:'How does billing work?', a:'Billing is annual.' },
   ];
 }
@@ -90,12 +90,12 @@ export function PricingView({ lang, config }: { lang: Lang; config: PricingConfi
     <div className="bg-gradient-hero">
       <JsonLd data={softwareApplicationSchema({ name: 'Axpense', description: t.sub, path, lang, featureList: features.filter((f) => !f.soon).map((f) => f[lang]) })} />
       <JsonLd data={faqSchema(faqs.map((f) => ({ q: f.q, a: plain(f.a) })))} />
-      <PageBreadcrumbs lang={lang} label={t.crumb} path="/pricing" />
+      <PageBreadcrumbs lang={lang} label={t.crumb} path="/pricing" visuallyHidden />
 
-      <section className="relative overflow-hidden pb-16 pt-10 sm:pt-14">
+      <section className="relative overflow-hidden pb-16 pt-10 sm:pt-12">
         <div aria-hidden="true" className="pointer-events-none absolute left-1/4 top-0 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
         <div className="relative mx-auto max-w-[1320px] px-5 sm:px-7">
-          <div className="mx-auto mb-10 max-w-6xl text-center">
+          <div className="mx-auto mb-8 max-w-6xl text-center">
             <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance rtl:leading-[1.3]">{t.h1a} {t.h1b}</h1>
             <p className="mt-4 text-lg text-muted-foreground sm:text-xl">{t.sub}</p>
           </div>
@@ -110,7 +110,7 @@ export function PricingView({ lang, config }: { lang: Lang; config: PricingConfi
                 {features.map(({ icon: Icon, href, soon, d, ...f }) => {
                   const body = (
                     <>
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-6 w-6" aria-hidden="true" /></span>
+                      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-7 w-7" aria-hidden="true" /></span>
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-2 font-bold text-foreground">{f[lang]}{soon && <span className="rounded-full bg-muted/60 px-2 py-0.5 text-xs font-medium text-muted-foreground">{t.soon}</span>}</span>
                         <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{d[lang]}</span>

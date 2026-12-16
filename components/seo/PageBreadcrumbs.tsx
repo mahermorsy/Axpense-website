@@ -4,7 +4,8 @@ import { breadcrumbSchema } from '@/lib/schema';
 import { lhref, type Lang } from '@/lib/i18n';
 
 /** Visible breadcrumb (Home › page) + matching BreadcrumbList schema for hub/utility pages. */
-export function PageBreadcrumbs({ lang, label, path }: { lang: Lang; label: string; path: string }) {
+/** `visuallyHidden`: keeps the trail for screen readers and the schema, without the visible row (pricing page design). */
+export function PageBreadcrumbs({ lang, label, path, visuallyHidden = false }: { lang: Lang; label: string; path: string; visuallyHidden?: boolean }) {
   const items = [
     { name: lang === 'ar' ? 'الرئيسية' : 'Home', path: lhref(lang, '/') },
     { name: label, path: lhref(lang, path) },
@@ -12,7 +13,7 @@ export function PageBreadcrumbs({ lang, label, path }: { lang: Lang; label: stri
   return (
     <>
       <JsonLd data={breadcrumbSchema(items)} />
-      <Breadcrumbs lang={lang} items={[{ label }]} />
+      {visuallyHidden ? <div className="sr-only"><Breadcrumbs lang={lang} items={[{ label }]} /></div> : <Breadcrumbs lang={lang} items={[{ label }]} />}
     </>
   );
 }

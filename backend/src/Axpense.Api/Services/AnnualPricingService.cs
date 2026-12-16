@@ -5,7 +5,7 @@ namespace Axpense.Api.Services;
 
 public sealed class AnnualPricingService(IHttpClientFactory clients, IConfiguration config)
 {
-    public const decimal EgyptAnnual = 600m;
+    public const decimal EgyptAnnual = 700m;
     public const decimal ReferenceAnnual = 55m;
     private static readonly HashSet<string> Allowed = new(StringComparer.Ordinal) { "EGP", "USD", "SAR", "AED", "QAR", "KWD", "BHD", "OMR", "EUR" };
     public async Task<object?> Quote(string currency, int vehicles, CancellationToken ct)
