@@ -58,13 +58,13 @@ export function MarkdownContent({ markdown, lang, className = '' }: { markdown: 
     pre: ({ children }) => <pre dir="ltr" className="my-6 overflow-x-auto rounded-xl bg-[hsl(200_30%_14%)] p-4 text-sm leading-6 text-white [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-white">{children}</pre>,
     code: ({ children }) => <code dir="ltr" className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.9em] text-foreground">{children}</code>,
     table: ({ children }) => (
-      <div className="my-6 overflow-x-auto rounded-xl border border-border">
+      <div className="my-6 overflow-x-auto rounded-xl border border-border" tabIndex={0}>
         <table className="w-full min-w-[480px] text-start text-sm">{children}</table>
       </div>
     ),
     thead: ({ children }) => <thead className="bg-muted/60 text-foreground">{children}</thead>,
     tr: ({ children }) => <tr className="border-t border-border first:border-t-0">{children}</tr>,
-    th: ({ children, style }) => <th scope="col" style={style} className="px-4 py-3 text-start font-semibold">{children}</th>,
+    th: ({ children, style }) => <th scope="col" style={style} className="px-4 py-3 text-start font-semibold">{children ?? <span className="sr-only">{lang === 'ar' ? 'البند' : 'Item'}</span>}</th>,
     td: ({ children, style }) => <td style={style} className="px-4 py-3 align-top">{children}</td>,
     input: ({ checked }) => <input type="checkbox" checked={!!checked} readOnly disabled className="me-2 accent-[hsl(var(--primary))]" />,
   };

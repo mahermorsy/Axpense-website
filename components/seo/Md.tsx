@@ -30,9 +30,9 @@ function Block({ block, lang }: { block: string; lang: Lang }) {
     const rows = lines.filter((l) => !/^\|[\s:|-]+\|$/.test(l)).map((l) => l.replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
     const [head, ...body] = rows;
     return (
-      <div className="overflow-x-auto rounded-xl border border-border">
+      <div className="overflow-x-auto rounded-xl border border-border" tabIndex={0}>
         <table className="w-full min-w-[480px] text-start text-sm">
-          <thead className="bg-muted/60 text-foreground"><tr>{head.map((c, i) => <th key={i} scope="col" className="px-4 py-3 text-start font-semibold">{inline(c, lang)}</th>)}</tr></thead>
+          <thead className="bg-muted/60 text-foreground"><tr>{head.map((c, i) => <th key={i} scope="col" className="px-4 py-3 text-start font-semibold">{c ? inline(c, lang) : <span className="sr-only">{lang === 'ar' ? 'البند' : 'Item'}</span>}</th>)}</tr></thead>
           <tbody>{body.map((r, i) => <tr key={i} className="border-t border-border">{r.map((c, j) => <td key={j} className="px-4 py-3 align-top">{inline(c, lang)}</td>)}</tr>)}</tbody>
         </table>
       </div>

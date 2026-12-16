@@ -108,7 +108,8 @@ export function LivePricingCalculator({ lang, variant='full', children }:Props) 
         ? <CurrencyPicker value={currency} onChange={c=>choose(market,c,vehicles)} ar={ar} />
         : <span className="flex h-14 items-center gap-3 rounded-xl border border-border bg-card px-5 text-base font-semibold shadow-sm" title={ar?'السعر داخل مصر بالجنيه المصري':'Pricing in Egypt is in Egyptian pounds'}><CurrencyFlag code="EGP" /><span dir="ltr">EGP</span></span>}
     </div>
-    {detected === 'unknown' && <p className="-mt-6 text-center text-sm text-muted-foreground">{ar?'تعذّر تحديد الموقع؛ تُعرض الأسعار الدولية.':'Location unavailable; international pricing is shown.'}</p>}
+    {/* Space reserved before detection finishes so the cards don't jump when the note appears. */}
+    <p className="-mt-6 min-h-5 text-center text-sm text-muted-foreground">{detected === 'unknown' ? (ar?'تعذّر تحديد الموقع؛ تُعرض الأسعار الدولية.':'Location unavailable; international pricing is shown.') : null}</p>
 
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-7">
       <div className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-card sm:p-8">
@@ -134,21 +135,25 @@ export function LivePricingCalculator({ lang, variant='full', children }:Props) 
           <div><h2 className="text-xl font-bold text-foreground sm:text-2xl">{ar?'خطتك في أكسبنس':'Your Axpense plan'}</h2><p className="mt-1 text-muted-foreground sm:text-lg">{vLabel(vehicles)}</p></div>
         </div>
         {unit===null
-          ? <p className="mt-8 min-h-24 text-muted-foreground">{!loaded?(ar?'جارٍ تحميل السعر…':'Loading price…'):(ar?'السعر غير متاح حاليًا.':'Price is currently unavailable.')}</p>
+          ? (!loaded
+            ? <div role="status" className="animate-pulse"><span className="sr-only">{ar?'جارٍ تحميل السعر…':'Loading price…'}</span>
+                <div aria-hidden="true" className="mt-7 h-12 w-56 rounded-lg bg-muted sm:h-[3.75rem] sm:w-72" /><div aria-hidden="true" className="mt-3 h-6 w-48 rounded bg-muted" /><div aria-hidden="true" className="mt-6 h-[4.5rem] rounded-xl bg-muted/70" />
+              </div>
+            : <p className="mt-8 min-h-24 text-muted-foreground">{ar?'السعر غير متاح حاليًا.':'Price is currently unavailable.'}</p>)
           : <>
             <p className="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1"><bdi dir="ltr" className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{format(price!.annualTotal)}</bdi><span className="text-xl text-muted-foreground sm:text-2xl">{ar?'/ سنويًا':'/ year'}</span></p>
             <p className="mt-2 text-foreground/80 sm:text-lg"><bdi dir="ltr" className="font-semibold text-foreground">{format(unit)}</bdi> {ar?'لكل مركبة / سنويًا':'per vehicle / year'}</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-primary/20 bg-primary/5 p-4">
               <CalendarDays className="h-7 w-7 shrink-0 text-primary" aria-hidden="true" />
               <div className="min-w-0 flex-1"><p className="font-bold text-foreground">{ar?'الفوترة سنوية':'Billed annually'}</p><p className="mt-0.5 text-sm text-muted-foreground">{vLabel(vehicles)} × <bdi dir="ltr">{format(unit)}</bdi> = <bdi dir="ltr">{format(price!.annualTotal)}</bdi></p></div>
-              <span className={`rounded-lg px-3 py-1.5 text-xs font-semibold sm:text-sm ${price?.rateStatus==='stale'?'bg-amber-100 text-amber-800':'bg-primary/15 text-primary'}`}>{rateNote ?? (ar?'سعر ثابت':'Fixed price')}</span>
+              <span className={`rounded-lg px-3 py-1.5 text-xs font-semibold sm:text-sm ${price?.rateStatus==='stale'?'bg-amber-100 text-amber-800':'bg-primary/10 text-primary'}`}>{rateNote ?? (ar?'سعر ثابت':'Fixed price')}</span>
             </div>
           </>}
         <div className="mt-auto flex flex-col gap-3 pt-7 sm:flex-row sm:gap-4">
           <DemoCtaLink href={isExternalHref(bookDemoHref(lang)) ? bookDemoHref(lang) : contactHref} className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-[hsl(176_40%_42%)] px-6 text-base font-bold text-primary-foreground shadow-sm transition-opacity hover:opacity-95 sm:text-lg">{BOOK_DEMO_LABEL[lang]}<ArrowRight className="h-4 w-4 rtl:rotate-180" /></DemoCtaLink>
           <Link href={contactHref} className="inline-flex h-14 w-full items-center justify-center rounded-xl border-2 border-primary bg-card px-6 text-base font-bold text-primary transition-colors hover:bg-primary/5 sm:text-lg">{ar?'تواصل معنا':'Contact Us'}</Link>
         </div>
-        <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" className="underline">Rates By Exchange Rate API</a><a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" className="underline">IP Geolocation by DB-IP</a></p>
+        <p className="mt-4 flex flex-wrap gap-x-4 text-xs text-muted-foreground"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 underline">Rates By Exchange Rate API</a><a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 underline">IP Geolocation by DB-IP</a></p>
       </div>
     </div>{variant==='full' ? children : <p className="text-center"><Link href={lhref(lang,'/pricing')} className="text-sm font-semibold text-primary hover:underline">{ar?'اطّلع على كل الأسعار':'See full pricing'}</Link></p>}
   </div>;

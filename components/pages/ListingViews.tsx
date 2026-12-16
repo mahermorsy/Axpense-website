@@ -25,11 +25,11 @@ const ICON: Record<string, IconName> = {
   '/resources/preventive-maintenance-checklist': 'calendar',
 };
 
-function PageCards({ pages, lang, cols }: { pages: { path: string; title: string; desc: string }[]; lang: Lang; cols: string }) {
+function PageCards({ pages, lang, cols, heading }: { pages: { path: string; title: string; desc: string }[]; lang: Lang; cols: string; heading?: 'h2' | 'h3' }) {
   return (
     <div className={`grid grid-cols-1 gap-6 ${cols}`}>
       {pages.map((p) => (
-        <IconCard key={p.path} icon={ICONS[ICON[p.path] ?? 'check']} tone={ICON[p.path] === 'wrench' ? 'amber' : ICON[p.path] === 'truck' ? 'green' : 'teal'} title={p.title} desc={p.desc} href={lhref(lang, p.path)} lang={lang} meta="" />
+        <IconCard key={p.path} icon={ICONS[ICON[p.path] ?? 'check']} tone={ICON[p.path] === 'wrench' ? 'amber' : ICON[p.path] === 'truck' ? 'green' : 'teal'} title={p.title} desc={p.desc} href={lhref(lang, p.path)} lang={lang} meta="" heading={heading} />
       ))}
     </div>
   );
@@ -46,7 +46,7 @@ export function IndustriesIndexView({ lang }: { lang: Lang }) {
     <PageBreadcrumbs lang={lang} label={ar ? 'القطاعات' : 'Industries'} path="/industries" />
     <Section>
       <SectionHead as="h1" eyebrow={ar ? 'القطاعات' : 'Industries'} title={ar ? 'إدارة الأسطول حسب طريقة عمل قطاعك' : 'Fleet management built for how your industry operates'} description={ar ? 'لكل قطاع مركباته وجداول صيانته وتكاليفه. اختر قطاعك لترى كيف يعمل أكسبنس معه.' : 'Every industry runs different vehicles, service schedules and costs. Pick yours to see how Axpense fits.'} />
-      <PageCards pages={pages} lang={lang} cols="sm:grid-cols-2 lg:grid-cols-3" />
+      <PageCards pages={pages} lang={lang} cols="sm:grid-cols-2 lg:grid-cols-3" heading="h2" />
     </Section>
     </>
   );
@@ -67,7 +67,7 @@ export function SolutionsIndexView({ lang }: { lang: Lang }) {
           title={ar ? 'حلول إدارة الأسطول من أكسبنس' : 'Axpense fleet management solutions'}
           description={ar ? 'ابدأ بالمشكلة التي تكلّفك أكثر: الإدارة اليومية للأسطول، أو الصيانة الفائتة، أو التكاليف غير الواضحة، أو الفحوصات الورقية.' : 'Start with the problem that costs you most: day-to-day fleet control, missed services, unclear costs or paper inspections.'}
         />
-        <PageCards pages={commercial} lang={lang} cols="sm:grid-cols-2" />
+        <PageCards pages={commercial} lang={lang} cols="sm:grid-cols-2" heading="h2" />
       </Section>
       <Section alt>
         <RelatedLinks title={ar ? 'إدارة الأسطول في أسواقنا' : 'Fleet management in our markets'} paths={locations} lang={lang} />
@@ -85,7 +85,7 @@ export function ResourcesView({ lang }: { lang: Lang }) {
       <PageBreadcrumbs lang={lang} label={ar ? 'الموارد' : 'Resources'} path="/resources" />
       <Section>
         <SectionHead as="h1" eyebrow={ar ? 'الموارد' : 'Resources'} title={ar ? 'أدوات وأدلة مجانية لفرق الأسطول' : 'Free tools and guides for fleet teams'} description={ar ? 'احسب تكلفة الكيلومتر، واطبع قائمة الفحص، وخطط للصيانة الدورية — مجانًا ودون تسجيل.' : 'Work out your cost per km, print an inspection checklist and plan preventive maintenance — free, no sign-up.'} />
-        <PageCards pages={tools} lang={lang} cols="sm:grid-cols-2 lg:grid-cols-3" />
+        <PageCards pages={tools} lang={lang} cols="sm:grid-cols-2 lg:grid-cols-3" heading="h2" />
       </Section>
       <Section alt>
         <RelatedLinks

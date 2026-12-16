@@ -112,7 +112,7 @@ export function PricingView({ lang, config }: { lang: Lang; config: PricingConfi
                     <>
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><Icon className="h-6 w-6" aria-hidden="true" /></span>
                       <span className="min-w-0 flex-1">
-                        <span className="flex flex-wrap items-center gap-2 font-bold text-foreground">{f[lang]}{soon && <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">{t.soon}</span>}</span>
+                        <span className="flex flex-wrap items-center gap-2 font-bold text-foreground">{f[lang]}{soon && <span className="rounded-full bg-muted/60 px-2 py-0.5 text-xs font-medium text-muted-foreground">{t.soon}</span>}</span>
                         <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{d[lang]}</span>
                       </span>
                     </>

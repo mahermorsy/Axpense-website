@@ -11,7 +11,7 @@ export function MaintenanceSchedule({ lang = 'en' }: { lang?: Lang }) {
         <p className="text-sm text-muted-foreground">{ar ? 'فترات تقريبية لمركبات النقل الخفيفة — اتبع دائمًا جدول الشركة المصنعة.' : 'Typical intervals for light commercial vehicles — always follow the manufacturer’s schedule.'}</p>
         <ChecklistActions pdf={`/downloads/preventive-maintenance-checklist-${lang}.pdf`} tool="preventive_maintenance_checklist" lang={lang} />
       </div>
-      <div className="overflow-x-auto rounded-xl border border-border">
+      <div className="overflow-x-auto rounded-xl border border-border" tabIndex={0}>
         <table className="w-full min-w-[560px] text-sm">
           <caption className="sr-only">{ar ? 'جدول الصيانة الدورية حسب الكيلومترات' : 'Preventive maintenance intervals by kilometre'}</caption>
           <thead className="bg-muted/60 text-foreground">

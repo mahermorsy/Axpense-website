@@ -16,6 +16,7 @@
     --primary: 176 58% 40%;
     --primary-foreground: 0 0% 100%;
     --primary-strong: 176 40% 34%;
+    --primary-ink: 176 58% 29%;
     --secondary: 195 25% 92%;
     --secondary-foreground: 213 45% 20%;
     --muted: 210 30% 94%;
@@ -63,6 +64,11 @@
   html { scroll-behavior: smooth; }
   body { @apply bg-background text-foreground antialiased; }
   :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+  /* Headings break into balanced lines; paragraphs avoid a lone last word. */
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  /* Icons keep the bright brand teal (decorative); only text uses the darker teal. */
+  .text-primary > svg:only-child:not([class*="text-"]), svg.text-primary { color: hsl(var(--primary)); }
 }
 
 /* Reusable pieces matching the app's shadcn components. */
@@ -96,6 +102,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   * {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;

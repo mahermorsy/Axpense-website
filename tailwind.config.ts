@@ -10,6 +10,8 @@ const config: Config = {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      // Teal text is darker than the `primary` fill so small text passes WCAG AA (4.5:1). Fills and borders keep `primary`.
+      textColor: { primary: { DEFAULT: v('primary-ink') }, sidebar: { primary: v('primary-ink') } },
       colors: {
         // shadcn / app tokens
         border: v('border'),

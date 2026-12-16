@@ -44,7 +44,7 @@ export function Header({ lang = 'en' }: { lang?: Lang }) {
     <header className="sticky top-0 z-50 border-b border-border/30 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-20 lg:px-8">
         <Link href={lhref(lang, '/')} aria-label={t.home} onClick={() => setOpen(false)} className="shrink-0">
-          <Image src="/logo.png" alt={lang === 'ar' ? 'أكسبنس' : 'Axpense'} width={839} height={184} priority className="h-8 w-auto lg:h-10" />
+          <Image src="/logo.png" alt={lang === 'ar' ? 'أكسبنس' : 'Axpense'} width={182} height={40} priority className="h-8 w-auto lg:h-10" />
         </Link>
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label={t.primary}>
