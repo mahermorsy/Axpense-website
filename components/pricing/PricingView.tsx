@@ -73,10 +73,10 @@ const T = {
 
 export function pricingFaqs(_config: PricingConfig, lang: Lang) {
   return lang === 'ar' ? [
-    { q:'كيف يُحسب السعر؟', a:'داخل مصر 700 جنيه لكل مركبة سنويًا. خارج مصر السعر المرجعي 55 دولارًا لكل مركبة سنويًا، وتُعرض العملات الأخرى بتحويل استرشادي.' },
+    { q:'كيف يُحسب السعر؟', a:'داخل مصر 600 جنيه لكل مركبة سنويًا. خارج مصر السعر المرجعي 55 دولارًا لكل مركبة سنويًا، وتُعرض العملات الأخرى بتحويل استرشادي.' },
     { q:'كيف تتم الفوترة؟', a:'الدفع سنوي.' },
   ] : [
-    { q:'How is pricing calculated?', a:'In Egypt the price is 700 EGP per vehicle annually. Outside Egypt the reference price is 55 USD per vehicle annually, with indicative conversions to other currencies.' },
+    { q:'How is pricing calculated?', a:'In Egypt the price is 600 EGP per vehicle annually. Outside Egypt the reference price is 55 USD per vehicle annually, with indicative conversions to other currencies.' },
     { q:'How does billing work?', a:'Billing is annual.' },
   ];
 }

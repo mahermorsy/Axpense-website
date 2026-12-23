@@ -109,7 +109,7 @@ export function LivePricingCalculator({ lang, variant='full', children }:Props) 
   const decimals=['KWD','BHD','OMR'].includes(code)?3:code==='EGP'?0:2;
   // "6,000 EGP", "550 USD", "2,062.50 SAR": Latin digits and the ISO code in both languages.
   const format=(value:number)=>value.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(value)?0:decimals,maximumFractionDigits:decimals})+' '+code;
-  // Equivalents keep at least 2 decimals (700 EGP ÷ 12 = 58.33), rounded half away from zero.
+  // Equivalents keep at least 2 decimals (55 USD ÷ 12 = 4.58), rounded half away from zero.
   const eqDecimals=Math.max(decimals,2);
   const divisor=period==='monthly'?12:period==='quarterly'?4:1;
   const per=(annual:number)=>{ const k=10**eqDecimals; const v=annual/divisor; return Math.sign(v)*Math.round(Math.abs(v)*k+1e-9)/k; };
